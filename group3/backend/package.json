@@ -1,0 +1,27 @@
+{
+  "name": "group3",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/tvt25spl-bank/group_3#readme",
+  "bugs": {
+    "url": "https://github.com/tvt25spl-bank/group_3/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tvt25spl-bank/group_3.git"
+  },
+  "license": "ISC",
+  "author": "group3",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.19.1"
+  }
+}

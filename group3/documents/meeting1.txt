@@ -1,0 +1,32 @@
+Läsnäolijat: Kaikki ryhmän jäsenet.
+
+Arvosana:
+Pyritään 5 arvosanaan.
+
+Lisäominaisuus-ideoita:
+Palvelumaksut, ym.
+Encryptattu tietoliikenne.
+
+Github init:
+Daniel tekee.
+
+Roolien jako:
+UI/Qt Ilari
+HTML req Jarkko
+Kortinlukija Juha
+RestAPI Daniel
+
+Cmake vai Qmake:
+Cmake
+
+Git-käytäntö:
+Pull-requestit voi käsitellä kuka vaan, joka ei ole pull-requestin tekijä.
+Ei käsitellä yhdessä, koodin tekeminen nopeutuu.
+
+
+Tehtiin github-repo, mysql tietokannan pohja ja ER-diagrammi.
+
+
+Kaikki ryhmän jäsenet tekee oman branchin itsenäisesti.
+Ensi "kokous" 12.3. tunti oppitunnin loppumisen jälkeen.
+Siellä käsitellään mm. Projektisuunnitelma ja Tekninen määrittely.

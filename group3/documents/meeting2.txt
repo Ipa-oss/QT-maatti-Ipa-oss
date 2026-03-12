@@ -1,0 +1,9 @@
+Läsnäolijat: Kaikki ryhmän jäsenet.
+
+Viimeisteltiin tietokanta, aloitettiin projektisuunnitelma ja tekninen määrittely.
+
+Huomenna: Kysymyspatteri valmiiksi.
+Lisäominaisuutta mietitty tarkemmin.
+Osa-alueet jaoteltu tarkasti (esim kaikki cpp tiedostot ja jokaisen taulun crud operaatiot).
+
+Ensi kokous huomenna 9:00 eteenpäin.

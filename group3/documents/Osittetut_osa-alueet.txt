@@ -1,0 +1,42 @@
+UI
+	Idle-ikkuna.ui/cpp/h (MainWindow)
+	Pin-ikkuna.ui/cpp/h
+		10-sekunnin timeout.
+		3-Väärän-Lukitus.
+		Graafinen numeronäppäimistö.
+		Virheilmoitus, jos pin väärin.
+	Käyttöliittymä.ui/cpp/h
+		30-sekunnin timeout.
+		Nosto 20/50€ osissa. (Kysy lisää opettajalta.)
+			Graafinen numeronäppäimistö tai napit.
+		Tilitapahtumien tarkastelu, 10-viimeisintä kerrallaan.
+			Edes/taakse napit.
+		Saldon näyttö.
+		Luottorajan näyttö.
+		Käytetyn luoton näyttö miinuksena.
+		Log out nappi.
+HTTP
+	Pin-näkymässä
+		CRUD-operaatioiden kutsu
+			Pin-lukitus.
+			Pin-tarkistus (Authorization & Authentication).
+	Käyttöliittymässä
+		CRUD-operaatioiden kutsu
+			Saldon listaus.
+			Luoton listaus.
+			Luottorajan listaus.
+			Nosto.
+			Tilitapahtumat.
+			Tokenin mitätöinti.
+			Tokenin vastaanotto.
+Kortinlukija
+	Kortin lukeminen ja lähettäminen HTTP:lle. (Täydennetään kun saadaan laite.)
+RestAPI
+	CRUD-operaatiot
+		Tilit-taulu
+		Asiakas-taulu
+		Kortti-taulu
+		Tilitapahtumat-taulu
+		(Kortti_tili-taulu)
+	Vastaanotetun pin-koodin hashaaminen
+	Tokenin generointi ja lähetys

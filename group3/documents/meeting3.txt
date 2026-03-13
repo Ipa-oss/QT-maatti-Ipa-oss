@@ -1,0 +1,14 @@
+Läsnäolijat: Mats Nylander, Ilari Bäckman, Juha Katajamaa
+
+Tehtiin kysymyspatteri valmiiksi ja ositettiin osa-alueet parhaamme mukaan.
+Mietittiin lisäominaisuutta:
+	Kuvan lataus. (Varmaan aika helppo)
+	Toinen Qt-Sovellus. (Työläs, mutta helppo)
+	Verkkopankki. (Hieman vaativa. Pitäisi tutkia JavaScriptiä (ja CSS:ää))
+	Docker. (Jos Jarkolla on osaamista)
+
+Sovittiin että kaikki katsovat itsenäisesti UML-tutoriaalit projektin ohjedokumentista.
+
+Ensisessio 16.3. 9:00-11:00 tai 9:00-12:00.
+Siellä tehdään yhdessä vähän RestAPIa ja Qt:ta. Tehdään UML-kaaviota.
+

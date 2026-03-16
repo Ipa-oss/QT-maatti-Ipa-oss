@@ -1,0 +1,9 @@
+Läsnä: Kaikki
+
+Sovittiin, että diagrammit tehdään plantuml ohjelmistolla.
+Tehtiin Käyttöönottokaavio ja Käyttötapauskaavio
+Lisäksi tehtiin RestAPI:n yhteinen osio eli kytkettiin RestAPI tietokantaan.
+
+Seuraava ryhmäsessio 16.3. tunti oppitunnin loppumisen jälkeen, jos aikaa riittää.
+Seuraavalla kerralla Lisäominaisuuden päättäminen, Yhdessä tehtävä Qt-osuus.
+Kun lisäominaisuus on päätetty, dokumentaatiota pitää päivittää.

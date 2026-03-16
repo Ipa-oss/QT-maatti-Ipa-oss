@@ -1,0 +1,24 @@
+@startuml
+node PC as "<<Tietokone>>\nPC/Kannettava" {
+	node "<<OS>>\nUusin versio Windows 11" {
+		node JS as "<<Ajoympäristö JavaScript-koodille>>\nUusin versio Node.js"
+		node "<<Virustentorjuntaohjelma>>\nUusin versio Windows Defender"
+		node Qt as "<<Yhteiset Qt-kirjastot>>\nUusin versio Qt"
+		node RestAPI as "<<RestAPI>>"
+		node MySQL as "<<Tietokannan palvelinohjelma>>\nUusin versio MySQL" {
+			node "<<Pankki-tietokanta>>"
+		}
+		node QtUI as "<<Käyttöliittymä>>\nQt-Widget sovellus" {
+			node "<<HTTP-kutsut>>\nQt-kirjastoja käyttävä aliohjelma"
+		}
+		JS <.. RestAPI
+		MySQL <.. RestAPI
+		Qt <.. QtUI
+		RestAPI -- QtUI : "<<protocol>>\nHTTP"
+	}
+}
+node RFID as "<<RFID-Kortinlukija>>\nOUMEX-MOD-RFID125" {
+	node "<<Pankkikortti>>\nRFID-125-KEY\nKaksoiskortti"
+}
+PC -- RFID : "<<protocol>>\nUniversal Serial Bus"
+@enduml

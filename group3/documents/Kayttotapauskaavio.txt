@@ -1,0 +1,23 @@
+@startuml
+frame Pankkiautomaatti {
+actor Asiakas
+usecase sisään as "Kirjaudu sisään"
+usecase saldo as "Näytä saldo"
+usecase tapahtumat as "Selaa tilitapahtumia"
+usecase nosta as "Nosta rahaa"
+usecase ulos as "Kirjaudu ulos"
+actor Pankki as "<<Järjestelmä>>\nPankki"
+Asiakas -- saldo
+Asiakas -- tapahtumat
+Asiakas -- nosta
+saldo ..> sisään : "<<include>>"
+Asiakas -- ulos
+ulos ..> sisään : "<<include>>"
+tapahtumat ..> sisään : "<<include>>"
+nosta ..> sisään : "<<include>>"
+saldo -- Pankki
+tapahtumat -- Pankki
+nosta -- Pankki
+ulos -- Pankki
+}
+@enduml

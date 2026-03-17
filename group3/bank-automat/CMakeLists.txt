@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.19)
 project(bank-automat LANGUAGES CXX)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Network)
 
 qt_standard_project_setup()
 
@@ -14,12 +15,15 @@ qt_add_executable(bank-automat
     pin.h pin.cpp pin.ui
     kayttaja.h kayttaja.cpp kayttaja.ui
     nostoui.h nostoui.cpp nostoui.ui
+    restapi.h restapi.cpp
+
 )
 
 target_link_libraries(bank-automat
     PRIVATE
         Qt::Core
         Qt::Widgets
+	Qt::Network
 )
 
 include(GNUInstallDirs)

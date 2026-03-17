@@ -11,6 +11,9 @@ qt_add_executable(bank-automat
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    pin.h pin.cpp pin.ui
+    kayttaja.h kayttaja.cpp kayttaja.ui
+    nostoui.h nostoui.cpp nostoui.ui
 )
 
 target_link_libraries(bank-automat

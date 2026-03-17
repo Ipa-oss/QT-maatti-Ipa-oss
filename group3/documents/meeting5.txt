@@ -1,0 +1,5 @@
+Läsnä: Kaikki
+
+Tehtiin Qt:n UI-komponenttien pohjat. Tehtiin QtHTTP komponentin alku.
+Päätettiin, että Lisäominaisuutena tulee Qt-sovellus pankin henkilökunnalle.
+Seuraava meeting paikan päällä 19.3. klo 9:00.

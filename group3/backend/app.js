@@ -1,8 +1,10 @@
-require('dotenv').config()
-const express = require('express')
-const mysql = require('mysql2')
-const app = express()
-const port = process.env.PORT
+require('dotenv').config();
+const express = require('express');
+const mysql = require('mysql2');
+const app = express();
+const cors =  require('cors');
+const port = process.env.PORT;
+
 
 const db = mysql.createConnection({
     host: process.env.DB_HOST,
@@ -10,18 +12,21 @@ const db = mysql.createConnection({
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
     port: process.env.DB_PORT
-})
+});
 
-db.connect(function(err) {
+db.connect( (err) => {
     if (err) throw err;
-    console.log("Yhdistetty")
-})
+    console.log('Yhdistetty');
+});
 
+app.use(cors());
 
-app.get('/', (req, res) => {
-    res.send('Hello World!')
-})
+app.get('/api/ping', (req, res) => {
+    res.send({
+        msg: 'Hello from Express'
+    });
+});
 
 app.listen(port, () => {
-    console.log(`App listening on port ${port}`)
-})
+    console.log(`Server running on port ${port}`);
+});

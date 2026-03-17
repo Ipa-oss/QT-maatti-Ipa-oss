@@ -12,7 +12,7 @@ class NostoUi : public QWidget
     Q_OBJECT
 
 public:
-    explicit NostoUi(QWidget *parent = nullptr,bool);
+    explicit NostoUi(QWidget *parent = nullptr,bool luottoNosto = false);
     ~NostoUi();
 private slots:
     void nostoButtonHandler();

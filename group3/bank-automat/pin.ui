@@ -7,11 +7,11 @@
     <x>0</x>
     <y>0</y>
     <width>272</width>
-    <height>206</height>
+    <height>275</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>Pin</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
@@ -27,12 +27,23 @@
     </widget>
    </item>
    <item>
-    <widget class="QLineEdit" name="pinNaytto"/>
+    <widget class="QLineEdit" name="pinNaytto">
+     <property name="font">
+      <font>
+       <pointsize>20</pointsize>
+      </font>
+     </property>
+    </widget>
    </item>
    <item>
     <layout class="QGridLayout" name="gridLayout">
      <item row="1" column="2">
       <widget class="QPushButton" name="nappi6">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>6</string>
        </property>
@@ -40,6 +51,11 @@
      </item>
      <item row="0" column="2">
       <widget class="QPushButton" name="nappi3">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>3</string>
        </property>
@@ -47,6 +63,11 @@
      </item>
      <item row="1" column="0">
       <widget class="QPushButton" name="nappi4">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>4</string>
        </property>
@@ -54,6 +75,11 @@
      </item>
      <item row="2" column="2">
       <widget class="QPushButton" name="nappi9">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>9</string>
        </property>
@@ -61,6 +87,11 @@
      </item>
      <item row="2" column="0">
       <widget class="QPushButton" name="nappi7">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>7</string>
        </property>
@@ -68,6 +99,11 @@
      </item>
      <item row="2" column="1">
       <widget class="QPushButton" name="nappi8">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>8</string>
        </property>
@@ -75,6 +111,11 @@
      </item>
      <item row="0" column="1">
       <widget class="QPushButton" name="nappi2">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>2</string>
        </property>
@@ -82,6 +123,11 @@
      </item>
      <item row="0" column="0">
       <widget class="QPushButton" name="nappi1">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>1</string>
        </property>
@@ -89,6 +135,11 @@
      </item>
      <item row="1" column="1">
       <widget class="QPushButton" name="nappi5">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>5</string>
        </property>
@@ -96,6 +147,11 @@
      </item>
      <item row="3" column="0">
       <widget class="QPushButton" name="backSpace">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>&lt;-</string>
        </property>
@@ -103,13 +159,23 @@
      </item>
      <item row="3" column="1">
       <widget class="QPushButton" name="nappi0">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>0</string>
        </property>
       </widget>
      </item>
      <item row="3" column="2">
-      <widget class="QPushButton" name="enter">
+      <widget class="QPushButton" name="nappiOK">
+       <property name="font">
+        <font>
+         <pointsize>20</pointsize>
+        </font>
+       </property>
        <property name="text">
         <string>OK</string>
        </property>

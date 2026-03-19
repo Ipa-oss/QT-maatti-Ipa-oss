@@ -27,12 +27,6 @@ app.get('/api/ping', (req, res) => {
     });
 });
 
-db.query('SELECT * from tilit as solution', (err, rows, fields) => {
-  if (err) throw err
-
-  console.log('Tilit', rows[0].solution);
-});
-
 app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });

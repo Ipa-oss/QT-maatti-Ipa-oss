@@ -7,12 +7,12 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
-#include <Qstring>
+#include <QString>
 #include <QObject>
 
-QString site_url = "http://localhost";
+static QString site_url = "http://localhost";
 
-class RestApi
+class RestApi : public QObject
 {
     Q_OBJECT
 public:

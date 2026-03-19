@@ -15,8 +15,8 @@ const db = mysql.createConnection({
 });
 
 db.connect( (err) => {
-    if (err) throw err;
-    console.log('Yhdistetty');
+    if (err) console.log(err);
+    else console.log('Yhdistetty');
 });
 
 app.use(cors());

@@ -1,0 +1,22 @@
+Kokous
+
+-Katsottiin MySQL ER diagrammi läpi ja suunniteltiin tarpeellisia muutoksia.
+
+-Katsottiin läpi UML- ja käyttötapauskaavio.
+
+-Käytiin läpi tehtävien osittelu.
+
+-Nostona toimii +20€ ja +50€ menetelmä.
+
+-Admin salasana voidaan tallentaa .env tiedostoon.
+
+-Keskusteltiin dokumentoinnista.
+
+-HTTP:lle löytyy apua peatutor sivulta
+
+Ensi viikolle
+
+-CRUD operaatio esimerkki seuraavaan palavaeriin
+
+
+

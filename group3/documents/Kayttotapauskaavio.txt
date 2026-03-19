@@ -6,18 +6,23 @@ usecase saldo as "Näytä saldo"
 usecase tapahtumat as "Selaa tilitapahtumia"
 usecase nosta as "Nosta rahaa"
 usecase ulos as "Kirjaudu ulos"
+usecase luottonosto as "Nosta luottoa"
 actor Pankki as "<<Järjestelmä>>\nPankki"
+actor Admin
 Asiakas -- saldo
 Asiakas -- tapahtumat
 Asiakas -- nosta
+Asiakas -- luottonosto
 saldo ..> sisään : "<<include>>"
 Asiakas -- ulos
 ulos ..> sisään : "<<include>>"
 tapahtumat ..> sisään : "<<include>>"
 nosta ..> sisään : "<<include>>"
+luottonosto ..> sisään : "<<include>>"
 saldo -- Pankki
 tapahtumat -- Pankki
 nosta -- Pankki
 ulos -- Pankki
+luottonosto -- Pankki
 }
 @enduml

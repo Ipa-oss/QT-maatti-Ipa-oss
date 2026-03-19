@@ -18,6 +18,8 @@ qt_add_executable(bank-automat
     nostoui.h nostoui.cpp nostoui.ui
     restapi.h restapi.cpp
     kortinlukija.h kortinlukija.cpp
+    saldoui.h saldoui.cpp saldoui.ui
+    tilitapahtumat.h tilitapahtumat.cpp tilitapahtumat.ui
 
 )
 

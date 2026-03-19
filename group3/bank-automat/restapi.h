@@ -10,7 +10,7 @@
 #include <QString>
 #include <QObject>
 
-static QString site_url = "http://localhost";
+static QString site_url = "http://localhost:3000/api/ping";
 
 class RestApi : public QObject
 {

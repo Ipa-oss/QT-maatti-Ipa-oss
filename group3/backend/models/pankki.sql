@@ -135,10 +135,12 @@ CREATE TABLE `tilitapahtumat` (
   `CurDate` datetime NOT NULL,
   `Tapahtuma` varchar(255) NOT NULL,
   `Summa` float DEFAULT NULL,
+  `idTilitapahtumat` int NOT NULL,
+  PRIMARY KEY (`idTilitapahtumat`),
   KEY `Tilinumero_idx` (`Tilinumero`),
   KEY `idKortti_idx` (`idKortti`),
-  CONSTRAINT `idKortti` FOREIGN KEY (`idKortti`) REFERENCES `kortti` (`idKortti`) ON DELETE RESTRICT ON UPDATE CASCADE,
-  CONSTRAINT `Tilinumero` FOREIGN KEY (`Tilinumero`) REFERENCES `tilit` (`Tilinumero`) ON DELETE RESTRICT ON UPDATE CASCADE
+  CONSTRAINT `idKortti_Tilitapahtumat` FOREIGN KEY (`idKortti`) REFERENCES `kortti` (`idKortti`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `Tilinumero_Tilitapahtumat` FOREIGN KEY (`Tilinumero`) REFERENCES `tilit` (`Tilinumero`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -160,4 +162,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-03-19 12:12:13
+-- Dump completed on 2026-03-19 13:02:18

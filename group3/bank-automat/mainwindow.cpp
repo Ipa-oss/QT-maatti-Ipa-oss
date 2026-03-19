@@ -6,9 +6,18 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    pKortinlukija = new Kortinlukija(this);
+    pKortinlukija->readInfo();
+    connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&MainWindow::handleCardNumber);
+    qDebug()<<pKortinlukija->open();
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::handleCardNumber(QByteArray a)
+{
+    qDebug()<<"CardNumber = "<<a;
 }

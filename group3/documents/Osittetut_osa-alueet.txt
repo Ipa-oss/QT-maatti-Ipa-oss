@@ -1,34 +1,58 @@
 UI
 	Idle-ikkuna.ui/cpp/h (MainWindow)
-	Pin-ikkuna.ui/cpp/h
+	Pin.ui/cpp/h
 		10-sekunnin timeout.
 		3-Väärän-Lukitus.
 		Graafinen numeronäppäimistö.
 		Virheilmoitus, jos pin väärin.
-	Käyttöliittymä.ui/cpp/h
+	Käyttäjä.ui/cpp/h
 		30-sekunnin timeout.
-		Nosto 20/50€ osissa. (Kysy lisää opettajalta.)
-			Graafinen numeronäppäimistö tai napit.
-		Tilitapahtumien tarkastelu, 10-viimeisintä kerrallaan.
-			Edes/taakse napit.
+		Näytä saldo-nappi.
+		Näytä tilitapahtumat-nappi.
+		Nosta rahaa-nappi.
+		Nosta luottoa-nappi.
+		Log out-nappi.
+	Saldoui.ui/cpp/h
+		30-sekunnin timeout.
 		Saldon näyttö.
 		Luottorajan näyttö.
 		Käytetyn luoton näyttö miinuksena.
-		Log out nappi.
+		Takaisin päänäkymään-nappi.
+	Tilitapahtumat.ui/cpp/h
+		30-sekunnin timeout.
+		Tilitapahtumien tarkastelu, 10-viimeisintä kerrallaan.
+			Edes/taakse napit.
+		Takaisin päänäkymään-nappi.
+	Nostoui.ui/cpp/h
+		30-sekunnin timeout.
+		Nosto 20/50€ osissa. (Kysy lisää opettajalta.)
+			Graafinen numeronäppäimistö tai napit.
+		Peruuta-nappi.
 HTTP
-	Pin-näkymässä
-		CRUD-operaatioiden kutsu
-			Pin-lukitus.
-			Pin-tarkistus (Authorization & Authentication).
-	Käyttöliittymässä
-		CRUD-operaatioiden kutsu
-			Saldon listaus.
-			Luoton listaus.
-			Luottorajan listaus.
-			Nosto.
-			Tilitapahtumat.
-			Tokenin mitätöinti.
-			Tokenin vastaanotto.
+	RestAPI.cpp/h
+		Pin-näkymässä
+			CRUD-operaatioiden kutsu
+				Pin-lukitus.
+				Pin-tarkistus (Authorization & Authentication).
+		Käyttöliittymässä
+			CRUD-operaatioiden kutsu
+				Tokenin mitätöinti.
+				Tokenin vastaanotto.
+		Saldo-näkymässä
+			CRUD-operaatioiden kutsu
+				Saldon listaus.
+				Luoton listaus.
+				Luottorajan listaus.
+				Tokenin mitätöinti.
+		Nosto-näkymässä
+			CRUD-operaatioiden kutsu
+				Nosto luottotililtä.
+				Nosto debit-tililtä.
+				Tokenin mitätöinti.
+		Tilitapahtumat-näkymässä
+			CRUD-operaatioiden kutsu
+				Tilitapahtumien haku.
+				Tokenin mitätöinti.
 Kortinlukija
 	Kortin lukeminen ja lähettäminen HTTP:lle. (Täydennetään kun saadaan laite.)
 RestAPI
@@ -40,3 +64,25 @@ RestAPI
 		(Kortti_tili-taulu)
 	Vastaanotetun pin-koodin hashaaminen
 	Tokenin generointi ja lähetys
+Admin-sovellus
+	Kirjautumisikkuna.ui/cpp/h
+		Authentication ja authorization. Salasana tallennettu RestAPIin.
+	Käyttöliittymä.ui/cpp/h.
+		30-sekunnin timeout.
+		Log out nappi.
+	Korttien hallinta.ui/cpp/h
+		30-sekunnin timeout.
+		Korttien poisto.
+		Korttien lisäys.
+		CRUD-operaatiot.
+	Tilien hallinta.ui/cpp/h
+		30-sekunnin timeout.
+		Tilien poisto.
+		Tilien lisäys.
+		CRUD-operaatiot.
+	Käyttäjien hallinta.ui/cpp/h
+		30-sekunnin timeout.
+		Käyttäjien poisto.
+		Käyttäjien lisäys.
+		Käyttäjien yhteystietojen päivitys.
+		CRUD-operaatiot.

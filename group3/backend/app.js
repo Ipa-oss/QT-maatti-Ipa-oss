@@ -15,8 +15,8 @@ const db = mysql.createConnection({
 });
 
 db.connect( (err) => {
-    if (err) throw err;
-    console.log('Yhdistetty');
+    if (err) console.log(err);
+    else console.log('Yhdistetty');
 });
 
 app.use(cors());
@@ -25,6 +25,12 @@ app.get('/api/ping', (req, res) => {
     res.send({
         msg: 'Hello from Express'
     });
+});
+
+db.query('SELECT * from tilit as solution', (err, rows, fields) => {
+  if (err) throw err
+
+  console.log('Tilit', rows[0].solution);
 });
 
 app.listen(port, () => {

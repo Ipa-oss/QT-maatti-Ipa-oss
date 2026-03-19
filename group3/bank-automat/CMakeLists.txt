@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.19)
 project(bank-automat LANGUAGES CXX)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Widgets SerialPort) # Kortinlukija
+
 
 qt_standard_project_setup()
 
@@ -15,6 +17,7 @@ qt_add_executable(bank-automat
     kayttaja.h kayttaja.cpp kayttaja.ui
     nostoui.h nostoui.cpp nostoui.ui
     restapi.h restapi.cpp
+    kortinlukija.h kortinlukija.cpp
     saldoui.h saldoui.cpp saldoui.ui
     tilitapahtumat.h tilitapahtumat.cpp tilitapahtumat.ui
 
@@ -26,6 +29,8 @@ target_link_libraries(bank-automat
         Qt::Widgets
 	Qt::Network
 )
+target_link_libraries(bank-automat PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::SerialPort)
+
 
 include(GNUInstallDirs)
 

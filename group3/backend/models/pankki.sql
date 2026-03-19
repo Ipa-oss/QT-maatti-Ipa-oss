@@ -81,8 +81,8 @@ CREATE TABLE `kortti_tilit` (
   `Tilinumero` int NOT NULL,
   PRIMARY KEY (`idKortti`,`Tilinumero`),
   KEY `Tilinumero_idx` (`Tilinumero`),
-  CONSTRAINT `idKortti_KT` FOREIGN KEY (`idKortti`) REFERENCES `kortti` (`idKortti`),
-  CONSTRAINT `Tilinumero_KT` FOREIGN KEY (`Tilinumero`) REFERENCES `tilit` (`Tilinumero`)
+  CONSTRAINT `idKortti_KT` FOREIGN KEY (`idKortti`) REFERENCES `kortti` (`idKortti`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `Tilinumero_KT` FOREIGN KEY (`Tilinumero`) REFERENCES `tilit` (`Tilinumero`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -135,7 +135,7 @@ CREATE TABLE `tilitapahtumat` (
   `CurDate` datetime NOT NULL,
   `Tapahtuma` varchar(255) NOT NULL,
   `Summa` float DEFAULT NULL,
-  `idTilitapahtumat` int NOT NULL,
+  `idTilitapahtumat` int NOT NULL AUTO_INCREMENT,
   PRIMARY KEY (`idTilitapahtumat`),
   KEY `Tilinumero_idx` (`Tilinumero`),
   KEY `idKortti_idx` (`idKortti`),

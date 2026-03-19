@@ -1,28 +1,56 @@
 @startuml
 frame Pankkiautomaatti {
-actor Asiakas
-usecase sisään as "Kirjaudu sisään"
-usecase saldo as "Näytä saldo"
-usecase tapahtumat as "Selaa tilitapahtumia"
-usecase nosta as "Nosta rahaa"
-usecase ulos as "Kirjaudu ulos"
-usecase luottonosto as "Nosta luottoa"
-actor Pankki as "<<Järjestelmä>>\nPankki"
-actor Admin
-Asiakas -- saldo
-Asiakas -- tapahtumat
-Asiakas -- nosta
-Asiakas -- luottonosto
-saldo ..> sisään : "<<include>>"
-Asiakas -- ulos
-ulos ..> sisään : "<<include>>"
-tapahtumat ..> sisään : "<<include>>"
-nosta ..> sisään : "<<include>>"
-luottonosto ..> sisään : "<<include>>"
-saldo -- Pankki
-tapahtumat -- Pankki
-nosta -- Pankki
-ulos -- Pankki
-luottonosto -- Pankki
+	actor Asiakas
+	usecase sisään as "Kirjaudu sisään"
+	usecase saldo as "Näytä saldo"
+	usecase tapahtumat as "Selaa tilitapahtumia"
+	usecase nosta as "Nosta rahaa"
+	usecase ulos as "Kirjaudu ulos"
+	usecase luottonosto as "Nosta luottoa"
+	actor Pankki as "<<Järjestelmä>>\nPankki"
+	actor RFIDK as "RFID-Kortti"
+	actor RFIDL as "RFID-Lukulaite"
+	Asiakas -- saldo
+	Asiakas -- tapahtumat
+	Asiakas -- nosta
+	Asiakas -- luottonosto
+	saldo ..> sisään : "<<include>>"
+	Asiakas -- ulos
+	ulos ..> sisään : "<<include>>"
+	tapahtumat ..> sisään : "<<include>>"
+	nosta ..> sisään : "<<include>>"
+	luottonosto ..> sisään : "<<include>>"
+	Pankki -- saldo
+	Pankki -- tapahtumat
+	Pankki -- nosta
+	Pankki -- ulos
+	Pankki -- luottonosto
+	sisään -- RFIDK
+	sisään -- RFIDL
+}
+frame "Henkilökunnan sovellus" {
+	actor Admin as "Käyttäjä"
+	actor AdminPankki as "<<Järjestelmä>>\nPankki"
+	actor ARFIDK as "RFID-Kortti"
+	actor ARFIDL as "RFID-Lukulaite"
+	usecase kortti as "Korttien hallinta"
+	usecase tili as "Tilien hallinta"
+	usecase käyttäjä as "Käyttäjien hallinta"
+	usecase adminsisään as "Kirjaudu sisään"
+	usecase adminulos as "Kirjaudu ulos"
+	Admin -- kortti
+	Admin -- tili
+	Admin -- käyttäjä
+	Admin -- adminulos
+	adminulos ..> adminsisään : "<<include>>"
+	tili ..> adminsisään : "<<include>>"
+	käyttäjä ..> adminsisään : "<<include>>"
+	kortti ..> adminsisään : "<<include>>"
+	AdminPankki -- kortti
+	AdminPankki -- tili
+	AdminPankki -- käyttäjä
+	AdminPankki -- adminulos
+	ARFIDK -- kortti
+	ARFIDL -- kortti
 }
 @enduml

@@ -16,27 +16,14 @@ void Kortinlukija::readInfo()
 {
     const auto serialPortInfos = QSerialPortInfo::availablePorts();
     for (const QSerialPortInfo &portInfo : serialPortInfos) {
-        qDebug() << "\n"
-                 << "Port:" << portInfo.portName() << "\n"
-                 << "Location:" << portInfo.systemLocation() << "\n"
-                 << "Description:" << portInfo.description() << "\n"
-                 << "Manufacturer:" << portInfo.manufacturer() << "\n"
-                 << "Serial number:" << portInfo.serialNumber() << "\n"
-                 << "Vendor Identifier:"
-                 << (portInfo.hasVendorIdentifier()
-                         ? QByteArray::number(portInfo.vendorIdentifier(), 16)
-                         : QByteArray()) << "\n"
-                 << "Product Identifier:"
-                 << (portInfo.hasProductIdentifier()
-                         ? QByteArray::number(portInfo.productIdentifier(), 16)
-                         : QByteArray());
+        usedPort = portInfo.portName();
     }
 }
 
 bool Kortinlukija::open()
 {
     bool returnValue = false;
-    port->setPortName("COM3");
+    port->setPortName(usedPort);
     returnValue = port->open(QIODeviceBase::ReadOnly);
     if (returnValue == true){
         connect(port,&QSerialPort::readyRead,this,&Kortinlukija::handleInterrupt);
@@ -51,7 +38,10 @@ void Kortinlukija::handleInterrupt()
 
     buffer.append(luettu);
     if(buffer.contains('\n')){
-        qDebug()<<(QString::fromUtf8(buffer));
+        buffer.replace("\r","");
+        buffer.replace("\n","");
+        buffer.replace("-","");
+        buffer.replace(">","");
         emit sendSerialData(buffer);
         buffer = "";
     }

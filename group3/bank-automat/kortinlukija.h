@@ -22,6 +22,7 @@ private slots:
 
 private:
     QSerialPort * port;
+    QString usedPort;
 };
 
 #endif // KORTINLUKIJA_H

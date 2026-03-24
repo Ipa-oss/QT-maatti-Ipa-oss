@@ -23,7 +23,7 @@ NostoUi::~NostoUi()
 void NostoUi::nostoButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
-    if (nostoTyyppi==true){
+    if (nostoTyyppi==true){ //The more I look at this, the more disqusting it gets.
         if (button->objectName()=="nappi20"){
             qDebug()<<"nappi20";
         }else if (button->objectName()=="nappi50"){
@@ -35,7 +35,7 @@ void NostoUi::nostoButtonHandler()
         }else if (button->objectName()=="nappiPeru"){
             qDebug()<<"nappiPeru";
         }else{
-            qDebug()<<"ERROR: Button not found by buttonHandler.";
+            qCritical()<<"ERROR: Button not found by buttonHandler.";
         }
     }else if (nostoTyyppi==false){
         if (button->objectName()=="nappi20"){
@@ -49,9 +49,9 @@ void NostoUi::nostoButtonHandler()
         }else if (button->objectName()=="nappiPeru"){
             qDebug()<<"nappiPeru";
         }else{
-            qDebug()<<"ERROR: Button not found by buttonHandler.";
+            qCritical()<<"ERROR: Button not found by buttonHandler.";
         }
     }else{
-        qDebug()<<"ERROR: Account type detection failed.";
+        qCritical()<<"ERROR: Account type detection failed.";
     }
 }

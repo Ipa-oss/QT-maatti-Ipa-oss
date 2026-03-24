@@ -1,6 +1,7 @@
 #include "kortinlukija.h"
 #include <QDebug>
 
+
 Kortinlukija::Kortinlukija(QObject *parent):QObject(parent)
 {
     qDebug("Reader luotu");

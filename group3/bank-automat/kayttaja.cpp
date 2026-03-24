@@ -33,6 +33,6 @@ void Kayttaja::kayttajaButtonHandler()
     }else if (button->objectName()=="nappiUlos"){
         qDebug()<<"nappiUlos";
     }else{
-        qDebug()<<"ERROR: Button not found by buttonHandler.";
+        qCritical()<<"ERROR: Button not found by buttonHandler.";
     }
 }

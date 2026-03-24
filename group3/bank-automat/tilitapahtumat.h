@@ -17,6 +17,7 @@ public:
 
 private:
     Ui::Tilitapahtumat *ui;
+    void tilitapahtumatButtonHandler();
 };
 
 #endif // TILITAPAHTUMAT_H

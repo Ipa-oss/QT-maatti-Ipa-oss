@@ -14,7 +14,8 @@ class saldoui : public QWidget
 public:
     explicit saldoui(QWidget *parent = nullptr);
     ~saldoui();
-
+private slots:
+    void saldoButtonHandler();
 private:
     Ui::saldoui *ui;
 };

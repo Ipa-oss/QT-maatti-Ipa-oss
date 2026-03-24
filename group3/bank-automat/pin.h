@@ -15,9 +15,12 @@ public:
     explicit Pin(QWidget *parent = nullptr);
     ~Pin();
 private slots:
-    void pinButtonHandler();
+    void pinNumberButtonHandler();
+    void pinOperationButtonHandler();
 private:
     Ui::Pin *ui;
+    QString pinNumber; //We save actual inputted pin here.
+    QString pinLength; //We will use this one to display the length of the inputted pin in the line-edit.
 };
 
 #endif // PIN_H

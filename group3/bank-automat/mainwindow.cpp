@@ -10,6 +10,8 @@ MainWindow::MainWindow(QWidget *parent)
     pKortinlukija->readInfo();
     connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&MainWindow::handleCardNumber);
     qDebug()<<pKortinlukija->open();
+    pPin = new Pin();
+    pPin->show();
 }
 
 MainWindow::~MainWindow()

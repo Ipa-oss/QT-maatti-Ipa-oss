@@ -15,11 +15,11 @@
   </property>
   <layout class="QFormLayout" name="formLayout">
    <item row="0" column="0">
-    <layout class="QVBoxLayout" name="verticalLayout_2">
+    <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_2">
+      <layout class="QHBoxLayout" name="horizontalLayout">
        <item>
-        <widget class="QPushButton" name="tapahtumatSeur_2">
+        <widget class="QPushButton" name="tapahtumatSeur">
          <property name="font">
           <font>
            <pointsize>20</pointsize>
@@ -31,7 +31,7 @@
         </widget>
        </item>
        <item>
-        <spacer name="horizontalSpacer_2">
+        <spacer name="horizontalSpacer">
          <property name="orientation">
           <enum>Qt::Orientation::Horizontal</enum>
          </property>
@@ -44,7 +44,7 @@
         </spacer>
        </item>
        <item>
-        <widget class="QPushButton" name="tapahtumatEdel_2">
+        <widget class="QPushButton" name="tapahtumatEdel">
          <property name="font">
           <font>
            <pointsize>20</pointsize>
@@ -58,7 +58,7 @@
       </layout>
      </item>
      <item>
-      <widget class="QLabel" name="label_3">
+      <widget class="QLabel" name="label">
        <property name="font">
         <font>
          <pointsize>20</pointsize>
@@ -70,7 +70,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QListView" name="tilitapahtumat_2">
+      <widget class="QListView" name="tilitapahtumat">
        <property name="font">
         <font>
          <pointsize>20</pointsize>

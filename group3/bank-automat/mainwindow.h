@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include <QByteArray>
 #include "kortinlukija.h"
+#include "pin.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -25,5 +26,6 @@ public slots:
 private:
     Ui::MainWindow *ui;
     Kortinlukija * pKortinlukija;
+    Pin* pPin;
 };
 #endif // MAINWINDOW_H

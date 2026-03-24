@@ -37,6 +37,17 @@ const asiakasController = {
             }
             res.json(asiakas);
         })
+    },
+    
+    createAsiakas: (req, res) => {
+        const asiakasData = req.body;
+        Asiakas.createAsiakas(asiakasData, (err, newAsiakas) => {
+            if (err) {
+                console.error('Virhe asiakkaan luomisessa:', err);
+                return res.status(500).json({ error: 'Asiakkaan luominen epäonnistui' });
+            }
+            res.status(201).json(newAsiakas);
+        });
     }
 };
 

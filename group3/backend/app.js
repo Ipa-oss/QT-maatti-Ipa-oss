@@ -9,6 +9,7 @@ require('./config/db'); // DB Yhteys
 app.use(cors());
 app.use(express.json());
 
+
 app.use('/api', require('./routes/api'));
 
 app.listen(port, () => {

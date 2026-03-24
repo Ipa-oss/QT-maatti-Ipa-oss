@@ -9,7 +9,8 @@ MainWindow::MainWindow(QWidget *parent)
     pKortinlukija = new Kortinlukija(this);
     pKortinlukija->readInfo();
     connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&MainWindow::handleCardNumber);
-    qDebug()<<pKortinlukija->open();
+    pKortinlukija->open();
+    //Debuggaamista varten:
     pPin = new Pin();
     pPin->show();
 }
@@ -19,7 +20,7 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::handleCardNumber(QByteArray a)
+void MainWindow::handleCardNumber(QByteArray cardNumber)
 {
-    qDebug()<<"CardNumber = "<<a;
+    qDebug()<<"CardNumber = "<<cardNumber;
 }

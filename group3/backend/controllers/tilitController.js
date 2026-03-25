@@ -1,9 +1,9 @@
 const Tili = require('../models/tilit');
 
 const tilitController = {
-    getTiliById: (req, res) => {
-        const id = req.params.id;
-        Tili.getTiliById(id, (err, tilit) => {
+    getTili: (req, res) => {
+        const tilinumero = req.params.tilinumero;
+        Tili.getTili(tilinumero, (err, tilit) => {
             if (err) {
                 console.error('Virhe tilien hakemisessa:', err);
                 return res.status(500).json({ error: 'Tilien hakeminen epäonnistui' });
@@ -12,6 +12,47 @@ const tilitController = {
                 return res.status(404).json({ error: 'Tilitietoja ei löydy' });
             }
             res.json(tilit);
+        });
+    },
+    createTili: (req, res) => {
+        const tiliData = req.body;
+        Tili.createTili(tiliData, (err, newTili) => {
+            if (err) {
+                console.error('Virhe tilin luomisessa:', err);
+                return res.status(500).json({ error: 'Tilin luominen epäonnistui' });
+            }
+            res.status(201).json(newTili);
+        });
+    },
+    editSaldo: (req, res) => {
+        const tilinumero = req.params.tilinumero;
+        // Tarkistetaan, että body sisältää Saldo-kentän ja että se on numero
+        if (!req.body || isNaN(req.body.Saldo)) {
+            return res.status(400).json({ error: 'Saldo Kenttä puuttuu tai on virheellinen' });
+        };
+        const { Saldo } = req.body;
+        Tili.editSaldo(tilinumero, Saldo, (err, result) => {
+            if (err) {
+                console.error('Virhe saldon päivittämisessä:', err);
+                return res.status(500).json({ error: 'Saldon päivittäminen epäonnistui' });
+            }
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ error: 'Tiliä ei löydy' });
+            }
+            res.json({ message: 'Saldo päivitetty onnistuneesti' });
+        });
+    },
+    deleteTili: (req, res) => {
+        const tilinumero = req.params.tilinumero;
+        Tili.deleteTili(tilinumero, (err, result) => {
+            if (err) {
+                console.error('Virhe tilin poistamisessa:', err);
+                return res.status(500).json({ error: 'Tilin poistaminen epäonnistui' });
+            }
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ error: 'Tiliä ei löydy' });
+            }
+            res.json({ message: 'Tili poistettu onnistuneesti' });
         });
     }
 };

@@ -11,7 +11,13 @@ router.get('/asiakkaat/puhelin/:phone', asiakasController.getAsiakasByPhone);
 
 router.post('/asiakkaat', asiakasController.createAsiakas);
 
-router.get('/tilit/:id', tilitController.getTiliById);
+router.get('/tilit/:tilinumero', tilitController.getTili);
+
+router.post('/tilit', tilitController.createTili);
+
+router.put('/tilit/:tilinumero/saldo', tilitController.editSaldo);
+
+router.delete('/tilit/:tilinumero', tilitController.deleteTili);
 
 
 // Testireitti

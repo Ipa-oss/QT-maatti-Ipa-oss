@@ -2,6 +2,7 @@
 #define PIN_H
 
 #include <QWidget>
+#include "kayttaja.h"
 
 namespace Ui {
 class Pin;
@@ -19,8 +20,11 @@ private slots:
     void pinOperationButtonHandler();
 private:
     Ui::Pin *ui;
-    QString pinNumber; //We save actual inputted pin here.
-    QString pinLength; //We will use this one to display the length of the inputted pin in the line-edit.
+    QString pinNumber; //Tähän tallennetaan pin-koodi.
+    QString pinLength; //Tähän tallennetaan pin-koodin pituus *-merkkeinä line-edittiä varten.
+    QString hash = "0000"; //Tähän tallennetaan RestAPI:n hashaama pin-koodi. Alustettu 0000 debuggausta varten.
+    QString correctHash = "0000"; //Tähän tallennetaan tietokannasta haettu pin-koodi. -//-
+    Kayttaja* pKayttaja = nullptr;
 };
 
 #endif // PIN_H

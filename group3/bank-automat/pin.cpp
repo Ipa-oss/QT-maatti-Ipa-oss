@@ -28,6 +28,9 @@ Pin::~Pin()
 void Pin::pinNumberButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
+    if (ui->pinNaytto->text()=="Väärä Pin."){
+        ui->pinNaytto->clear();
+    }
     pinNumber.append(button->text());
     pinLength.append("*");
     ui->pinNaytto->setText(pinLength);
@@ -44,7 +47,22 @@ void Pin::pinOperationButtonHandler()
         ui->pinNaytto->setText(pinLength);
     }else if (button->objectName()=="nappiOK"){
         //Lähetä pin RestAPIin.
-        qDebug()<<"OK-nappia painettu.";
+        /*pRestAPI = new RestAPI(this);
+        hash = pRestAPI->calculateHash(pinNumber);
+        correctHash = pRestAPI->getHash(cardNumber);*/
+        if (hash==""){
+            qCritical()<<"ERROR: Password hashing failed.";
+        }else if (correctHash==""){
+            qCritical()<<"ERROR: Failed to get hash from RestAPI.";
+        }else if (hash==correctHash){
+            pKayttaja = new Kayttaja();
+            this->hide();
+            pKayttaja->show();
+        }else{
+            pinNumber.clear();
+            pinLength.clear();
+            ui->pinNaytto->setText("Väärä Pin.");
+        }
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler."; //QErrorMessage luokalla voidaan tehdä error popup.
     }

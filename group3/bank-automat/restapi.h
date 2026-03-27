@@ -12,7 +12,7 @@
 #include <qeventloop.h>
 
 static QString site_url = "http://localhost:3000/api/ping";
-static QString asiakas_url = "http://localhost:3000/api/asiakkaat";
+static QString asiakas_url = "http://localhost:3000/api/asiakkaat/";
 
 class RestApi : public QObject
 {
@@ -20,7 +20,6 @@ class RestApi : public QObject
 public:
     RestApi();
 public slots:
-    void http();
     QString kaikki_asiakkaat(int, QString);
 private:
     QNetworkAccessManager *manager;

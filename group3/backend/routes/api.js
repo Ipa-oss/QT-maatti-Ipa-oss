@@ -22,7 +22,11 @@ router.delete('/tilit/:tilinumero', tilitController.deleteTili);
 
 router.post('/kortti', korttiController.createKortti);
 
+router.get('/kortti/:idKortti', korttiController.getKorttiById);
+
 router.post('/kortti/check-pin', korttiController.checkPin);
+
+router.get('/tilit/kortti/:idKortti', tilitController.getTiliByKortti);
 
 // Testireitti
 router.get('/ping', (req, res) => {

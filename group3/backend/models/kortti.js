@@ -32,6 +32,12 @@ const kortti = {
         "pin": "1234" 
     }
     */
+    getKorttiById: (idKortti, callback) => {
+        db.query('SELECT * FROM kortti WHERE idKortti = ?', [idKortti], (err, results) => {
+            if (err) return callback(err);
+            callback(null, results[0]);
+        });
+    },
     checkPin: (korttiId, pin, callback) => {
         db.query('SELECT Pin FROM kortti WHERE idKortti = ?', [korttiId], (err, results) => {
             if (err) return callback(err);

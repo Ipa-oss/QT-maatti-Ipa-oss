@@ -7,6 +7,13 @@ const tili = {
             callback(null, results);
         });
     },
+    getTiliByKortti: (idKortti, callback) => {
+        db.query('SELECT t.* FROM tilit t JOIN kortti_tilit kt ON t.Tilinumero = kt.Tilinumero join kortti k ON kt.idKortti = k.idKortti WHERE k.idKortti = ?', 
+            [idKortti], (err, results) => {
+            if (err) return callback(err);
+            callback(null, results);
+        });
+    },
     createTili: (tiliData, callback) => {
         const { idAsiakas, Saldo, Luottoraja } = tiliData;
         db.query('INSERT INTO tilit (idAsiakas, Saldo, Luottoraja) VALUES (?, ?, ?)', 

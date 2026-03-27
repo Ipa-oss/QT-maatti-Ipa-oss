@@ -14,6 +14,19 @@ const tilitController = {
             res.json(tilit);
         });
     },
+    getTiliByKortti: (req, res) => {
+        const idKortti = req.params.idKortti;
+        Tili.getTiliByKortti(idKortti, (err, tilit) => {
+            if (err) {
+                console.error('Virhe tilien hakemisessa:', err);
+                return res.status(500).json({ error: 'Tilien hakeminen epäonnistui' });
+            }
+            if (!tilit || tilit.length === 0) {
+                return res.status(404).json({ error: 'Tilitietoja ei löydy kortille' });
+            }
+            res.json(tilit);
+        });
+    },
     createTili: (req, res) => {
         const tiliData = req.body;
         Tili.createTili(tiliData, (err, newTili) => {

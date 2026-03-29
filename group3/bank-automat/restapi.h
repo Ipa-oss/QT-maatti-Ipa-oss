@@ -19,9 +19,12 @@ class RestApi : public QObject
     Q_OBJECT
 public:
     RestApi();
+    void kortinPin(QString,QString);
 public slots:
     void http();
     QString kaikki_asiakkaat(int, QString);
+signals:
+    void pinChecked(bool);
 private:
     QNetworkAccessManager *manager;
 };

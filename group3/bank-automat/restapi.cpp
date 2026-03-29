@@ -60,3 +60,36 @@ QString RestApi::kaikki_asiakkaat(int id, QString method)
     loop.exec();
     return returnValue;
 }
+
+void RestApi::kortinPin(QString cardNumber, QString pin)
+{
+    QString kortinPin_url = "http://localhost:3000/api/kortti/check-pin";
+    QNetworkRequest request(kortinPin_url);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+
+    QJsonObject tiedot;
+    tiedot.insert("idKortti", cardNumber);
+    tiedot.insert("pin", pin);
+    QJsonDocument doc(tiedot);
+    QByteArray data = doc.toJson();
+
+    QNetworkReply *reply = manager->post(request, data);
+
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            return;
+        }
+
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonObject vastaus = json_doc.object();
+        qDebug()<<vastaus; //jos pin oikea saadaan QJsonObject({"valid":true})
+
+        bool oikeaPin = vastaus["valid"].toBool(false); //jos oikea pin muutetaan oikeaPin = true
+        emit pinChecked(oikeaPin); //lähettää signaalin
+        reply->deleteLater();
+    });
+}

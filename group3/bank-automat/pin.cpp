@@ -1,5 +1,6 @@
 #include "pin.h"
 #include "ui_pin.h"
+#include <QDebug>
 
 Pin::Pin(QWidget *parent)
     : QWidget(parent)
@@ -25,6 +26,12 @@ Pin::~Pin()
     delete ui;
 }
 
+void Pin::handleCardNumber(QByteArray cardNumber)
+{
+    this->card = QString::fromUtf8(cardNumber);
+    qDebug()<<"pin handleCardNumber " << card;
+}
+
 void Pin::pinNumberButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
@@ -46,11 +53,32 @@ void Pin::pinOperationButtonHandler()
         pinLength.removeLast();
         ui->pinNaytto->setText(pinLength);
     }else if (button->objectName()=="nappiOK"){
+        qDebug()<<"ok nappi painettu";
+        qDebug()<< card;
+        pRestApi = new RestApi();
+        if(card == "06000640F7"){ //poistettava kun tietokanta muutettu
+            qDebug()<<"kortti:" << card;
+            QString idKortti = "2"; //poistettava kun tietokanta muutettu
+            pRestApi->kortinPin(idKortti,pinNumber); //idKortin tilalle card kun tietokanta muutettu
+            qDebug()<<"id"<<idKortti;
+            qDebug()<<"pin"<<pinNumber;
+            connect(pRestApi, &RestApi::pinChecked,[&](bool oikeaPin){ //vastaanottaa signaalin.
+                if(oikeaPin){
+                    qDebug()<<"oikea pin";
+                    pKayttaja = new Kayttaja();
+                    this->hide();
+                    pKayttaja->show();
+                }
+                else{
+                    qDebug()<<"Väärä pin";
+                }
+            });
+        }
         //Lähetä pin RestAPIin.
         /*pRestAPI = new RestAPI(this);
         hash = pRestAPI->calculateHash(pinNumber);
         correctHash = pRestAPI->getHash(cardNumber);*/
-        if (hash==""){
+        /*if (hash==""){
             qCritical()<<"ERROR: Password hashing failed.";
         }else if (correctHash==""){
             qCritical()<<"ERROR: Failed to get hash from RestAPI.";
@@ -62,7 +90,7 @@ void Pin::pinOperationButtonHandler()
             pinNumber.clear();
             pinLength.clear();
             ui->pinNaytto->setText("Väärä Pin.");
-        }
+        }*/
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler."; //QErrorMessage luokalla voidaan tehdä error popup.
     }

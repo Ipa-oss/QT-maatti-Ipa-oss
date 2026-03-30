@@ -14,8 +14,22 @@ Tämä github repositorio sisältää keväällä 2026 tehtyyn pankkiautomaattip
 
 ## express.js backend (Vastuuhenkilö: Daniel Nylander)
 
+### Teknologia
+- **Express.js** - Web-palvelin rakenne
+- **MySQL** - Tietokanta
+- **bcrypt** - Salasanan salaus
+- **jwt** - Web tokenit
+- **CORS** - Cross-Origin Resource Sharing
 
-
+### .env esimerkki
+```
+PORT=3000
+DB_HOST=localhost
+DB_USER=mysql_user
+DB_PASSWORD=your_mysql_password
+DB_NAME=pankki
+DB_PORT=3306
+```
 ## RFID-Kortinlukija (Vastuuhenkilö: Juha Katajamaa)
 
 

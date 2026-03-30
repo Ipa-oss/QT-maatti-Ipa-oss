@@ -6,7 +6,7 @@ Tämä github repositorio sisältää keväällä 2026 tehtyyn pankkiautomaattip
 
 ## MySQL-tietokanta
 
-
+![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/PankkiProjekti_ER_diagram.png "MYSQL Tietokanta")
 
 ## Qt-käyttöliittymä (Vastuuhenkilö: Ilari Bäckman)
 

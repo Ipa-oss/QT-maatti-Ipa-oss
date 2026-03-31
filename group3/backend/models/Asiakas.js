@@ -20,19 +20,19 @@ const Asiakas = {
         });
     },
     createAsiakas: (asiakasData, callback) => {
-        let { Etunimi, Sukunimi, Osoite, Puhelinnumero } = asiakasData;
+        const { etunimi, sukunimi, osoite, puhelinnumero } = asiakasData;
         db.query('INSERT INTO asiakas (Etunimi, Sukunimi, Osoite, Puhelinnumero) VALUES (?, ?, ?, ?)', 
-            [Etunimi, Sukunimi, Osoite, Puhelinnumero], (err, result) => {
+            [etunimi, sukunimi, osoite, puhelinnumero], (err, result) => {
                 if (err) return callback(err);
                 callback(null, { id: result.insertId, ...asiakasData });
             });
     }
     /* createAsiakas body esim: 
     {
-         "Etunimi": "Matti",
-         "Sukunimi": "Meikäläinen",
-         "Osoite": "Meikäläisenkatu 1",
-         "Puhelinnumero": "0401234567"
+         "etunimi": "Matti",
+         "sukunimi": "Meikäläinen",
+         "osoite": "Meikäläisenkatu 1",
+         "puhelinnumero": "0401234567"
     }
     */
 };

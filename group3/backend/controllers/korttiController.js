@@ -27,6 +27,19 @@ const korttiController = {
             });
         });
     },
+    getKorttiById: (req, res) => {
+        const idKortti = req.params.idKortti;
+        kortti.getKorttiById(idKortti, (err, korttiData) => {
+            if (err) {
+                console.error('Virhe kortin hakemisessa:', err);
+                return res.status(500).json({ error: 'Kortin hakeminen epäonnistui' });
+            }
+            if (!korttiData) {
+                return res.status(404).json({ error: 'Korttia ei löydy' });
+            }
+            res.json(korttiData);
+        });
+    },
     checkPin: (req, res) => {
         const { idKortti, pin } = req.body;
         kortti.checkPin(idKortti, pin, (err, isMatch) => {
@@ -34,7 +47,6 @@ const korttiController = {
                 console.error('Virhe PIN-koodin tarkistamisessa:', err);
                 return res.status(500).json({ error: 'PIN-koodin tarkistaminen epäonnistui' });
             }
-            // Jos korttia ei löydy
             if (isMatch === null) {
                 return res.status(404).json({ error: 'Korttia ei löydy' });
             }

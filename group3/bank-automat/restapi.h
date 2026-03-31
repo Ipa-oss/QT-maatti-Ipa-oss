@@ -21,6 +21,7 @@ public:
     RestApi();
 public slots:
     QString kaikki_asiakkaat(int, QString);
+    QString Kortti(QString);
 private:
     QNetworkAccessManager *manager;
 };

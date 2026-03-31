@@ -1,18 +1,14 @@
 #include "restapi.h"
 
 RestApi::RestApi() {
-    //QNetworkRequest request(site_url);
-   // request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-
     manager = new QNetworkAccessManager();
 }
 
 QString RestApi::kaikki_asiakkaat(int id, QString method)
 {
-    qDebug()<<asiakas_url;
     asiakas_url += QString::number(id);
-    qDebug()<<asiakas_url;
     QNetworkRequest request(asiakas_url);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     QNetworkReply *reply = manager->get(request);
 
     QEventLoop loop;
@@ -49,6 +45,7 @@ QString RestApi::kortti(QString id, QString method)
     kortti_url += id;
     qDebug() << kortti_url;
     QNetworkRequest request(kortti_url);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     QNetworkReply *reply = manager->get(request);
 
     QEventLoop loop;
@@ -87,7 +84,7 @@ void RestApi::kortinPin(QString cardNumber, QString pin)
 {
     QString kortinPin_url = "http://localhost:3000/api/kortti/check-pin";
     QNetworkRequest request(kortinPin_url);
-    //request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json"); // Turha sentä valmiiksi laitettu jo construktorissa.
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
     QJsonObject tiedot;
     tiedot.insert("idKortti", cardNumber);

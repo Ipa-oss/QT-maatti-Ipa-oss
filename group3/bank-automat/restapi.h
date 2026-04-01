@@ -11,9 +11,7 @@
 #include <QObject>
 #include <qeventloop.h>
 
-static QString site_url = "http://localhost:3000/api/ping";
-static QString asiakas_url = "http://localhost:3000/api/asiakkaat/";
-static QString kortti_url = "http://localhost:3000/api/kortti/";
+static QString site_url = "http://localhost:3000/api/";
 
 class RestApi : public QObject
 {
@@ -24,6 +22,7 @@ public:
 public slots:
     QString kaikki_asiakkaat(int, QString);
     QString kortti(QString, QString);
+    bool saldo(QString, int);
 signals:
     void pinChecked(bool);
 private:

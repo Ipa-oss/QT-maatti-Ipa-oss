@@ -20,9 +20,10 @@ void Tilitapahtumat::tilitapahtumatButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
     if (button->objectName()=="palaa"){
-        qDebug()<<"tilitapahtumat.hide();";
+        delete this;
     }else if (button->objectName()=="tapahtumatEdel"){ //Näiden nimiä pitää ehkä muuttaa.
         qDebug()<<"Näytä edelliset 10 tilitapahtumaa.";
+        //ui->tilitapahtumat->dosomething //No clue how qlistview works
     }else if (button->objectName()=="tapahtumatSeur"){
         qDebug()<<"Näytä seuraavat 10 tilitapahtumaa.";
     }else{

@@ -19,6 +19,8 @@ private slots:
 private:
     Ui::NostoUi *ui;
     bool nostoTyyppi=false;
+    int nostoSumma=0;
+    QString stringNostoSumma;
 };
 
 #endif // NOSTOUI_H

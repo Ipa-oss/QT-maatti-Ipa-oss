@@ -4,20 +4,20 @@
 #include <QWidget>
 
 namespace Ui {
-class saldoui;
+class SaldoUi;
 }
 
-class saldoui : public QWidget
+class SaldoUi : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit saldoui(QWidget *parent = nullptr);
-    ~saldoui();
+    explicit SaldoUi(QWidget *parent = nullptr);
+    ~SaldoUi();
 private slots:
     void saldoButtonHandler();
 private:
-    Ui::saldoui *ui;
+    Ui::SaldoUi *ui;
 };
 
 #endif // SALDOUI_H

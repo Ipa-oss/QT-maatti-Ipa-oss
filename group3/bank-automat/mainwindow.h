@@ -26,6 +26,6 @@ public slots:
 private:
     Ui::MainWindow *ui;
     Kortinlukija * pKortinlukija;
-    Pin* pPin;
+    Pin* pPin = nullptr;
 };
 #endif // MAINWINDOW_H

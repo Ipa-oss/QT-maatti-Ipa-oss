@@ -2,7 +2,7 @@
 #include "ui_nostoui.h"
 #include <QDebug>
 
-NostoUi::NostoUi(QWidget *parent,bool luottoNosto) //luottoNosto=Type of account we withdraw from. False=Debit. True=Credit. Provided by kayttaja.cpp.
+NostoUi::NostoUi(QWidget *parent,bool luottoNosto) //luottoNosto=Type of account we withdraw from. False=Debit. True=Credit. Provided by kayttaja.cpp. This might be a non OOP way.
     : QWidget(parent)
     , ui(new Ui::NostoUi)
 {
@@ -23,35 +23,28 @@ NostoUi::~NostoUi()
 void NostoUi::nostoButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
-    if (nostoTyyppi==true){ //The more I look at this, the more disqusting it gets.
-        if (button->objectName()=="nappi20"){
-            qDebug()<<"nappi20";
-        }else if (button->objectName()=="nappi50"){
-            qDebug()<<"nappi50";
-        }else if (button->objectName()=="nappiNollaa"){
-            qDebug()<<"nappiNollaa";
-        }else if (button->objectName()=="nappiOK"){
-            qDebug()<<"nappiOK";
-        }else if (button->objectName()=="nappiPeru"){
-            qDebug()<<"nappiPeru";
+    bool deleteflag = false;
+    if (button->objectName()=="nappi20"){
+        nostoSumma+=20;
+    }else if (button->objectName()=="nappi50"){
+        nostoSumma+=50;
+    }else if (button->objectName()=="nappiNollaa"){
+        nostoSumma=0;
+    }else if (button->objectName()=="nappiOK"){ //Tää ei oo valmis, mutta kutsutaan restapia täällä
+        if (nostoTyyppi==true){
+        }else if (nostoTyyppi==false){
         }else{
-            qCritical()<<"ERROR: Button not found by buttonHandler.";
+            qCritical()<<"ERROR: Account type detection failed.";
         }
-    }else if (nostoTyyppi==false){
-        if (button->objectName()=="nappi20"){
-            qDebug()<<"nappi20";
-        }else if (button->objectName()=="nappi50"){
-            qDebug()<<"nappi50";
-        }else if (button->objectName()=="nappiNollaa"){
-            qDebug()<<"nappiNollaa";
-        }else if (button->objectName()=="nappiOK"){
-            qDebug()<<"nappiOK";
-        }else if (button->objectName()=="nappiPeru"){
-            qDebug()<<"nappiPeru";
-        }else{
-            qCritical()<<"ERROR: Button not found by buttonHandler.";
-        }
+    }else if (button->objectName()=="nappiPeru"){
+        deleteflag=true;
     }else{
-        qCritical()<<"ERROR: Account type detection failed.";
+        qCritical()<<"ERROR: Button not found by buttonHandler.";
+    }
+    stringNostoSumma = QString::number(nostoSumma);
+    stringNostoSumma.append("€");
+    ui->lineEdit->setText(stringNostoSumma);
+    if (deleteflag==true){ //Delete tehdään flagillä, että clang ei valita että "possible use-after-free" ja ei tuu hirveesti toistoa.
+        delete this;
     }
 }

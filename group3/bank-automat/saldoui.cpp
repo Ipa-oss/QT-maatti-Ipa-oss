@@ -1,21 +1,21 @@
 #include "saldoui.h"
 #include "ui_saldoui.h"
 
-saldoui::saldoui(QWidget *parent)
+SaldoUi::SaldoUi(QWidget *parent)
     : QWidget(parent)
-    , ui(new Ui::saldoui)
+    , ui(new Ui::SaldoUi)
 {
     ui->setupUi(this);
-    connect(ui->palaa,&QPushButton::clicked,this,&saldoui::saldoButtonHandler);
+    connect(ui->palaa,&QPushButton::clicked,this,&SaldoUi::saldoButtonHandler);
 }
 
-saldoui::~saldoui()
+SaldoUi::~SaldoUi()
 {
     delete ui;
 }
 
-void saldoui::saldoButtonHandler() //Tää on sinänsä vähän tyhmä kun tuossa on yks nappi vaan.
+void SaldoUi::saldoButtonHandler() //Tää on sinänsä vähän tyhmä kun tuossa on yks nappi vaan.
 {
-    qDebug()<<"saldoui.hide();";
+    qDebug()<<"SaldoUi.hide();";
     //Nollataan muuttujat, ehkä.
 }

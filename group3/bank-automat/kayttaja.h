@@ -14,10 +14,13 @@ class Kayttaja : public QWidget
 public:
     explicit Kayttaja(QWidget *parent = nullptr);
     ~Kayttaja();
+public slots:
+    void KayttajaHandleCardNumber(QString);
 private slots:
     void kayttajaButtonHandler();
 private:
     Ui::Kayttaja *ui;
+    QString KayttajaCardNumber;
 };
 
 #endif // KAYTTAJA_H

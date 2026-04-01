@@ -36,7 +36,7 @@ void NostoUi::nostoButtonHandler()
         }else{
             qCritical()<<"ERROR: Account type detection failed.";
         }*/
-    }else if (button->objectName()=="nappiPeru"){this->show();
+    }else if (button->objectName()=="nappiPeru"){
         deleteflag=true;
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler.";

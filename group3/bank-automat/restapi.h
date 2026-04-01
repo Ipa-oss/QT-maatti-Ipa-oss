@@ -9,16 +9,23 @@
 #include <QJsonArray>
 #include <QString>
 #include <QObject>
+#include <qeventloop.h>
 
 static QString site_url = "http://localhost:3000/api/ping";
+static QString asiakas_url = "http://localhost:3000/api/asiakkaat/";
+static QString kortti_url = "http://localhost:3000/api/kortti/";
 
 class RestApi : public QObject
 {
     Q_OBJECT
 public:
     RestApi();
-private slots:
-    void buttonClickHandler();
+    void kortinPin(QString,QString);
+public slots:
+    QString kaikki_asiakkaat(int, QString);
+    QString kortti(QString, QString);
+signals:
+    void pinChecked(bool);
 private:
     QNetworkAccessManager *manager;
 };

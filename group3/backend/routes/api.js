@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const asiakasController = require('../controllers/asiakasController');
 const tilitController = require('../controllers/tilitController');
+const korttiController = require('../controllers/korttiController');
 
 router.get('/asiakkaat', asiakasController.getAllAsiakkaat); 
 
@@ -19,6 +20,13 @@ router.put('/tilit/:tilinumero/saldo', tilitController.editSaldo);
 
 router.delete('/tilit/:tilinumero', tilitController.deleteTili);
 
+router.post('/kortti', korttiController.createKortti);
+
+router.get('/kortti/:idKortti', korttiController.getKorttiById);
+
+router.post('/kortti/check-pin', korttiController.checkPin);
+
+router.get('/tilit/kortti/:idKortti', tilitController.getTiliByKortti);
 
 // Testireitti
 router.get('/ping', (req, res) => {

@@ -2,7 +2,9 @@
 #define PIN_H
 
 #include <QWidget>
+#include <QByteArray>
 #include "kayttaja.h"
+#include "restapi.h"
 
 namespace Ui {
 class Pin;
@@ -15,6 +17,8 @@ class Pin : public QWidget
 public:
     explicit Pin(QWidget *parent = nullptr);
     ~Pin();
+public slots:
+    void handleCardNumber(QByteArray);
 private slots:
     void pinNumberButtonHandler();
     void pinOperationButtonHandler();
@@ -25,6 +29,8 @@ private:
     QString hash = "0000"; //Tähän tallennetaan RestAPI:n hashaama pin-koodi. Alustettu 0000 debuggausta varten.
     QString correctHash = "0000"; //Tähän tallennetaan tietokannasta haettu hash. -//-
     Kayttaja* pKayttaja = nullptr;
+    RestApi *pRestApi;
+    QString card;
 };
 
 #endif // PIN_H

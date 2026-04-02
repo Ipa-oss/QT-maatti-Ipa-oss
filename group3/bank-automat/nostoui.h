@@ -20,7 +20,7 @@ private:
     Ui::NostoUi *ui;
     bool nostoTyyppi=false;
     int nostoSumma=0;
-    QString stringNostoSumma;
+    QString stringNostoSumma="";
 };
 
 #endif // NOSTOUI_H

@@ -31,11 +31,11 @@ void NostoUi::nostoButtonHandler()
     }else if (button->objectName()=="nappiNollaa"){
         nostoSumma=0;
     }else if (button->objectName()=="nappiOK"){ //Tää ei oo valmis, mutta kutsutaan restapia täällä
-        if (nostoTyyppi==true){
+        /*if (nostoTyyppi==true){
         }else if (nostoTyyppi==false){
         }else{
             qCritical()<<"ERROR: Account type detection failed.";
-        }
+        }*/
     }else if (button->objectName()=="nappiPeru"){
         deleteflag=true;
     }else{

@@ -7,11 +7,13 @@ Kayttaja::Kayttaja(QWidget *parent)
     , ui(new Ui::Kayttaja)
 {
     ui->setupUi(this);
-    /*pRestAPI = new RestAPI();
-     * etunimi = pRestAPI->getEtunimi(cardNumber);
-     * sukunimi = pRestAPI->getSukunimi(cardNumber);*/
-    ui->enimi->setText(etunimi);
-    ui->snimi->setText(sukunimi);
+    pRestAPI = new RestApi();
+    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi");
+    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi");
+    if (etunimi != "" && sukunimi != ""){
+        ui->enimi->setText(etunimi);
+        ui->snimi->setText(sukunimi);
+    }
     connect(ui->nappiLuotto,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiNosto,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiSaldo,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
@@ -27,27 +29,32 @@ Kayttaja::~Kayttaja()
 void Kayttaja::kayttajaButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
-    this->hide();
+    bool deleteFlag = false;
     if (button->objectName()=="nappiLuotto"){ //Very cool if else hell here since switches can't handle non-integers. We could do fuckery to make the names into numbers without this, but I'm unsure if it would even increase performance.
-        pNostoUi = new NostoUi(nullptr,true);
+        pNostoUi = new NostoUi(this,true);
         pNostoUi->show();
-        this->show(); //Ei toimi.
     }else if (button->objectName()=="nappiNosto"){
-        pNostoUi = new NostoUi(nullptr,false);
+        pNostoUi = new NostoUi(this,false);
         pNostoUi->show();
-        this->show();
     }else if (button->objectName()=="nappiSaldo"){
-        pSaldoUi = new SaldoUi();
+        pSaldoUi = new SaldoUi(this);
         pSaldoUi->show();
-        this->show();
     }else if (button->objectName()=="nappiTilitapahtumat"){
-        pTilitapahtumat = new Tilitapahtumat();
+        pTilitapahtumat = new Tilitapahtumat(this);
         pTilitapahtumat->show();
-        this->show();
-    }else if (button->objectName()=="nappiUlos"){ //Separate if?
-        delete this; //ABSOLUTE CINEMA
+    }else if (button->objectName()=="nappiUlos"){
+        deleteFlag=true;
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler.";
-        this->show();
     }
+    //Event loop? Process events might be good to implement a really simple timer.
+    if (deleteFlag==true){
+        delete this; //ABSOLUTE CINEMA
+    }
+}
+
+void Kayttaja::KayttajaHandleCardNumber(QString cardNumber)
+{
+    this->KayttajaCardNumber = cardNumber;
+    qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
 }

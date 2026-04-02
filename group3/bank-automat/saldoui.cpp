@@ -16,6 +16,5 @@ SaldoUi::~SaldoUi()
 
 void SaldoUi::saldoButtonHandler() //Tää on sinänsä vähän tyhmä kun tuossa on yks nappi vaan.
 {
-    qDebug()<<"SaldoUi.hide();";
-    //Nollataan muuttujat, ehkä.
+    delete this;
 }

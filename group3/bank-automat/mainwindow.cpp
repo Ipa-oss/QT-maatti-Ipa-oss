@@ -18,7 +18,8 @@ MainWindow::MainWindow(QWidget *parent)
     //pPin->show();
     /*RestApi http;
     QString temp = http.get_saldo("1213", "Saldo");
-    //QString temp = http.kortti("1212", "idKortti");
+    bool temp = http.put_saldo("2", 50);
+    QString temp = http.kortti("1212", "idKortti");
     qDebug() << temp;*/
 }
 

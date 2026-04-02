@@ -40,19 +40,19 @@ const tilitController = {
     editSaldo: (req, res) => {
         const tilinumero = req.params.tilinumero;
         // Tarkistetaan, että body sisältää Saldo-kentän ja että se on numero
-        if (!req.body || isNaN(req.body.Saldo)) {
-            return res.status(400).json({ error: 'Saldo Kenttä puuttuu tai on virheellinen' });
+        if (!req.body || isNaN(req.body.saldo)) {
+            return res.status(400).json({ error: 'Saldo Kenttä puuttuu tai on virheellinen', ok: false });
         };
-        const { Saldo } = req.body;
-        Tili.editSaldo(tilinumero, Saldo, (err, result) => {
+        const { saldo } = req.body;
+        Tili.editSaldo(tilinumero, saldo, (err, result) => {
             if (err) {
                 console.error('Virhe saldon päivittämisessä:', err);
-                return res.status(500).json({ error: 'Saldon päivittäminen epäonnistui' });
+                return res.status(500).json({ error: 'Saldon päivittäminen epäonnistui', ok: false });
             }
             if (result.affectedRows === 0) {
-                return res.status(404).json({ error: 'Tiliä ei löydy' });
+                return res.status(404).json({ error: 'Tiliä ei löydy', ok: false });
             }
-            res.json({ message: 'Saldo päivitetty onnistuneesti' });
+            res.json({ message: 'Saldo päivitetty onnistuneesti', ok: true });
         });
     },
     deleteTili: (req, res) => {

@@ -33,7 +33,8 @@ private:
     QString pinLength=""; //Tähän tallennetaan pin-koodin pituus *-merkkeinä line-edittiä varten.
     Kayttaja* pKayttaja = nullptr;
     RestApi *pRestApi;
-    QString card = "06000640F7";
+    QString card;
+    //QString card = "06000640F7";
     int loginKerrat;
     short pinTime;
     QTimer *pPinQTimer;

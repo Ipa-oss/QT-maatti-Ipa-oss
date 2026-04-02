@@ -78,7 +78,7 @@ QString RestApi::kortti(QString id, QString method)
     return returnValue;
 }
 
-bool RestApi::post_saldo(QString tili, int saldo)
+bool RestApi::put_saldo(QString tili, int saldo)
 {
     site_url = "http://localhost:3000/api/tilit/";
     site_url += tili;
@@ -87,37 +87,35 @@ bool RestApi::post_saldo(QString tili, int saldo)
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
     QJsonObject tiedot;
-    tiedot.insert("saldo", saldo);
+    tiedot.insert("Saldo", saldo); // Saatetaan vielä muuttaa Saldo -> saldo.
     QJsonDocument doc(tiedot);
-    qDebug() << doc;
-    QByteArray data = doc.toJson(); // Tämä body näyttää tältä: {\n    \"saldo\": 50\n}\n". Tämä varmaan aiheuttaa ongelmija, joten testailen lisää ja katson mikä homma myöhemmin.
-    qDebug() << data;
+    QByteArray data = doc.toJson();
 
-    QNetworkReply *reply = manager->post(request, data);
+    QNetworkReply *reply = manager->put(request, data);
 
-    //QEventLoop loop;
+    QEventLoop loop;
     bool returnValue;
-    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue]() {
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
             qWarning() << "Network error:" << reply->errorString();
             reply->deleteLater();
-            //loop.quit();
+            loop.quit();
             return;
         }
 
         QByteArray response_data = reply->readAll();
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonObject json_object = json_doc.object();
-        qDebug() << json_doc;
-        qDebug() << json_object;
-        //returnValue = json_object[]
+
+        returnValue = json_object["ok"].toBool(false);
+
         reply->deleteLater();
 
-        //loop.quit();
+        loop.quit();
     });
 
-    //loop.exec();
+    loop.exec();
     return returnValue;
 }
 

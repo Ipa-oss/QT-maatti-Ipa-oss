@@ -22,7 +22,7 @@ public:
 public slots:
     QString kaikki_asiakkaat(int, QString);
     QString kortti(QString, QString);
-    bool post_saldo(QString, int);
+    bool put_saldo(QString, int);
     QString get_saldo(QString, QString);
 signals:
     void pinChecked(bool);

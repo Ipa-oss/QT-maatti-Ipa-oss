@@ -7,14 +7,14 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     pKortinlukija = new Kortinlukija(this);
-    pPin = new Pin();
+    pPin = new Pin(this);
     pKortinlukija->readInfo();
     connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&MainWindow::handleCardNumber);
     connect(pKortinlukija,&Kortinlukija::sendSerialData,pPin,&Pin::handleCardNumber);
     pKortinlukija->open();
+    //this->pPin->show();
     //Debuggaamista varten:
-    //pPin = new Pin();
-    //pPin->show();
+    pPin->show();
 }
 
 MainWindow::~MainWindow()

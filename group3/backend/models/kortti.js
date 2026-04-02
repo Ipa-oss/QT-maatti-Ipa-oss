@@ -27,7 +27,7 @@ const kortti = {
     },
     /* createKortti body esim:
     {
-        "idKortti": 06000640F7,
+        "idKortti": "06000640F7",
         "idAsiakas": 1,
         "secCode": "123",
         "tilinumero": 1,
@@ -54,7 +54,7 @@ const kortti = {
     }
     /* checkPin body esim:
     {
-        "idKortti": 1,
+        "idKortti": "06000640F7",
         "pin": "1234"
     }
     */

@@ -8,7 +8,7 @@ const db = mysql.createConnection({
     port: process.env.DB_PORT
 });
 
-// .env-esimerkki - katso myös sql tiedoston loppu
+// .env-esimerkki
 
 // PORT= Express.js:n portti 
 // DB_HOST= tietokantapalvelimen osoite, yleensä localhost
@@ -16,6 +16,15 @@ const db = mysql.createConnection({
 // DB_PASSWORD= mysql salasana, esim. PASSWORD
 // DB_NAME= tietokannan nimi
 // DB_PORT= mysql portti
+
+// tehdään käyttäjä ja annetaan sille oikeudet pankki-tietokantaan, jotta backend saa yhteyden tietokantaan.
+// korvaa USER ja PASSWORD haluamillasi arvoilla.
+// muista lisätä tiedot .env-tiedostoon muodossa DB_USER=USER ja DB_PASSWORD=PASSWORD
+
+// MySQL-käsky käyttäjän luomiseen ja oikeuksien antamiseen:
+// CREATE USER IF NOT EXISTS 'USER'@'%' IDENTIFIED BY 'PASSWORD';
+// GRANT ALL PRIVILEGES ON pankki.* TO 'USER'@'%';
+// FLUSH PRIVILEGES;
 
 db.connect((err) => {
     if (err) {

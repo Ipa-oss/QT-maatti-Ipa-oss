@@ -43,14 +43,11 @@ void Kayttaja::kayttajaButtonHandler()
         pTilitapahtumat = new Tilitapahtumat(this);
         pTilitapahtumat->show();
     }else if (button->objectName()=="nappiUlos"){
-        deleteFlag=true;
+        delete this;
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler.";
     }
-    //Event loop? Process events might be good to implement a really simple timer.
-    if (deleteFlag==true){
-        delete this; //ABSOLUTE CINEMA
-    }
+    //Process events might be good to implement a really simple timer.
 }
 
 void Kayttaja::KayttajaHandleCardNumber(QString cardNumber)

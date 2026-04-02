@@ -15,8 +15,6 @@ MainWindow::MainWindow(QWidget *parent)
     connect(pKortinlukija,&Kortinlukija::sendSerialData,pPin,&Pin::handleCardNumber);
     pKortinlukija->open();
     //Debuggaamista varten:
-    //pPin = new Pin();
-    //pPin->show();
     /*RestApi http;
     QString temp = http.get_saldo("1213", "Saldo");
     bool temp = http.put_saldo("2", 50);

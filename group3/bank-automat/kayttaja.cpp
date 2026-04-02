@@ -51,3 +51,9 @@ void Kayttaja::kayttajaButtonHandler()
         this->show();
     }
 }
+
+void Kayttaja::KayttajaHandleCardNumber(QString cardNumber)
+{
+    this->KayttajaCardNumber = cardNumber;
+    qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
+}

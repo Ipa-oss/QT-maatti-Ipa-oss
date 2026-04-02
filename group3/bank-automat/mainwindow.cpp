@@ -24,8 +24,6 @@ MainWindow::~MainWindow()
 
 void MainWindow::handleCardNumber(QByteArray cardNumber)
 {
-    QString card = QString::fromUtf8(cardNumber);
     pPin->show();
     this->hide();
-    qDebug()<<"mainwindow handleCardNumber = "<<card;
 }

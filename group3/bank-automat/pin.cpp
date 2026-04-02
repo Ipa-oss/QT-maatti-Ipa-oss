@@ -19,6 +19,9 @@ Pin::Pin(QWidget *parent)
     connect(ui->nappi9,&QPushButton::clicked,this,&Pin::pinNumberButtonHandler);
     connect(ui->nappiOK,&QPushButton::clicked,this,&Pin::pinOperationButtonHandler);
     connect(ui->backSpace,&QPushButton::clicked,this,&Pin::pinOperationButtonHandler);
+    //Debuggaamista varten
+    //pKayttaja = new Kayttaja(this);
+    //pKayttaja->show();
 }
 
 Pin::~Pin()
@@ -28,6 +31,7 @@ Pin::~Pin()
 
 void Pin::handleCardNumber(QByteArray cardNumber)
 {
+    loginKerrat = 0;
     this->card = QString::fromUtf8(cardNumber);
     qDebug()<<"pin handleCardNumber " << card;
 }
@@ -54,26 +58,31 @@ void Pin::pinOperationButtonHandler()
         ui->pinNaytto->setText(pinLength);
     }else if (button->objectName()=="nappiOK"){
         qDebug()<<"ok nappi painettu";
-        qDebug()<< card;
         pRestApi = new RestApi();
-        if(card == "06000640F7"){ //poistettava kun tietokanta muutettu
-            qDebug()<<"kortti:" << card;
-            QString idKortti = "2"; //poistettava kun tietokanta muutettu
-            pRestApi->kortinPin(idKortti,pinNumber); //idKortin tilalle card kun tietokanta muutettu
-            qDebug()<<"id"<<idKortti;
-            qDebug()<<"pin"<<pinNumber;
-            connect(pRestApi, &RestApi::pinChecked,[&](bool oikeaPin){ //vastaanottaa signaalin.
-                if(oikeaPin){
-                    qDebug()<<"oikea pin";
-                    pKayttaja = new Kayttaja();
+        qDebug()<<"kortti:" << card;
+        pRestApi->kortinPin(card,pinNumber);
+        connect(pRestApi, &RestApi::pinChecked,[&](bool oikeaPin){ //vastaanottaa signaalin.
+            if(oikeaPin == true){
+                qDebug()<<"oikea pin";
+                pKayttaja = new Kayttaja();
+                connect(this, &Pin::sendCardNumber,pKayttaja,&Kayttaja::KayttajaHandleCardNumber);
+                emit sendCardNumber(card);
+                this->hide();
+                pKayttaja->show();
+            }
+            else{
+                loginKerrat++;
+                qDebug()<<"login kerrat: "<<loginKerrat;
+                ui->label->setText("Väärä pin");
+                pinNumber.clear();
+                pinLength.clear();
+                ui->pinNaytto->clear();
+                if(loginKerrat >= 4){
                     this->hide();
-                    pKayttaja->show();
+                    qDebug()<<"kortti lukossa";
                 }
-                else{
-                    qDebug()<<"Väärä pin";
-                }
-            });
-        }
+            }
+        });
         //Lähetä pin RestAPIin.
         /*pRestAPI = new RestAPI(this);
         hash = pRestAPI->calculateHash(pinNumber);

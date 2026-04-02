@@ -7,6 +7,13 @@ Kayttaja::Kayttaja(QWidget *parent)
     , ui(new Ui::Kayttaja)
 {
     ui->setupUi(this);
+    pRestAPI = new RestApi();
+    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi");
+    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi");
+    if (etunimi != "" && sukunimi != ""){
+        ui->enimi->setText(etunimi);
+        ui->snimi->setText(sukunimi);
+    }
     connect(ui->nappiLuotto,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiNosto,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiSaldo,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
@@ -22,17 +29,32 @@ Kayttaja::~Kayttaja()
 void Kayttaja::kayttajaButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
+    bool deleteFlag = false;
     if (button->objectName()=="nappiLuotto"){ //Very cool if else hell here since switches can't handle non-integers. We could do fuckery to make the names into numbers without this, but I'm unsure if it would even increase performance.
-        qDebug()<<"nappiLuotto";
+        pNostoUi = new NostoUi(this,true);
+        pNostoUi->show();
     }else if (button->objectName()=="nappiNosto"){
-        qDebug()<<"nappiNosto";
+        pNostoUi = new NostoUi(this,false);
+        pNostoUi->show();
     }else if (button->objectName()=="nappiSaldo"){
-        qDebug()<<"nappiSaldo";
+        pSaldoUi = new SaldoUi(this);
+        pSaldoUi->show();
     }else if (button->objectName()=="nappiTilitapahtumat"){
-        qDebug()<<"nappiTilitapahtumat";
+        pTilitapahtumat = new Tilitapahtumat(this);
+        pTilitapahtumat->show();
     }else if (button->objectName()=="nappiUlos"){
-        qDebug()<<"nappiUlos";
+        deleteFlag=true;
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler.";
     }
+    //Event loop? Process events might be good to implement a really simple timer.
+    if (deleteFlag==true){
+        delete this; //ABSOLUTE CINEMA
+    }
+}
+
+void Kayttaja::KayttajaHandleCardNumber(QString cardNumber)
+{
+    this->KayttajaCardNumber = cardNumber;
+    qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
 }

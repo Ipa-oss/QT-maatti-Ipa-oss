@@ -6,16 +6,30 @@ Tämä github repositorio sisältää keväällä 2026 tehtyyn pankkiautomaattip
 
 ## MySQL-tietokanta
 
-
+![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/PankkiProjekti_ER_diagram.png "MYSQL Tietokanta")
 
 ## Qt-käyttöliittymä (Vastuuhenkilö: Ilari Bäckman)
 
-
+![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/Paakayttoliittyma.png "Pankkiautomaatin pääkäyttöliittymä")
 
 ## express.js backend (Vastuuhenkilö: Daniel Nylander)
 
+### Teknologia
+- **Express.js** - Web-palvelin rakenne
+- **MySQL** - Tietokanta
+- **bcrypt** - Salasanan salaus
+- **jwt** - Web tokenit
+- **CORS** - Cross-Origin Resource Sharing
 
-
+### .env esimerkki
+```
+PORT=3000
+DB_HOST=localhost
+DB_USER=mysql_user
+DB_PASSWORD=your_mysql_password
+DB_NAME=pankki
+DB_PORT=3306
+```
 ## RFID-Kortinlukija (Vastuuhenkilö: Juha Katajamaa)
 
 

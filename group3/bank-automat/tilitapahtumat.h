@@ -14,10 +14,10 @@ class Tilitapahtumat : public QWidget
 public:
     explicit Tilitapahtumat(QWidget *parent = nullptr);
     ~Tilitapahtumat();
-
+private slots:
+    void tilitapahtumatButtonHandler();
 private:
     Ui::Tilitapahtumat *ui;
-    void tilitapahtumatButtonHandler();
 };
 
 #endif // TILITAPAHTUMAT_H

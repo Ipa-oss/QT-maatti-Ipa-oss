@@ -39,17 +39,11 @@ void Pin::pinNumberButtonHandler()
     if (ui->pinNaytto->text()=="Väärä Pin."){
         ui->pinNaytto->clear();
     }
-   // pinNumber.append(button->text());
-    //pinLength.append("*");
-    //ui->pinNaytto->setText(pinLength);
-    //qDebug()<<pinNumber;
+    pinNumber.append(button->text());
+    pinLength.append("*");
+    ui->pinNaytto->setText(pinLength);
+    qDebug()<<pinNumber;
     //Tähän pin-rajaus neljään numeroon if-lausella, jos sellainen tarvitaan.
-    if (pinLength.length() < 4){
-        pinNumber.append(button->text());
-        pinLength.append("*");
-        ui->pinNaytto->setText(pinLength);
-        qDebug()<<pinNumber;
-    }
 }
 
 void Pin::pinOperationButtonHandler()

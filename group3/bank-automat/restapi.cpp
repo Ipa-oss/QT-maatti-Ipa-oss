@@ -87,7 +87,7 @@ bool RestApi::put_saldo(QString tili, int saldo)
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
 
     QJsonObject tiedot;
-    tiedot.insert("Saldo", saldo); // Saatetaan vielä muuttaa Saldo -> saldo.
+    tiedot.insert("saldo", saldo); // Request body
     QJsonDocument doc(tiedot);
     QByteArray data = doc.toJson();
 
@@ -108,7 +108,7 @@ bool RestApi::put_saldo(QString tili, int saldo)
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonObject json_object = json_doc.object();
 
-        returnValue = json_object["ok"].toBool(false);
+        returnValue = json_object["ok"].toBool(false); // Katsotaan oliko saldon muuttaminen true/false.
 
         reply->deleteLater();
 

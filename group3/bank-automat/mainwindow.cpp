@@ -8,7 +8,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     pKortinlukija = new Kortinlukija(this);
-    pPin = new Pin();
+    pPin = new Pin(this);
     pKortinlukija->readInfo();
     connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&MainWindow::handleCardNumber);
     connect(pKortinlukija,&Kortinlukija::sendSerialData,pPin,&Pin::handleCardNumber);
@@ -30,8 +30,6 @@ MainWindow::~MainWindow()
 
 void MainWindow::handleCardNumber(QByteArray cardNumber)
 {
-    QString card = QString::fromUtf8(cardNumber);
     pPin->show();
     this->hide();
-    qDebug()<<"mainwindow handleCardNumber = "<<card;
 }

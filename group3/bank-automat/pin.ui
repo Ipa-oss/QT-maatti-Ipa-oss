@@ -6,15 +6,26 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>700</width>
-    <height>450</height>
+    <width>1200</width>
+    <height>800</height>
    </rect>
   </property>
   <property name="sizePolicy">
-   <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+   <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
     <horstretch>0</horstretch>
     <verstretch>0</verstretch>
    </sizepolicy>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>700</width>
+    <height>450</height>
+   </size>
+  </property>
+  <property name="font">
+   <font>
+    <pointsize>11</pointsize>
+   </font>
   </property>
   <property name="windowTitle">
    <string>Pin</string>
@@ -42,7 +53,7 @@
       <widget class="QLabel" name="label">
        <property name="font">
         <font>
-         <pointsize>20</pointsize>
+         <pointsize>37</pointsize>
         </font>
        </property>
        <property name="text">
@@ -54,7 +65,7 @@
       <widget class="QLineEdit" name="pinNaytto">
        <property name="font">
         <font>
-         <pointsize>20</pointsize>
+         <pointsize>37</pointsize>
         </font>
        </property>
        <property name="readOnly">
@@ -68,7 +79,7 @@
         <widget class="QPushButton" name="nappi6">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -80,7 +91,7 @@
         <widget class="QPushButton" name="nappi3">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -92,7 +103,7 @@
         <widget class="QPushButton" name="nappi4">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -104,7 +115,7 @@
         <widget class="QPushButton" name="nappi9">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -116,7 +127,7 @@
         <widget class="QPushButton" name="nappi7">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -128,7 +139,7 @@
         <widget class="QPushButton" name="nappi8">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -140,7 +151,7 @@
         <widget class="QPushButton" name="nappi2">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -152,7 +163,7 @@
         <widget class="QPushButton" name="nappi1">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -164,7 +175,7 @@
         <widget class="QPushButton" name="nappi5">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -176,7 +187,7 @@
         <widget class="QPushButton" name="backSpace">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -188,7 +199,7 @@
         <widget class="QPushButton" name="nappi0">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -200,7 +211,7 @@
         <widget class="QPushButton" name="nappiOK">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">

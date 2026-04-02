@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>700</width>
-    <height>450</height>
+    <width>1200</width>
+    <height>800</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -46,7 +46,7 @@
           <widget class="QPushButton" name="tapahtumatSeur">
            <property name="font">
             <font>
-             <pointsize>20</pointsize>
+             <pointsize>37</pointsize>
             </font>
            </property>
            <property name="text">
@@ -71,7 +71,7 @@
           <widget class="QPushButton" name="tapahtumatEdel">
            <property name="font">
             <font>
-             <pointsize>20</pointsize>
+             <pointsize>37</pointsize>
             </font>
            </property>
            <property name="text">
@@ -85,7 +85,7 @@
         <widget class="QLabel" name="label">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -97,7 +97,7 @@
         <widget class="QListView" name="tilitapahtumat">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
         </widget>
@@ -108,7 +108,7 @@
       <widget class="QPushButton" name="palaa">
        <property name="font">
         <font>
-         <pointsize>20</pointsize>
+         <pointsize>37</pointsize>
         </font>
        </property>
        <property name="text">

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>700</width>
-    <height>450</height>
+    <width>1200</width>
+    <height>800</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -57,7 +57,7 @@
         <widget class="QLabel" name="saldo">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -69,7 +69,7 @@
         <widget class="QLabel" name="luotto">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -81,7 +81,7 @@
         <widget class="QLabel" name="label">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -93,7 +93,7 @@
         <widget class="QLabel" name="label_3">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -105,7 +105,7 @@
         <widget class="QLabel" name="luottoraja">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -117,7 +117,7 @@
         <widget class="QLabel" name="label_2">
          <property name="font">
           <font>
-           <pointsize>20</pointsize>
+           <pointsize>37</pointsize>
           </font>
          </property>
          <property name="text">
@@ -131,7 +131,7 @@
       <widget class="QPushButton" name="palaa">
        <property name="font">
         <font>
-         <pointsize>20</pointsize>
+         <pointsize>37</pointsize>
         </font>
        </property>
        <property name="text">

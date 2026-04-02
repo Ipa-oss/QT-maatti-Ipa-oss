@@ -8,12 +8,8 @@ Kayttaja::Kayttaja(QWidget *parent)
 {
     ui->setupUi(this);
     pRestAPI = new RestApi();
-    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi");
-    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi");
-    if (etunimi != "" && sukunimi != ""){
-        ui->enimi->setText(etunimi);
-        ui->snimi->setText(sukunimi);
-    }
+    ui->enimi->setText(etunimi);
+    ui->snimi->setText(sukunimi);
     connect(ui->nappiLuotto,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiNosto,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiSaldo,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
@@ -54,4 +50,12 @@ void Kayttaja::KayttajaHandleCardNumber(QString cardNumber)
 {
     this->KayttajaCardNumber = cardNumber;
     qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
+    QString stringAsiakasID = pRestAPI->kortti(KayttajaCardNumber,"idAsiakas");
+    asiakasID = stringAsiakasID.toInt();
+    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi");
+    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi");
+    if (etunimi != "" && sukunimi != ""){
+        ui->enimi->setText(etunimi);
+        ui->snimi->setText(sukunimi);
+    }
 }

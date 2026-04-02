@@ -24,8 +24,6 @@ QString RestApi::kaikki_asiakkaat(int id, QString method)
         }
 
         QByteArray response_data = reply->readAll();
-        // Käsittele vastaus tässä
-
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonObject json_object = json_doc.object();
 
@@ -63,8 +61,6 @@ QString RestApi::kortti(QString id, QString method)
         }
 
         QByteArray response_data = reply->readAll();
-        // Käsittele vastaus tässä
-
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonObject json_object = json_doc.object();
 
@@ -82,7 +78,7 @@ QString RestApi::kortti(QString id, QString method)
     return returnValue;
 }
 
-bool RestApi::saldo(QString tili, int saldo)
+bool RestApi::post_saldo(QString tili, int saldo)
 {
     site_url = "http://localhost:3000/api/tilit/";
     site_url += tili;
@@ -99,9 +95,43 @@ bool RestApi::saldo(QString tili, int saldo)
 
     QNetworkReply *reply = manager->post(request, data);
 
-    QEventLoop loop;
+    //QEventLoop loop;
     bool returnValue;
-    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            //loop.quit();
+            return;
+        }
+
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonObject json_object = json_doc.object();
+        qDebug() << json_doc;
+        qDebug() << json_object;
+        //returnValue = json_object[]
+        reply->deleteLater();
+
+        //loop.quit();
+    });
+
+    //loop.exec();
+    return returnValue;
+}
+
+QString RestApi::get_saldo(QString kortin_numero, QString method)
+{
+    site_url = "http://localhost:3000/api/tilit/kortti/";
+    site_url += kortin_numero;
+    QNetworkRequest request(site_url);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    QNetworkReply *reply = manager->get(request);
+
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, method, &returnValue, &loop]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
             qWarning() << "Network error:" << reply->errorString();
@@ -112,10 +142,9 @@ bool RestApi::saldo(QString tili, int saldo)
 
         QByteArray response_data = reply->readAll();
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
-        QJsonObject json_object = json_doc.object();
-        qDebug() << json_doc;
-        qDebug() << json_object;
-        //returnValue = json_object[]
+        QJsonArray json_array = json_doc.array();
+
+        returnValue = QString::number(json_array.at(0)[method].toInt());
         reply->deleteLater();
 
         loop.quit();

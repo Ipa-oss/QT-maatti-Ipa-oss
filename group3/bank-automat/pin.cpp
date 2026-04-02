@@ -19,6 +19,9 @@ Pin::Pin(QWidget *parent)
     connect(ui->nappi9,&QPushButton::clicked,this,&Pin::pinNumberButtonHandler);
     connect(ui->nappiOK,&QPushButton::clicked,this,&Pin::pinOperationButtonHandler);
     connect(ui->backSpace,&QPushButton::clicked,this,&Pin::pinOperationButtonHandler);
+    //Debuggaamista varten
+    //pKayttaja = new Kayttaja(this);
+    //pKayttaja->show();
 }
 
 Pin::~Pin()

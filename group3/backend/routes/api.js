@@ -3,30 +3,12 @@ const router = express.Router();
 const asiakasController = require('../controllers/asiakasController');
 const tilitController = require('../controllers/tilitController');
 const korttiController = require('../controllers/korttiController');
+const authController = require('../controllers/authController');
 
-router.get('/asiakkaat', asiakasController.getAllAsiakkaat); 
+//const authMiddleware = require('../middleware/authMiddleware');
 
-router.get('/asiakkaat/:id', asiakasController.getAsiakasById);
-
-router.get('/asiakkaat/puhelin/:phone', asiakasController.getAsiakasByPhone);
-
-router.post('/asiakkaat', asiakasController.createAsiakas);
-
-router.get('/tilit/:tilinumero', tilitController.getTili);
-
-router.post('/tilit', tilitController.createTili);
-
-router.put('/tilit/:tilinumero/saldo', tilitController.editSaldo);
-
-router.delete('/tilit/:tilinumero', tilitController.deleteTili);
-
-router.post('/kortti', korttiController.createKortti);
-
-router.get('/kortti/:idKortti', korttiController.getKorttiById);
-
-router.post('/kortti/check-pin', korttiController.checkPin);
-
-router.get('/tilit/kortti/:idKortti', tilitController.getTiliByKortti);
+// Julkiset reitit tähän ei tule authMiddlewarea
+router.post('/login', authController.login);
 
 // Testireitti
 router.get('/ping', (req, res) => {
@@ -35,6 +17,32 @@ router.get('/ping', (req, res) => {
         timestamp: new Date().toISOString()
     });
 });
+
+// lisätään authMiddleware näille reiteille kun halutaan alkaa käyttämään token autentikointia
+
+router.post('/asiakkaat', asiakasController.createAsiakas);
+
+router.post('/tilit', tilitController.createTili);
+
+router.post('/kortti', korttiController.createKortti);
+
+router.get('/asiakkaat', asiakasController.getAllAsiakkaat); 
+
+router.get('/asiakkaat/:id', asiakasController.getAsiakasById);
+
+router.get('/asiakkaat/puhelin/:phone', asiakasController.getAsiakasByPhone);
+
+router.get('/tilit/:tilinumero', tilitController.getTili);
+
+router.put('/tilit/:tilinumero/saldo', tilitController.editSaldo);
+
+router.delete('/tilit/:tilinumero', tilitController.deleteTili);
+
+router.get('/kortti/:idKortti', korttiController.getKorttiById);
+
+router.post('/kortti/check-pin', korttiController.checkPin);
+
+router.get('/tilit/kortti/:idKortti', tilitController.getTiliByKortti);
 
 
 module.exports = router;

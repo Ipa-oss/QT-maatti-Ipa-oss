@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <QByteArray>
+#include <QTimer>
 #include "kayttaja.h"
 #include "restapi.h"
 
@@ -21,9 +22,11 @@ signals:
     void sendCardNumber(QString);
 public slots:
     void handleCardNumber(QByteArray);
+    void pinTimeout();
 private slots:
     void pinNumberButtonHandler();
     void pinOperationButtonHandler();
+    void pinTimer();
 private:
     Ui::Pin *ui;
     QString pinNumber=""; //Tähän tallennetaan pin-koodi.
@@ -32,6 +35,8 @@ private:
     RestApi *pRestApi;
     QString card;
     int loginKerrat;
+    short pinTime;
+    QTimer *pPinQTimer;
 };
 
 #endif // PIN_H

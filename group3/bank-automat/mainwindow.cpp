@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+//#include "restapi.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -12,9 +13,13 @@ MainWindow::MainWindow(QWidget *parent)
     connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&MainWindow::handleCardNumber);
     connect(pKortinlukija,&Kortinlukija::sendSerialData,pPin,&Pin::handleCardNumber);
     pKortinlukija->open();
-    //this->pPin->show();
     //Debuggaamista varten:
-    pPin->show();
+    //pPin = new Pin();
+    //pPin->show();
+    /*RestApi http;
+    QString temp = http.get_saldo("1213", "Saldo");
+    //QString temp = http.kortti("1212", "idKortti");
+    qDebug() << temp;*/
 }
 
 MainWindow::~MainWindow()
@@ -24,8 +29,6 @@ MainWindow::~MainWindow()
 
 void MainWindow::handleCardNumber(QByteArray cardNumber)
 {
-    QString card = QString::fromUtf8(cardNumber);
     pPin->show();
     this->hide();
-    qDebug()<<"mainwindow handleCardNumber = "<<card;
 }

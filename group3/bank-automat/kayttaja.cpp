@@ -52,3 +52,9 @@ void Kayttaja::kayttajaButtonHandler()
         delete this; //ABSOLUTE CINEMA
     }
 }
+
+void Kayttaja::KayttajaHandleCardNumber(QString cardNumber)
+{
+    this->KayttajaCardNumber = cardNumber;
+    qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
+}

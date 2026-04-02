@@ -17,6 +17,8 @@ class Pin : public QWidget
 public:
     explicit Pin(QWidget *parent = nullptr);
     ~Pin();
+signals:
+    void sendCardNumber(QString);
 public slots:
     void handleCardNumber(QByteArray);
 private slots:
@@ -29,6 +31,7 @@ private:
     Kayttaja* pKayttaja = nullptr;
     RestApi *pRestApi;
     QString card;
+    int loginKerrat;
 };
 
 #endif // PIN_H

@@ -64,11 +64,11 @@ void Pin::pinOperationButtonHandler()
         connect(pRestApi, &RestApi::pinChecked,[&](bool oikeaPin){ //vastaanottaa signaalin.
             if(oikeaPin == true){
                 qDebug()<<"oikea pin";
-                pKayttaja = new Kayttaja();
+                pKayttaja = new Kayttaja(this);
+                connect(pKayttaja,&Kayttaja::destroyed,this,&Pin::hide); //Tähän oma funktio joka piilottaa pin uin ja nollaa muuttujat pin uin manuaalisesti
+                pKayttaja->show();
                 connect(this, &Pin::sendCardNumber,pKayttaja,&Kayttaja::KayttajaHandleCardNumber);
                 emit sendCardNumber(card);
-                this->hide();
-                pKayttaja->show();
             }
             else{
                 loginKerrat++;
@@ -78,8 +78,8 @@ void Pin::pinOperationButtonHandler()
                 pinLength.clear();
                 ui->pinNaytto->clear();
                 if(loginKerrat >= 4){
-                    this->hide();
                     qDebug()<<"kortti lukossa";
+                    delete this;
                 }
             }
         });

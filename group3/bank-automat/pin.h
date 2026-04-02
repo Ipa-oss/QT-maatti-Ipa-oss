@@ -34,6 +34,7 @@ private:
     Kayttaja* pKayttaja = nullptr;
     RestApi *pRestApi;
     QString card;
+    //Debug code
     //QString card = "06000640F7";
     int loginKerrat;
     short pinTime;

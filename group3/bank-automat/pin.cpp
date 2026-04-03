@@ -7,6 +7,9 @@ Pin::Pin(QWidget *parent)
     , ui(new Ui::Pin)
 {
     ui->setupUi(this);
+    pPinQTimer = new QTimer(this);
+    connect(pPinQTimer, &QTimer::timeout, this, &Pin::pinTimer);
+
     connect(ui->nappi0,&QPushButton::clicked,this,&Pin::pinNumberButtonHandler);
     connect(ui->nappi1,&QPushButton::clicked,this,&Pin::pinNumberButtonHandler);
     connect(ui->nappi2,&QPushButton::clicked,this,&Pin::pinNumberButtonHandler);
@@ -34,6 +37,23 @@ void Pin::handleCardNumber(QByteArray cardNumber)
     loginKerrat = 0;
     this->card = QString::fromUtf8(cardNumber);
     qDebug()<<"pin handleCardNumber " << card;
+    pinTime = 10;
+    pPinQTimer->start(1000);
+}
+
+void Pin::pinTimeout()
+{
+    if(pinTime == 0){
+        pPinQTimer->stop();
+        this->hide();
+    }
+}
+
+void Pin::pinTimer()
+{
+    pinTime--;
+    pinTimeout();
+    qDebug()<<"pin timer:" << pinTime;
 }
 
 void Pin::pinNumberButtonHandler()
@@ -45,6 +65,7 @@ void Pin::pinNumberButtonHandler()
     pinNumber.append(button->text());
     pinLength.append("*");
     ui->pinNaytto->setText(pinLength);
+    pinTime = 10;
     qDebug()<<pinNumber;
     //Tähän pin-rajaus neljään numeroon if-lausella, jos sellainen tarvitaan.
 }
@@ -55,8 +76,10 @@ void Pin::pinOperationButtonHandler()
     if (button->objectName()=="backSpace"){
         pinNumber.removeLast();
         pinLength.removeLast();
+        pinTime = 10;
         ui->pinNaytto->setText(pinLength);
     }else if (button->objectName()=="nappiOK"){
+        pinTime = 10;
         qDebug()<<"ok nappi painettu";
         pRestApi = new RestApi();
         qDebug()<<"kortti:" << card;
@@ -64,10 +87,11 @@ void Pin::pinOperationButtonHandler()
         connect(pRestApi, &RestApi::pinChecked,[&](bool oikeaPin){ //vastaanottaa signaalin.
             if(oikeaPin == true){
                 qDebug()<<"oikea pin";
-                pKayttaja = new Kayttaja();
+                pPinQTimer->stop();
+                pKayttaja = new Kayttaja(this);
+                connect(pKayttaja,&Kayttaja::destroyed,this,&Pin::hide); //Tähän oma funktio joka piilottaa pin uin ja nollaa pin uin muuttujat manuaalisesti
                 connect(this, &Pin::sendCardNumber,pKayttaja,&Kayttaja::KayttajaHandleCardNumber);
                 emit sendCardNumber(card);
-                this->hide();
                 pKayttaja->show();
             }
             else{
@@ -78,28 +102,12 @@ void Pin::pinOperationButtonHandler()
                 pinLength.clear();
                 ui->pinNaytto->clear();
                 if(loginKerrat >= 4){
-                    this->hide();
+                    this->hide(); //Tähän kans kutsu samaan custom hide funktioon.
+                    pPinQTimer->stop();
                     qDebug()<<"kortti lukossa";
                 }
             }
         });
-        //Lähetä pin RestAPIin.
-        /*pRestAPI = new RestAPI(this);
-        hash = pRestAPI->calculateHash(pinNumber);
-        correctHash = pRestAPI->getHash(cardNumber);*/
-        /*if (hash==""){
-            qCritical()<<"ERROR: Password hashing failed.";
-        }else if (correctHash==""){
-            qCritical()<<"ERROR: Failed to get hash from RestAPI.";
-        }else if (hash==correctHash){
-            pKayttaja = new Kayttaja();
-            this->hide();
-            pKayttaja->show();
-        }else{
-            pinNumber.clear();
-            pinLength.clear();
-            ui->pinNaytto->setText("Väärä Pin.");
-        }*/
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler."; //QErrorMessage luokalla voidaan tehdä error popup.
     }

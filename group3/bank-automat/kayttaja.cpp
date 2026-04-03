@@ -8,6 +8,7 @@ Kayttaja::Kayttaja(QWidget *parent)
 {
     ui->setupUi(this);
     pRestAPI = new RestApi();
+    QString token;
     etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi", token);
     sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi", token);
     if (etunimi != "" && sukunimi != ""){

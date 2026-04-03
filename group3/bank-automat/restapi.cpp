@@ -167,7 +167,7 @@ bool RestApi::put_saldo(QString tili, int saldo, QString token)
     return returnValue;
 }
 
-QString RestApi::get_saldo(QString kortin_numero, QString method, QString token)
+void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
 {
     site_url = "http://localhost:3000/api/tilit/kortti/";
     site_url += kortin_numero;
@@ -178,7 +178,7 @@ QString RestApi::get_saldo(QString kortin_numero, QString method, QString token)
     QNetworkReply *reply = manager->get(request);
 
     QEventLoop loop;
-    QString returnValue;
+    QString returnValue[2];
     QObject::connect(reply, &QNetworkReply::finished, [reply, this, method, &returnValue, &loop]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
@@ -192,14 +192,18 @@ QString RestApi::get_saldo(QString kortin_numero, QString method, QString token)
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonArray json_array = json_doc.array();
 
-        returnValue = QString::number(json_array.at(0)[method].toInt());
+        returnValue[0] = QString::number(json_array.at(0)[method].toInt());
+        emit korttiChecker(returnValue[0]);
+
+        returnValue[1] = QString::number(json_array.at(1)[method].toInt());
+        emit korttiChecker(returnValue[1]);
+
         reply->deleteLater();
 
         loop.quit();
     });
 
     loop.exec();
-    return returnValue;
 }
 
 void RestApi::kortinPin(QString cardNumber, QString pin)

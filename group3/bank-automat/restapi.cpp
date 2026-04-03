@@ -177,14 +177,12 @@ void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
     request.setHeaders(headers);
     QNetworkReply *reply = manager->get(request);
 
-    QEventLoop loop;
     QString returnValue[2];
-    QObject::connect(reply, &QNetworkReply::finished, [reply, this, method, &returnValue, &loop]() {
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, method, &returnValue]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
             qWarning() << "Network error:" << reply->errorString();
             reply->deleteLater();
-            loop.quit();
             return;
         }
 
@@ -200,10 +198,7 @@ void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
 
         reply->deleteLater();
 
-        loop.quit();
     });
-
-    loop.exec();
 }
 
 void RestApi::kortinPin(QString cardNumber, QString pin)

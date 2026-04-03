@@ -8,10 +8,8 @@ Kayttaja::Kayttaja(QWidget *parent)
 {
     ui->setupUi(this);
     pRestAPI = new RestApi();
-
     ui->enimi->setText(etunimi);
     ui->snimi->setText(sukunimi);
-
     connect(ui->nappiLuotto,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiNosto,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiSaldo,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);

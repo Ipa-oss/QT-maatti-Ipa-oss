@@ -25,10 +25,11 @@ public slots:
     QString kaikki_asiakkaat(int, QString, QString);
     QString kortti(QString, QString, QString);
     bool put_saldo(QString, int, QString);
-    QString get_saldo(QString, QString, QString);
+    void get_saldo(QString, QString, QString);
     QString login(QString, QString);
 signals:
     void pinChecked(bool);
+    void korttiChecker(QString);
 private:
     QNetworkAccessManager *manager;
 };

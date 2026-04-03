@@ -47,6 +47,14 @@ const tilitController = {
         Tili.editSaldo(tilinumero, saldo, (err, result) => {
             if (err) {
                 console.error('Virhe saldon päivittämisessä:', err);
+                // Tarkistetaan, onko virhe luottorajan ylityksestä
+                if (err.sqlState === '45000') {
+                    return res.status(400).json({ 
+                        error: err.sqlMessage || err.message, 
+                        ok: false,
+                        type: 'Luottoraja ylitetty tai saldo ei riittävä'
+                    });
+                }
                 return res.status(500).json({ error: 'Saldon päivittäminen epäonnistui', ok: false });
             }
             if (result.affectedRows === 0) {

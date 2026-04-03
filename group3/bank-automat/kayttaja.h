@@ -32,7 +32,7 @@ private:
     RestApi* pRestAPI = nullptr;
     QString etunimi = "Etunimi";
     QString sukunimi = "Sukunimi";
-    int asiakasID = 1; //Tämä voisi olla myös public ja pin.uissa voitaisiin silloin asettaa tälle arvo.
+    int asiakasID = 0;
 };
 
 #endif // KAYTTAJA_H

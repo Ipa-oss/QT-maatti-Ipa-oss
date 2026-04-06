@@ -20,13 +20,17 @@ public:
     ~Pin();
 signals:
     void sendCardNumber(QString);
+    void sendToken(QString);
+    void korttiLukittu();
 public slots:
     void handleCardNumber(QByteArray);
     void pinTimeout();
+    void Phide();
 private slots:
     void pinNumberButtonHandler();
     void pinOperationButtonHandler();
     void pinTimer();
+    //void Phide();
 private:
     Ui::Pin *ui;
     QString pinNumber=""; //Tähän tallennetaan pin-koodi.

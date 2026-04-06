@@ -12,6 +12,7 @@ MainWindow::MainWindow(QWidget *parent)
     pKortinlukija->readInfo();
     connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&MainWindow::handleCardNumber);
     connect(pKortinlukija,&Kortinlukija::sendSerialData,pPin,&Pin::handleCardNumber);
+    connect(pPin,&Pin::korttiLukittu,this,&MainWindow::KorttiLukossa);
     pKortinlukija->open();
     //Debuggaamista varten:
     /*RestApi http;
@@ -29,4 +30,9 @@ MainWindow::~MainWindow()
 void MainWindow::handleCardNumber(QByteArray cardNumber)
 {
     pPin->show();
+}
+
+void MainWindow::KorttiLukossa()
+{
+    ui->label->setText("Kortti lukittu");
 }

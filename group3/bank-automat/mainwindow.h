@@ -22,7 +22,7 @@ public:
 
 public slots:
     void handleCardNumber(QByteArray);
-
+    void KorttiLukossa();
 private:
     Ui::MainWindow *ui;
     Kortinlukija * pKortinlukija;

@@ -44,5 +44,7 @@ router.post('/kortti/check-pin', korttiController.checkPin);
 
 router.get('/tilit/kortti/:idKortti', tilitController.getTiliByKortti);
 
+router.post('/kortti/link', korttiController.linkKortti);
+
 
 module.exports = router;

@@ -51,11 +51,23 @@ const kortti = {
             });
 
         });
-    }
+    },
     /* checkPin body esim:
     {
         "idKortti": "06000640F7",
         "pin": "1234"
+    }
+    */
+    linkKortti: (idKortti, tilinumero, callback) => {
+        db.query('INSERT INTO kortti_tilit (idKortti, Tilinumero) VALUES (?, ?)', [idKortti, tilinumero], (err) => {
+            if (err) return callback(err);
+            callback(null, { idKortti, tilinumero });
+        });
+    },
+    /* linkKortti body esim:
+    {
+        "idKortti": "06000640F7",
+        "tilinumero": 1
     }
     */
 

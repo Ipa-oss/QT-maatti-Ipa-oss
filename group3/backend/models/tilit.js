@@ -28,16 +28,46 @@ const tili = {
     "saldo": 100,
     "luottoraja": 500
     }
+
+    ilman luottorajaa:
+    {
+    "idAsiakas": 1,
+    "saldo": 1000
     */
-    editSaldo: (tilinumero, saldo, callback) => {
-        db.query('UPDATE tilit SET Saldo = ? WHERE Tilinumero = ?', [saldo, tilinumero], (err, result) => {
-            if (err) return callback(err);
-            callback(null, result);
-        });
+    
+    
+    editSaldo: (tilinumero, saldo, idKortti, callback) => {
+        if (idKortti) {
+            // Ensin tarkistetaan, että kortti on linkitetty tiliin
+            db.query('SELECT * FROM kortti_tilit WHERE idKortti = ? AND Tilinumero = ?', [idKortti, tilinumero], (err, results) => {
+                if (err) return callback(err);
+                if (!results || results.length === 0) {
+                    const error = new Error('Kortti ei ole linkitetty tähän tiliin');
+                    error.sqlState = '45000';
+                    error.sqlMessage = 'Kortti ei ole linkitetty tähän tiliin';
+                    return callback(error);
+                }
+                // Card is linked, proceed with update
+                db.query('SET @kortti_id = ?', [idKortti], (err) => {
+                    if (err) return callback(err);
+                    db.query('UPDATE tilit SET Saldo = ? WHERE Tilinumero = ?', [saldo, tilinumero], (err, result) => {
+                        if (err) return callback(err);
+                        callback(null, result);
+                    });
+                });
+            });
+        } else {
+            // Päivitetään saldo ilman korttinumeroa
+            db.query('UPDATE tilit SET Saldo = ? WHERE Tilinumero = ?', [saldo, tilinumero], (err, result) => {
+                if (err) return callback(err);
+                callback(null, result);
+            });
+        }
     },
     /* editSaldo body esim:
     {
         "saldo": 100
+        "idKortti": "06000640F7"
     }
     */
     deleteTili: (tilinumero, callback) => {

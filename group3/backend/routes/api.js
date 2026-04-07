@@ -6,7 +6,6 @@ const korttiController = require('../controllers/korttiController');
 const authController = require('../controllers/authController');
 const authMiddleware = require('../middleware/authMiddleware');
 
-const authMiddleware = require('../middleware/authMiddleware');
 
 // Julkiset reitit tähän ei tule authMiddlewarea
 router.post('/login', authController.login);

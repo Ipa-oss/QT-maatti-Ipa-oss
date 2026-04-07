@@ -50,10 +50,14 @@ void Kayttaja::KayttajaHandleCardNumber(QString cardNumber)
 {
     this->KayttajaCardNumber = cardNumber;
     qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
-    QString stringAsiakasID = pRestAPI->kortti(KayttajaCardNumber,"idAsiakas");
+}
+
+void Kayttaja::kayttajaHandleAsiakas(QString token)
+{
+    QString stringAsiakasID = pRestAPI->kortti(KayttajaCardNumber,"idAsiakas", token);
     asiakasID = stringAsiakasID.toInt();
-    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi");
-    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi");
+    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi", token);
+    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi", token);
     if (etunimi != "" && sukunimi != ""){
         ui->enimi->setText(etunimi);
         ui->snimi->setText(sukunimi);

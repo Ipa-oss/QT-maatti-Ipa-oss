@@ -21,6 +21,7 @@ public:
     ~Kayttaja();
 public slots:
     void KayttajaHandleCardNumber(QString);
+    void kayttajaHandleAsiakas(QString);
 private slots:
     void kayttajaButtonHandler();
 private:

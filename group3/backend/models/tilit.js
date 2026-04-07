@@ -47,7 +47,7 @@ const tili = {
                     error.sqlMessage = 'Kortti ei ole linkitetty tähän tiliin';
                     return callback(error);
                 }
-                // Card is linked, proceed with update
+                // Kortti on linkitetty tiliin, jatketaan saldon päivittämistä
                 db.query('SET @kortti_id = ?', [idKortti], (err) => {
                     if (err) return callback(err);
                     db.query('UPDATE tilit SET Saldo = ? WHERE Tilinumero = ?', [saldo, tilinumero], (err, result) => {

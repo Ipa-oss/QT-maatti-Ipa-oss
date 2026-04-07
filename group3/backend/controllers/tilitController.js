@@ -43,16 +43,24 @@ const tilitController = {
         if (!req.body || isNaN(req.body.saldo)) {
             return res.status(400).json({ error: 'Saldo Kenttä puuttuu tai on virheellinen', ok: false });
         };
-        const { saldo } = req.body;
-        Tili.editSaldo(tilinumero, saldo, (err, result) => {
+        const { saldo, idKortti } = req.body;
+        Tili.editSaldo(tilinumero, saldo, idKortti, (err, result) => {
             if (err) {
                 console.error('Virhe saldon päivittämisessä:', err);
-                // Tarkistetaan, onko virhe luottorajan ylityksestä
-                if (err.sqlState === '45000') {
+                // Tarkistetaan, onko virhe kortin linkitykseen liittyvä
+                if (err.sqlState === '45000' && err.sqlMessage === 'Kortti ei ole linkitetty tähän tiliin') {
                     return res.status(400).json({ 
                         error: err.sqlMessage || err.message, 
                         ok: false,
-                        type: 'Luottoraja ylitetty tai saldo ei riittävä'
+                        details: 'Kortti ei ole linkitetty tähän tiliin.'
+                    });
+                }
+                // Tarkistetaan, onko virhe luottorajan ylitykseen liittyvä
+                else if (err.sqlState === '45000') {
+                    return res.status(400).json({ 
+                        error: err.sqlMessage || err.message,
+                        ok: false,
+                        details: 'Luottoraja ylitetty tai saldo ei riittävä'
                     });
                 }
                 return res.status(500).json({ error: 'Saldon päivittäminen epäonnistui', ok: false });

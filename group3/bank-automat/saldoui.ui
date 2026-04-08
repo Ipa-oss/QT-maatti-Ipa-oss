@@ -78,7 +78,7 @@
         </widget>
        </item>
        <item row="1" column="0">
-        <widget class="QLabel" name="label">
+        <widget class="QLabel" name="saldoLabel">
          <property name="font">
           <font>
            <pointsize>37</pointsize>
@@ -90,7 +90,7 @@
         </widget>
        </item>
        <item row="3" column="0">
-        <widget class="QLabel" name="label_3">
+        <widget class="QLabel" name="luottorajaLabel">
          <property name="font">
           <font>
            <pointsize>37</pointsize>
@@ -114,7 +114,7 @@
         </widget>
        </item>
        <item row="2" column="0">
-        <widget class="QLabel" name="label_2">
+        <widget class="QLabel" name="luottoLabel">
          <property name="font">
           <font>
            <pointsize>37</pointsize>

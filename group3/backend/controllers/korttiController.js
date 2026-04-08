@@ -52,6 +52,16 @@ const korttiController = {
             }
             res.json({ valid: isMatch });
         });
+    },
+    linkKortti: (req, res) => {
+        const { idKortti, tilinumero } = req.body;
+        kortti.linkKortti(idKortti, tilinumero, (err, linkResult) => {
+            if (err) {
+                console.error('Virhe kortin linkittämisessä tiliin:', err);
+                return res.status(500).json({ error: 'Kortin linkittäminen tiliin epäonnistui' });
+            }
+            res.json(linkResult);
+        });
     }
 };
 

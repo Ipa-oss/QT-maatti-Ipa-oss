@@ -20,7 +20,6 @@ class RestApi : public QObject
 public:
     RestApi();
     QHttpHeaders headers;
-    void kortinPin(QString,QString);
 public slots:
     QString kaikki_asiakkaat(int, QString, QString);
     QString kortti(QString, QString, QString);
@@ -28,7 +27,6 @@ public slots:
     void get_saldo(QString, QString, QString);
     QString login(QString, QString);
 signals:
-    void pinChecked(bool);
     void korttiChecker(QString,QString,QString);
 private:
     QNetworkAccessManager *manager;

@@ -56,6 +56,19 @@ void Pin::pinTimer()
     qDebug()<<"pin timer:" << pinTime;
 }
 
+void Pin::Phide()
+{
+    pPinQTimer->stop();
+    pinTime = 10;
+    qDebug()<<"pinTime: "<<pinTime;
+    loginKerrat = 0;
+    qDebug()<<"loginKerrat: "<<loginKerrat;
+    pinNumber.clear();
+    pinLength.clear();
+    ui->pinNaytto->clear();
+    this->hide();
+}
+
 void Pin::pinNumberButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
@@ -83,31 +96,30 @@ void Pin::pinOperationButtonHandler()
         qDebug()<<"ok nappi painettu";
         pRestApi = new RestApi();
         qDebug()<<"kortti:" << card;
-        pRestApi->kortinPin(card,pinNumber);
-        connect(pRestApi, &RestApi::pinChecked,[&](bool oikeaPin){ //vastaanottaa signaalin.
-            if(oikeaPin == true){
-                qDebug()<<"oikea pin";
-                pPinQTimer->stop();
-                pKayttaja = new Kayttaja(this);
-                connect(pKayttaja,&Kayttaja::destroyed,this,&Pin::hide); //Tähän oma funktio joka piilottaa pin uin ja nollaa pin uin muuttujat manuaalisesti
-                connect(this, &Pin::sendCardNumber,pKayttaja,&Kayttaja::KayttajaHandleCardNumber);
-                emit sendCardNumber(card);
-                pKayttaja->show();
+        QString token = pRestApi->login(card,pinNumber);
+        qDebug()<<"token: "<<token;
+        if (token == ""){
+            loginKerrat++;
+            qDebug()<<"login kerrat: "<<loginKerrat;
+            ui->label->setText("Väärä pin");
+            pinNumber.clear();
+            pinLength.clear();
+            ui->pinNaytto->clear();
+            if(loginKerrat >= 3){
+                Pin::Phide(); //Tähän kans kutsu samaan custom hide funktioon.
+                emit korttiLukittu();
+                qDebug()<<"kortti lukossa";
             }
-            else{
-                loginKerrat++;
-                qDebug()<<"login kerrat: "<<loginKerrat;
-                ui->label->setText("Väärä pin");
-                pinNumber.clear();
-                pinLength.clear();
-                ui->pinNaytto->clear();
-                if(loginKerrat >= 4){
-                    this->hide(); //Tähän kans kutsu samaan custom hide funktioon.
-                    pPinQTimer->stop();
-                    qDebug()<<"kortti lukossa";
-                }
-            }
-        });
+        }
+        else{
+            qDebug()<<"oikea pin";
+            pKayttaja = new Kayttaja(this);
+            connect(pKayttaja,&Kayttaja::destroyed,this,&Pin::Phide); //Tähän oma funktio joka piilottaa pin uin ja nollaa pin uin muuttujat manuaalisesti
+            pPinQTimer->stop();
+            connect(this, &Pin::sendCardNumber,pKayttaja,&Kayttaja::KayttajaHandleCardNumber);
+            emit sendCardNumber(card, token);
+            pKayttaja->show();
+        }
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler."; //QErrorMessage luokalla voidaan tehdä error popup.
     }

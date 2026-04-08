@@ -19,10 +19,12 @@ public:
     explicit Pin(QWidget *parent = nullptr);
     ~Pin();
 signals:
-    void sendCardNumber(QString);
+    void sendCardNumber(QString, QString);
+    void korttiLukittu();
 public slots:
     void handleCardNumber(QByteArray);
     void pinTimeout();
+    void Phide();
 private slots:
     void pinNumberButtonHandler();
     void pinOperationButtonHandler();

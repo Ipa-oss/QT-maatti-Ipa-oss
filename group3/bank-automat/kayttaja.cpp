@@ -51,9 +51,9 @@ void Kayttaja::kayttajaButtonHandler()
     //Process events might be good to implement a really simple timer.
 }
 
-void Kayttaja::KayttajaHandleCardNumber(QString cardNumber)
+void Kayttaja::KayttajaHandleCardNumber(QString cardNumber, QString token)
 {
-    this->KayttajaCardNumber = cardNumber;
+    KayttajaCardNumber = cardNumber;
     qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
     QString stringAsiakasID = pRestAPI->kortti(KayttajaCardNumber,"idAsiakas",token);
     asiakasID = stringAsiakasID.toInt();

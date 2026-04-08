@@ -191,13 +191,11 @@ void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
 
         QString returnValue1;
         QString returnValue2;
-
         returnValue1 = QString::number(json_array.at(0)[method].toInt());
         returnValue2 = QString::number(json_array.at(1)[method].toInt());
         emit korttiChecker(method, returnValue1, returnValue2);
 
         reply->deleteLater();
-
     });
 }
 

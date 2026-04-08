@@ -20,13 +20,11 @@ public:
     explicit Kayttaja(QWidget *parent = nullptr);
     ~Kayttaja();
 public slots:
-    void KayttajaHandleCardNumber(QString);
-    void kayttajaHandleAsiakas(QString);
+    void KayttajaHandleCardNumber(QString,QString);
 private slots:
     void kayttajaButtonHandler();
 private:
     Ui::Kayttaja *ui;
-    QString KayttajaCardNumber;
     Tilitapahtumat* pTilitapahtumat = nullptr;
     SaldoUi* pSaldoUi = nullptr;
     NostoUi* pNostoUi = nullptr;

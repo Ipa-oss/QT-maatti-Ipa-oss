@@ -26,8 +26,9 @@ public slots:
     bool put_saldo(QString, int, QString);
     void get_saldo(QString, QString, QString);
     QString login(QString, QString);
+    QString tili_tapahtumat(QString, QString, QString);
 signals:
-    void korttiChecker(QString);
+    void korttiChecker(QString, QString, QString);
 private:
     QNetworkAccessManager *manager;
 };

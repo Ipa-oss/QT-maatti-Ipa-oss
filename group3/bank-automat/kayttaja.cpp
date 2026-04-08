@@ -34,6 +34,11 @@ void Kayttaja::kayttajaButtonHandler()
         pNostoUi->show();
     }else if (button->objectName()=="nappiSaldo"){
         pSaldoUi = new SaldoUi(this);
+        if (yksiTili==true && luottoraja!=""){
+            pSaldoUi->saldoUiSetTexts("",luottotilinSaldo,luottoraja);
+        }else{
+            pSaldoUi->saldoUiSetTexts(tilinSaldo,luottotilinSaldo,luottoraja);
+        }
         pSaldoUi->show();
     }else if (button->objectName()=="nappiTilitapahtumat"){
         pTilitapahtumat = new Tilitapahtumat(this);
@@ -50,12 +55,63 @@ void Kayttaja::KayttajaHandleCardNumber(QString cardNumber)
 {
     this->KayttajaCardNumber = cardNumber;
     qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
-    QString stringAsiakasID = pRestAPI->kortti(KayttajaCardNumber,"idAsiakas");
+    QString stringAsiakasID = pRestAPI->kortti(KayttajaCardNumber,"idAsiakas",token);
     asiakasID = stringAsiakasID.toInt();
-    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi");
-    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi");
+    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi",token);
+    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi",token);
     if (etunimi != "" && sukunimi != ""){
         ui->enimi->setText(etunimi);
         ui->snimi->setText(sukunimi);
+    }
+    if (etunimi.length()>15 || sukunimi.length()>15){
+        QFont enimifont = ui->enimi->font();
+        QFont snimifont = ui->snimi->font();
+        enimifont.setPointSize(13);
+        snimifont.setPointSize(13);
+        ui->enimi->setFont(enimifont);
+        ui->snimi->setFont(snimifont);
+    }
+    connect(pRestAPI,&RestApi::korttiChecker,this,&Kayttaja::saldoFetchHandler);
+    pRestAPI->get_saldo(KayttajaCardNumber,"idAsiakas",token);
+    pRestAPI->get_saldo(KayttajaCardNumber,"Luottoraja",token);
+    pRestAPI->get_saldo(KayttajaCardNumber,"Saldo",token);
+}
+
+void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) //tätä voi varmaan vielä optimoida.
+{
+    qDebug()<<value1<<value2;
+    if (column == "Luottoraja"){
+        if (value1!="0"){
+            luottoraja=value1;
+            luottotiliIndex=1;
+        }else if (value2!="0"){
+            luottoraja=value2;
+            luottotiliIndex=2;
+        }
+    }else if (column == "Saldo"){
+        switch (luottotiliIndex){
+            case 0:
+                qDebug()<<"luotto";
+                ui->nappiLuotto->setDisabled(true);
+                tilinSaldo=value1;
+                break;
+            case 1:
+                luottotilinSaldo=value1;
+                tilinSaldo=value2;
+                break;
+            case 2:
+                luottotilinSaldo=value2;
+                tilinSaldo=value1;
+                break;
+            default:
+                break;
+        }
+        if (yksiTili==true && luottotiliIndex==1){
+            ui->nappiNosto->setDisabled(true);
+        }
+    }else if (column == "idAsiakas"){
+        if (value1 == "0" || value2 == "0"){
+            yksiTili=true;
+        }//Tänne tilinumeroiden tallentaminen.
     }
 }

@@ -18,6 +18,7 @@ private slots:
     void tilitapahtumatButtonHandler();
 private:
     Ui::Tilitapahtumat *ui;
+    QString token="";
 };
 
 #endif // TILITAPAHTUMAT_H

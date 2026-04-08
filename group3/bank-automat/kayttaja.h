@@ -23,6 +23,7 @@ public slots:
     void KayttajaHandleCardNumber(QString);
 private slots:
     void kayttajaButtonHandler();
+    void saldoFetchHandler(QString,QString,QString);
 private:
     Ui::Kayttaja *ui;
     QString KayttajaCardNumber;
@@ -33,6 +34,12 @@ private:
     QString etunimi = "Etunimi";
     QString sukunimi = "Sukunimi";
     int asiakasID = 0;
+    QString token = "";
+    QString tilinSaldo = "";
+    QString luottoraja = "";
+    QString luottotilinSaldo = "";
+    int luottotiliIndex = 0;
+    bool yksiTili = false;
 };
 
 #endif // KAYTTAJA_H

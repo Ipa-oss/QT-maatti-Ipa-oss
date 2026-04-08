@@ -14,6 +14,25 @@ SaldoUi::~SaldoUi()
     delete ui;
 }
 
+void SaldoUi::saldoUiSetTexts(QString saldo, QString luotto, QString luottoraja)
+{
+    if (luottoraja==""){
+        ui->luotto->hide();
+        ui->luottoLabel->hide();
+        ui->luottoraja->hide();
+        ui->luottorajaLabel->hide();
+    }else if (saldo==""){
+        ui->saldo->hide();
+        ui->saldoLabel->hide();
+    }
+    saldo.append("€");
+    luotto.append("€");
+    luottoraja.append("€");
+    ui->luottoraja->setText(luottoraja);
+    ui->luotto->setText(luotto);
+    ui->saldo->setText(saldo);
+}
+
 void SaldoUi::saldoButtonHandler() //Tää on sinänsä vähän tyhmä kun tuossa on yks nappi vaan.
 {
     delete this;

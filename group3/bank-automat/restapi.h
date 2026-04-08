@@ -29,7 +29,7 @@ public slots:
     QString login(QString, QString);
 signals:
     void pinChecked(bool);
-    void korttiChecker(QString);
+    void korttiChecker(QString,QString,QString);
 private:
     QNetworkAccessManager *manager;
 };

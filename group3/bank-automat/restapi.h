@@ -27,7 +27,7 @@ public slots:
     void get_saldo(QString, QString, QString);
     QString login(QString, QString);
 signals:
-    void korttiChecker(QString);
+    void korttiChecker(QString,QString,QString);
 private:
     QNetworkAccessManager *manager;
 };

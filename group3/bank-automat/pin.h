@@ -38,6 +38,9 @@ private:
     QString card;
     //Debug code
     //QString card = "06000640F7";
+    //QString card = "6748H";
+    //QString card = "698678954";
+    QString token = "";
     int loginKerrat;
     short pinTime;
     QTimer *pPinQTimer;

@@ -176,9 +176,7 @@ void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
     headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
     request.setHeaders(headers);
     QNetworkReply *reply = manager->get(request);
-
-    QString returnValue[2];
-    QObject::connect(reply, &QNetworkReply::finished, [reply, this, method, &returnValue]() {
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, method]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
             qWarning() << "Network error:" << reply->errorString();
@@ -189,14 +187,11 @@ void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
         QByteArray response_data = reply->readAll();
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonArray json_array = json_doc.array();
-
-        returnValue[0] = QString::number(json_array.at(0)[method].toInt());
-        emit korttiChecker(returnValue[0]);
-
-        returnValue[1] = QString::number(json_array.at(1)[method].toInt());
-        emit korttiChecker(returnValue[1]);
-
+        QString returnValue1;
+        QString returnValue2;
+        returnValue1 = QString::number(json_array.at(0)[method].toInt());
+        returnValue2 = QString::number(json_array.at(1)[method].toInt());
+        emit korttiChecker(method,returnValue1,returnValue2);
         reply->deleteLater();
-
     });
 }

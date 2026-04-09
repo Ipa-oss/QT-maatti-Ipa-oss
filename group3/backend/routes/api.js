@@ -5,6 +5,7 @@ const tilitController = require('../controllers/tilitController');
 const korttiController = require('../controllers/korttiController');
 const authController = require('../controllers/authController');
 const authMiddleware = require('../middleware/authMiddleware');
+const tilitapahtumatController = require('../controllers/tilitapahtumatController');
 
 
 // Julkiset reitit tähän ei tule authMiddlewarea
@@ -46,6 +47,10 @@ router.get('/tilit/kortti/:idKortti', tilitController.getTiliByKortti);
 
 router.post('/kortti/link', korttiController.linkKortti);
 
+router.get('/tilit/:tilinumero/tilitapahtumat', tilitapahtumatController.getTilitapahtumatByTili);
+
+router.get('/kortti/:idKortti/tilitapahtumat', tilitapahtumatController.getTilitapahtumatByKortti);
+
 // auth reitit jotta voidaan testata token autentikointia
 
 router.post('/protected/asiakkaat', authMiddleware, asiakasController.createAsiakas);
@@ -73,6 +78,7 @@ router.post('/protected/kortti/check-pin', authMiddleware, korttiController.chec
 router.get('/protected/tilit/kortti/:idKortti', authMiddleware, tilitController.getTiliByKortti);
 
 router.post('/protected/kortti/link', authMiddleware, korttiController.linkKortti);
+
 
 
 

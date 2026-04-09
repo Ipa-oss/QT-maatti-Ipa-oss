@@ -15,22 +15,28 @@ Kayttaja::Kayttaja(QWidget *parent)
     connect(ui->nappiSaldo,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiTilitapahtumat,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiUlos,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
+    connect(pRestAPI,&RestApi::korttiChecker,this,&Kayttaja::saldoFetchHandler);
 }
 
 Kayttaja::~Kayttaja()
 {
+    delete pRestAPI;
+    pRestAPI=nullptr;
     delete ui;
 }
 
 void Kayttaja::kayttajaButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
-    bool deleteFlag = false;
     if (button->objectName()=="nappiLuotto"){ //Very cool if else hell here since switches can't handle non-integers. We could do fuckery to make the names into numbers without this, but I'm unsure if it would even increase performance.
-        pNostoUi = new NostoUi(this,true);
+        pNostoUi = new NostoUi(this);
+        connect(pNostoUi,&NostoUi::destroyed,this,&Kayttaja::recheckSaldo);
+        pNostoUi->setupNosto(luottoTiliId,luottotilinSaldo,luottoraja,kayttajaToken);
         pNostoUi->show();
     }else if (button->objectName()=="nappiNosto"){
-        pNostoUi = new NostoUi(this,false);
+        pNostoUi = new NostoUi(this);
+        connect(pNostoUi,&NostoUi::destroyed,this,&Kayttaja::recheckSaldo);
+        pNostoUi->setupNosto(nostoTiliId,tilinSaldo,"",kayttajaToken);
         pNostoUi->show();
     }else if (button->objectName()=="nappiSaldo"){
         pSaldoUi = new SaldoUi(this);
@@ -54,11 +60,12 @@ void Kayttaja::kayttajaButtonHandler()
 void Kayttaja::KayttajaHandleCardNumber(QString cardNumber, QString token)
 {
     KayttajaCardNumber = cardNumber;
+    kayttajaToken=token;
     qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
-    QString stringAsiakasID = pRestAPI->kortti(KayttajaCardNumber,"idAsiakas",token);
+    QString stringAsiakasID = pRestAPI->kortti(KayttajaCardNumber,"idAsiakas",kayttajaToken);
     asiakasID = stringAsiakasID.toInt();
-    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi",token);
-    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi",token);
+    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi",kayttajaToken);
+    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi",kayttajaToken);
     if (etunimi != "" && sukunimi != ""){
         ui->enimi->setText(etunimi);
         ui->snimi->setText(sukunimi);
@@ -71,10 +78,9 @@ void Kayttaja::KayttajaHandleCardNumber(QString cardNumber, QString token)
         ui->enimi->setFont(enimifont);
         ui->snimi->setFont(snimifont);
     }
-    connect(pRestAPI,&RestApi::korttiChecker,this,&Kayttaja::saldoFetchHandler);
-    pRestAPI->get_saldo(KayttajaCardNumber,"idAsiakas",token);
-    pRestAPI->get_saldo(KayttajaCardNumber,"Luottoraja",token);
-    pRestAPI->get_saldo(KayttajaCardNumber,"Saldo",token);
+    pRestAPI->get_saldo(KayttajaCardNumber,"Tilinumero",kayttajaToken);
+    pRestAPI->get_saldo(KayttajaCardNumber,"Luottoraja",kayttajaToken);
+    pRestAPI->get_saldo(KayttajaCardNumber,"Saldo",kayttajaToken);
 }
 
 void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) //tätä voi varmaan vielä optimoida.
@@ -98,6 +104,7 @@ void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) /
             case 1:
                 luottotilinSaldo=value1;
                 tilinSaldo=value2;
+                luottoTiliId.swap(nostoTiliId); //Genious, thx Qt.
                 break;
             case 2:
                 luottotilinSaldo=value2;
@@ -109,9 +116,19 @@ void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) /
         if (yksiTili==true && luottotiliIndex==1){
             ui->nappiNosto->setDisabled(true);
         }
-    }else if (column == "idAsiakas"){
-        if (value1 == "0" || value2 == "0"){
+        qDebug()<<nostoTiliId<<luottoTiliId;
+    }else if (column == "Tilinumero"){
+        nostoTiliId=value1;
+        if (value1 == "0" || value2 == "0"){//Tässä oikeastaan pitäis kattoa vaan value2 arvoa. Jos on yksi tili, niin se on aina value1 arvossa.
             yksiTili=true;
-        }//Tänne tilinumeroiden tallentaminen.
+        }else{
+            luottoTiliId=value2;
+        }
+        qDebug()<<nostoTiliId<<luottoTiliId;
     }
+}
+
+void Kayttaja::recheckSaldo()
+{
+    pRestAPI->get_saldo(KayttajaCardNumber,"Saldo",kayttajaToken);
 }

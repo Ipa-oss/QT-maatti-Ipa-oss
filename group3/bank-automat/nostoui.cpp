@@ -65,7 +65,7 @@ void NostoUi::nostoButtonHandler()
             }
             nostoSumma=0;
         }else if (nostoTyyppi==false){
-            if(tilinSaldo-nostoSumma < 0){
+            if(int(tilinSaldo-nostoSumma) < 0){
                 ui->lineEdit->setText("Tilin saldo on liian pieni nostoa varten.");
             }else{
                 tilinSaldo-=nostoSumma;

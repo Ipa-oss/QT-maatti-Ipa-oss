@@ -83,7 +83,23 @@ const kortti = {
         ei "true" vain true 
         toimii myös 1 ja 0 truen ja falsen tilalta
     */
-
+    deleteKortti: (idKortti, callback) => {
+        db.query('DELETE FROM kortti WHERE idKortti = ?', [idKortti], (err, result) => {
+            if (err) return callback(err);
+            callback(null, result);
+        });
+    },
+    changePin: (idKortti, newPin, callback) => {
+        db.query('UPDATE kortti SET Pin = ? WHERE idKortti = ?', [newPin, idKortti], (err, result) => {
+            if (err) return callback(err);
+            callback(null, result);
+        });
+    }
+    /* changePin body esim:
+    {
+        "pin": "5678"
+    }
+    */
 };
 
 module.exports = kortti;

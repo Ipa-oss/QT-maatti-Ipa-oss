@@ -15,7 +15,7 @@ const tilitapahtumatController = {
         });
     },
     getTilitapahtumatByKortti: (req, res) => {
-        const idKortti = req.params.idKortti;
+        const idKortti = req.user.idKortti;
         Tilitapahtumat.getTilitapahtumatByKortti(idKortti, (err, tilitapahtumat) => {
             if (err) {
                 console.error('Virhe tilitapahtumien hakemisessa:', err);

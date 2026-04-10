@@ -79,10 +79,45 @@ const korttiController = {
                 res.json({ message: 'Kortti lukittu onnistuneesti' });
             }
             else {
-                res.json({ message: 'Kortti avattu onnistuneesti' })
+                res.json({ message: 'Kortti avattu onnistuneesti' });
             }
         })
+    },
+    deleteKortti: (req, res) => {
+        const idKortti = req.params.idKortti;
+        kortti.deleteKortti(idKortti, (err, result) => {
+            if (err) {
+                console.error('Virhe kortin poistamisessa', err);
+                return res.status(500).json({ error: 'Kortin poistaminen epäonnistui' });
+            }
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ error: 'Korttia ei löydy' });
+            }
+            res.json({ message: 'Kortti poistettu onnistuneesti' });
+        });
+    },
+    changePin: (req, res) => {
+        const idKortti = req.params.idKortti;
+        const newPin = req.body.pin;
+        // Hash uudelle PIN-koodille
+        bcrypt.hash(newPin, 0, (err, hashedPin) => {
+            if (err) {
+                console.error('Virhe PIN-koodin hashauksessa:', err);
+                return res.status(500).json({ error: 'PIN-koodin hashauksessa tapahtui virhe' });
+            }
+            kortti.changePin(idKortti, hashedPin, (err, result) => {
+                if (err) {
+                    console.error('Virhe PIN-koodin vaihtamisessa:', err);
+                    return res.status(500).json({ error: 'PIN-koodin vaihtaminen epäonnistui' });
+                }
+                if (result.affectedRows === 0) {
+                    return res.status(404).json({ error: 'Korttia ei löydy' });
+                }
+                res.json({ message: 'PIN-koodi vaihdettu onnistuneesti' });
+            });
+        });
     }
+    
 };
 
 module.exports = korttiController;

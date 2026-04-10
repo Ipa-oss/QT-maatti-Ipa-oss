@@ -8,7 +8,7 @@ const authMiddleware = require('../middleware/authMiddleware');
 const tilitapahtumatController = require('../controllers/tilitapahtumatController');
 
 
-// Julkiset reitit tähän ei tule authMiddlewarea
+// Julkinen reitti
 router.post('/login', authController.login);
 
 // Testireitti
@@ -19,7 +19,8 @@ router.get('/ping', (req, res) => {
     });
 });
 
-// poistetaan nämä reitit myöhemmin, kun halutaan ottaa token autentikointi käyttöön.
+// post reitit (ei autenkointia koska muuten ei voi luoda asiakasta eikä korttia jotka tarvitaan login reittiin)
+// Näille voitaisiin tehdä admin autentikointi 
 
 router.post('/asiakkaat', asiakasController.createAsiakas);
 
@@ -27,58 +28,41 @@ router.post('/tilit', tilitController.createTili);
 
 router.post('/kortti', korttiController.createKortti);
 
-router.get('/asiakkaat', asiakasController.getAllAsiakkaat); 
-
-router.get('/asiakkaat/:id', asiakasController.getAsiakasById);
-
-router.get('/asiakkaat/puhelin/:phone', asiakasController.getAsiakasByPhone);
-
-router.get('/tilit/:tilinumero', tilitController.getTili);
-
-router.put('/tilit/:tilinumero/saldo', tilitController.editSaldo);
-
-router.delete('/tilit/:tilinumero', tilitController.deleteTili);
-
-router.get('/kortti/:idKortti', korttiController.getKorttiById);
-
 router.post('/kortti/check-pin', korttiController.checkPin);
-
-router.get('/tilit/kortti/:idKortti', tilitController.getTiliByKortti);
 
 router.post('/kortti/link', korttiController.linkKortti);
 
-router.get('/tilit/:tilinumero/tilitapahtumat', tilitapahtumatController.getTilitapahtumatByTili);
+router.get('/asiakkaat', authMiddleware, asiakasController.getAllAsiakkaat); 
 
-router.get('/kortti/:idKortti/tilitapahtumat', tilitapahtumatController.getTilitapahtumatByKortti);
+router.get('/asiakkaat/:id', authMiddleware, asiakasController.getAsiakasById);
 
-router.put('/kortti/:idKortti/lock', korttiController.lockKortti);
+router.get('/asiakkaat/puhelin/:phone', authMiddleware, asiakasController.getAsiakasByPhone);
 
-// auth reitit jotta voidaan testata token autentikointia
+router.get('/tilit/kortti', authMiddleware, tilitController.getTiliByKortti);
 
-router.post('/protected/asiakkaat', authMiddleware, asiakasController.createAsiakas);
+router.get('/tilit/:tilinumero', authMiddleware, tilitController.getTili);
 
-router.post('/protected/tilit', authMiddleware, tilitController.createTili);
+router.put('/tilit/:tilinumero/saldo', authMiddleware, tilitController.editSaldo);
 
-router.post('/protected/kortti', authMiddleware, korttiController.createKortti);
+router.delete('/tilit/:tilinumero', authMiddleware, tilitController.deleteTili);
 
-router.get('/protected/asiakkaat', authMiddleware, asiakasController.getAllAsiakkaat);
+router.get('/tilit/:tilinumero/tilitapahtumat', authMiddleware, tilitapahtumatController.getTilitapahtumatByTili);
 
-router.get('/protected/asiakkaat/:id', authMiddleware, asiakasController.getAsiakasById);
+router.get('/kortti/tilitapahtumat', authMiddleware, tilitapahtumatController.getTilitapahtumatByKortti);
 
-router.get('/protected/asiakkaat/puhelin/:phone', authMiddleware, asiakasController.getAsiakasByPhone);
+router.get('/kortti/:idKortti', authMiddleware, korttiController.getKorttiById);
 
-router.get('/protected/tilit/:tilinumero', authMiddleware, tilitController.getTili);
+router.put('/kortti/:idKortti/lock', authMiddleware, korttiController.lockKortti);
 
-router.put('/protected/tilit/:tilinumero/saldo', authMiddleware, tilitController.editSaldo);
+router.delete('/kortti/:idKortti', authMiddleware, korttiController.deleteKortti);
 
-router.delete('/protected/tilit/:tilinumero', authMiddleware, tilitController.deleteTili);
+router.put('/kortti/:idKortti/pin', authMiddleware, korttiController.changePin);
 
-router.get('/protected/kortti/:idKortti', authMiddleware, korttiController.getKorttiById);
+router.delete('/asiakkaat/:id', authMiddleware, asiakasController.deleteAsiakas);
 
-router.post('/protected/kortti/check-pin', authMiddleware, korttiController.checkPin);
+router.put('/asiakkaat/:id', authMiddleware, asiakasController.editAsiakas);
 
-router.get('/protected/tilit/kortti/:idKortti', authMiddleware, tilitController.getTiliByKortti);
+router.put('/tilit/:tilinumero/luottoraja', authMiddleware, tilitController.editLuotto);
 
-router.post('/protected/kortti/link', authMiddleware, korttiController.linkKortti);
 
 module.exports = router;

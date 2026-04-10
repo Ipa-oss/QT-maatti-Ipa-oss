@@ -48,6 +48,35 @@ const asiakasController = {
             }
             res.status(201).json(newAsiakas);
         });
+    },
+
+    deleteAsiakas: (req, res) => {
+        const id = req.params.id;
+        Asiakas.deleteAsiakas(id, (err, result) => {
+            if (err) {
+                console.error('Virhe asiakkaan poistamisessa:', err);
+                return res.status(500).json({ error: 'Asiakkaan poistaminen epäonnistui' });
+            }
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ error: 'Asiakasta ei löydy' });
+            }
+            res.json({ message: 'Asiakas poistettu onnistuneesti' });
+        });
+    },
+
+    editAsiakas: (req, res) => {
+        const id = req.params.id;
+        const asiakasData = req.body;
+        Asiakas.editAsiakas(id, asiakasData, (err, updatedAsiakas) => {
+            if (err) {
+                console.error('Virhe asiakkaan päivittämisessä:', err);
+                return res.status(500).json({ error: 'Asiakkaan päivittäminen epäonnistui' });
+            }
+            if (!updatedAsiakas) {
+                return res.status(404).json({ error: 'Asiakasta ei löydy' });
+            }
+            res.json(updatedAsiakas);
+        });
     }
 };
 

@@ -4,6 +4,7 @@ const kortti = require('../models/kortti');
 // Tämä rakenne on vähän ruma muttta toimii
 const authController = {
     login: (req, res) => {
+        console.log('Login-pyyntö vastaanotettu. Body:', req.body);
         const { idKortti, pin } = req.body;
 
         

@@ -38,6 +38,18 @@
    </item>
    <item>
     <layout class="QFormLayout" name="formLayout_3">
+     <item row="0" column="1">
+      <widget class="QPushButton" name="palaa">
+       <property name="font">
+        <font>
+         <pointsize>37</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>Takaisin päänäkymään</string>
+       </property>
+      </widget>
+     </item>
      <item row="0" column="0">
       <layout class="QVBoxLayout" name="verticalLayout">
        <item>
@@ -94,7 +106,19 @@
         </widget>
        </item>
        <item>
-        <widget class="QListView" name="tilitapahtumat">
+        <widget class="QListWidget" name="tilitapahtumat">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Minimum">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>600</height>
+          </size>
+         </property>
          <property name="font">
           <font>
            <pointsize>37</pointsize>
@@ -103,18 +127,6 @@
         </widget>
        </item>
       </layout>
-     </item>
-     <item row="0" column="1">
-      <widget class="QPushButton" name="palaa">
-       <property name="font">
-        <font>
-         <pointsize>37</pointsize>
-        </font>
-       </property>
-       <property name="text">
-        <string>Takaisin päänäkymään</string>
-       </property>
-      </widget>
      </item>
     </layout>
    </item>

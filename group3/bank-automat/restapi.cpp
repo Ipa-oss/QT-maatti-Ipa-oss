@@ -166,10 +166,9 @@ bool RestApi::put_saldo(QString tili, int saldo, QString token)
     return returnValue;
 }
 
-void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
+void RestApi::get_saldo(QString method, QString token)
 {
     site_url = "http://localhost:3000/api/tilit/kortti/";
-    site_url += kortin_numero;
     QNetworkRequest request(site_url);
     headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
     headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());

@@ -20,7 +20,7 @@ public:
     explicit Kayttaja(QWidget *parent = nullptr);
     ~Kayttaja();
 public slots:
-    void KayttajaHandleCardNumber(QString,QString);
+    void kayttajaSetup(QString);
 private slots:
     void kayttajaButtonHandler();
     void saldoFetchHandler(QString,QString,QString);
@@ -40,7 +40,6 @@ private:
     QString luottotilinSaldo = "";
     int luottotiliIndex = 0;
     bool yksiTili = false;
-    QString KayttajaCardNumber = "";
     QString nostoTiliId="";
     QString luottoTiliId="";
 };

@@ -19,7 +19,7 @@ public:
     explicit Pin(QWidget *parent = nullptr);
     ~Pin();
 signals:
-    void sendCardNumber(QString, QString);
+    void sendToken(QString);
     void korttiLukittu();
 public slots:
     void handleCardNumber(QByteArray);

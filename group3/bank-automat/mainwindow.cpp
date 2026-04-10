@@ -21,7 +21,7 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::handleCardNumber(QByteArray cardNumber)
+void MainWindow::handleCardNumber(QByteArray cardNumber) //Eikö tää voi olla void(void)?
 {
     pPin->show();
 }

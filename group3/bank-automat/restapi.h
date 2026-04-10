@@ -24,7 +24,7 @@ public slots:
     QString kaikki_asiakkaat(int, QString, QString);
     QString kortti(QString, QString);
     bool put_saldo(QString, int, QString);
-    void get_saldo(QString, QString, QString);
+    void get_saldo(QString, QString);
     QString login(QString, QString);
     QString tili_tapahtumat(int, QString);
 signals:

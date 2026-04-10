@@ -57,11 +57,10 @@ void Kayttaja::kayttajaButtonHandler()
     //Process events might be good to implement a really simple timer.
 }
 
-void Kayttaja::KayttajaHandleCardNumber(QString cardNumber, QString token)
+void Kayttaja::kayttajaSetup(QString token)
 {
-    KayttajaCardNumber = cardNumber;
     kayttajaToken=token;
-    qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
+    qDebug()<<"kayttaja setup: "<<kayttajaToken;
     QString stringAsiakasID = pRestAPI->kortti("idAsiakas",kayttajaToken);
     asiakasID = stringAsiakasID.toInt();
     etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi",kayttajaToken);
@@ -78,9 +77,9 @@ void Kayttaja::KayttajaHandleCardNumber(QString cardNumber, QString token)
         ui->enimi->setFont(enimifont);
         ui->snimi->setFont(snimifont);
     }
-    pRestAPI->get_saldo(KayttajaCardNumber,"Tilinumero",kayttajaToken);
-    pRestAPI->get_saldo(KayttajaCardNumber,"Luottoraja",kayttajaToken);
-    pRestAPI->get_saldo(KayttajaCardNumber,"Saldo",kayttajaToken);
+    pRestAPI->get_saldo("Tilinumero",kayttajaToken);
+    pRestAPI->get_saldo("Luottoraja",kayttajaToken);
+    pRestAPI->get_saldo("Saldo",kayttajaToken);
 }
 
 void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) //tätä voi varmaan vielä optimoida.
@@ -130,5 +129,5 @@ void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) /
 
 void Kayttaja::recheckSaldo()
 {
-    pRestAPI->get_saldo(KayttajaCardNumber,"Saldo",kayttajaToken);
+    pRestAPI->get_saldo("Saldo",kayttajaToken);
 }

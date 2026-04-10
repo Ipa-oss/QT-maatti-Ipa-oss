@@ -70,7 +70,19 @@ const kortti = {
         "tilinumero": 1
     }
     */
-
+    lockKortti: (lukittu, idKortti, callback) => {
+        db.query('UPDATE kortti SET Lukittu = ? WHERE idKortti = ?', [lukittu, idKortti], (err, result) => {
+            if (err) return callback(err);
+            callback(null, result);
+        });
+    },
+    /* lockKortti body esim:
+    {
+        "lukittu": true
+    }
+        ei "true" vain true 
+        toimii myös 1 ja 0 truen ja falsen tilalta
+    */
 
 };
 

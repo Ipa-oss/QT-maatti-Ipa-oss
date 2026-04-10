@@ -29,8 +29,8 @@
    <bool>true</bool>
   </property>
   <layout class="QGridLayout" name="gridLayout_2">
-   <item row="0" column="1">
-    <spacer name="verticalSpacer_2">
+   <item row="2" column="1">
+    <spacer name="verticalSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>
@@ -55,8 +55,8 @@
      </property>
     </spacer>
    </item>
-   <item row="2" column="1">
-    <spacer name="verticalSpacer">
+   <item row="0" column="1">
+    <spacer name="verticalSpacer_2">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>
@@ -85,42 +85,6 @@
        </property>
        <property name="text">
         <string>Selaa tilitapahtumia</string>
-       </property>
-      </widget>
-     </item>
-     <item row="2" column="1">
-      <widget class="QPushButton" name="nappiLuotto">
-       <property name="minimumSize">
-        <size>
-         <width>337</width>
-         <height>39</height>
-        </size>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>37</pointsize>
-        </font>
-       </property>
-       <property name="text">
-        <string>Nosta Luottoa</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="0">
-      <widget class="QPushButton" name="nappiSaldo">
-       <property name="minimumSize">
-        <size>
-         <width>337</width>
-         <height>39</height>
-        </size>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>37</pointsize>
-        </font>
-       </property>
-       <property name="text">
-        <string>Näytä saldo</string>
        </property>
       </widget>
      </item>
@@ -197,24 +161,6 @@
        </item>
       </layout>
      </item>
-     <item row="1" column="1">
-      <widget class="QPushButton" name="nappiNosto">
-       <property name="minimumSize">
-        <size>
-         <width>337</width>
-         <height>39</height>
-        </size>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>37</pointsize>
-        </font>
-       </property>
-       <property name="text">
-        <string>Nosta Rahaa</string>
-       </property>
-      </widget>
-     </item>
      <item row="0" column="1">
       <widget class="QPushButton" name="nappiUlos">
        <property name="sizePolicy">
@@ -236,6 +182,60 @@
        </property>
        <property name="text">
         <string>Kirjaudu Ulos</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QPushButton" name="nappiNosto">
+       <property name="minimumSize">
+        <size>
+         <width>337</width>
+         <height>39</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>37</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>Nosta Rahaa</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QPushButton" name="nappiLuotto">
+       <property name="minimumSize">
+        <size>
+         <width>337</width>
+         <height>39</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>37</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>Nosta Luottoa</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="QPushButton" name="nappiSaldo">
+       <property name="minimumSize">
+        <size>
+         <width>337</width>
+         <height>39</height>
+        </size>
+       </property>
+       <property name="font">
+        <font>
+         <pointsize>37</pointsize>
+        </font>
+       </property>
+       <property name="text">
+        <string>Näytä saldo</string>
        </property>
       </widget>
      </item>

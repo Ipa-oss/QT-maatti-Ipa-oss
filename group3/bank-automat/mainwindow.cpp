@@ -8,7 +8,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     pKortinlukija = new Kortinlukija(this);
     pPin = new Pin(this);
-    pPin->hide();
+    //pPin->hide();
     pKortinlukija->readInfo();
     connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&MainWindow::handleCardNumber);
     connect(pKortinlukija,&Kortinlukija::sendSerialData,pPin,&Pin::handleCardNumber);

@@ -62,6 +62,26 @@ const korttiController = {
             }
             res.json(linkResult);
         });
+    },
+    lockKortti: (req, res) => {
+        const idKortti = req.params.idKortti;
+        const lukittu = req.body.lukittu;
+        kortti.lockKortti(lukittu, idKortti, (err, result) => {
+            if (err) {
+                console.error('Virhe kortin lukituksessa', err);
+                return res.status(500).json({ error: 'Kortin lukitseminen epäonnistui' });
+            }
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ error: 'Korttia ei löydy' });
+            }
+
+            if (lukittu == true) {
+                res.json({ message: 'Kortti lukittu onnistuneesti' });
+            }
+            else {
+                res.json({ message: 'Kortti avattu onnistuneesti' })
+            }
+        })
     }
 };
 

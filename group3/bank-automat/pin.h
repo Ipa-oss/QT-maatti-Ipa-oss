@@ -19,8 +19,7 @@ public:
     explicit Pin(QWidget *parent = nullptr);
     ~Pin();
 signals:
-    void sendCardNumber(QString);
-    void sendToken(QString);
+    void sendCardNumber(QString, QString);
     void korttiLukittu();
 public slots:
     void handleCardNumber(QByteArray);
@@ -30,7 +29,6 @@ private slots:
     void pinNumberButtonHandler();
     void pinOperationButtonHandler();
     void pinTimer();
-    //void Phide();
 private:
     Ui::Pin *ui;
     QString pinNumber=""; //Tähän tallennetaan pin-koodi.
@@ -40,6 +38,9 @@ private:
     QString card;
     //Debug code
     //QString card = "06000640F7";
+    //QString card = "6748H";
+    //QString card = "698678954";
+    QString token = "";
     int loginKerrat;
     short pinTime;
     QTimer *pPinQTimer;

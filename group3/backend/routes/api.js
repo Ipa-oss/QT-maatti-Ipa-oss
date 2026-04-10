@@ -7,7 +7,6 @@ const authController = require('../controllers/authController');
 const authMiddleware = require('../middleware/authMiddleware');
 const tilitapahtumatController = require('../controllers/tilitapahtumatController');
 
-
 // Julkinen reitti
 router.post('/login', authController.login);
 
@@ -31,6 +30,8 @@ router.post('/kortti', korttiController.createKortti);
 router.post('/kortti/check-pin', korttiController.checkPin);
 
 router.post('/kortti/link', korttiController.linkKortti);
+
+// Suojatut reitit (vaatii tokenin)
 
 router.get('/asiakkaat', authMiddleware, asiakasController.getAllAsiakkaat); 
 
@@ -63,6 +64,5 @@ router.delete('/asiakkaat/:id', authMiddleware, asiakasController.deleteAsiakas)
 router.put('/asiakkaat/:id', authMiddleware, asiakasController.editAsiakas);
 
 router.put('/tilit/:tilinumero/luottoraja', authMiddleware, tilitController.editLuotto);
-
 
 module.exports = router;

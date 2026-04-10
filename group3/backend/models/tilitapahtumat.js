@@ -10,7 +10,7 @@ const tilitapahtumat = {
     },
 
     getTilitapahtumatByKortti: (idKortti, callback) => {
-        db.query('SELECT * FROM tilitapahtumat WHERE idKortti = ?', [idKortti], (err, results) => {
+        db.query('SELECT * FROM tilitapahtumat WHERE idKortti = ? ORDER BY Aika DESC', [idKortti], (err, results) => {
             if (err) return callback(err);
             callback(null, results);
         });

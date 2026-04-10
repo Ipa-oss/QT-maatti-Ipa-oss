@@ -15,7 +15,7 @@ const tilitController = {
         });
     },
     getTiliByKortti: (req, res) => {
-        const idKortti = req.params.idKortti;
+        const idKortti = req.user.idKortti;
         Tili.getTiliByKortti(idKortti, (err, tilit) => {
             if (err) {
                 console.error('Virhe tilien hakemisessa:', err);
@@ -43,7 +43,9 @@ const tilitController = {
         if (!req.body || isNaN(req.body.saldo)) {
             return res.status(400).json({ error: 'Saldo Kenttä puuttuu tai on virheellinen', ok: false });
         };
-        const { saldo, idKortti } = req.body;
+        const saldo = req.body.saldo;
+        // haetaan idKortti tokenista
+        const idKortti = req.user.idKortti;
         Tili.editSaldo(tilinumero, saldo, idKortti, (err, result) => {
             if (err) {
                 console.error('Virhe saldon päivittämisessä:', err);
@@ -82,6 +84,23 @@ const tilitController = {
                 return res.status(404).json({ error: 'Tiliä ei löydy' });
             }
             res.json({ message: 'Tili poistettu onnistuneesti' });
+        });
+    },
+    editLuotto: (req, res) => {
+        const tilinumero = req.params.tilinumero;
+        if (!req.body || isNaN(req.body.luottoraja)) {
+            return res.status(400).json({ error: 'Luottoraja Kenttä puuttuu tai on virheellinen' });
+        }
+        const luottoraja = req.body.luottoraja;
+        Tili.editLuotto(tilinumero, luottoraja, (err, result) => {
+            if (err) {
+                console.error('Virhe luottorajan päivittämisessä:', err);
+                return res.status(500).json({ error: 'Luottorajan päivittäminen epäonnistui' });
+            }
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ error: 'Tiliä ei löydy' });
+            }
+            res.json({ message: 'Luottoraja päivitetty onnistuneesti' });
         });
     }
 };

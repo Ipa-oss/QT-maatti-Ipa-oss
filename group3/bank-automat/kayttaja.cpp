@@ -62,7 +62,7 @@ void Kayttaja::KayttajaHandleCardNumber(QString cardNumber, QString token)
     KayttajaCardNumber = cardNumber;
     kayttajaToken=token;
     qDebug()<<"kayttaja handleCardNumber"<<KayttajaCardNumber;
-    QString stringAsiakasID = pRestAPI->kortti(KayttajaCardNumber,"idAsiakas",kayttajaToken);
+    QString stringAsiakasID = pRestAPI->kortti("idAsiakas",kayttajaToken);
     asiakasID = stringAsiakasID.toInt();
     etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi",kayttajaToken);
     sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi",kayttajaToken);

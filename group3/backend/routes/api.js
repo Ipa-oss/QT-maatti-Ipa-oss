@@ -50,7 +50,7 @@ router.get('/tilit/:tilinumero/tilitapahtumat', authMiddleware, tilitapahtumatCo
 
 router.get('/kortti/tilitapahtumat', authMiddleware, tilitapahtumatController.getTilitapahtumatByKortti);
 
-router.get('/kortti/:idKortti', authMiddleware, korttiController.getKorttiById);
+router.get('/kortti', authMiddleware, korttiController.getKorttiById);
 
 router.put('/kortti/:idKortti/lock', authMiddleware, korttiController.lockKortti);
 

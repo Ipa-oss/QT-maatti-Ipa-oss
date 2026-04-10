@@ -28,7 +28,7 @@ const korttiController = {
         });
     },
     getKorttiById: (req, res) => {
-        const idKortti = req.params.idKortti;
+        const idKortti = req.user.idKortti;
         kortti.getKorttiById(idKortti, (err, korttiData) => {
             if (err) {
                 console.error('Virhe kortin hakemisessa:', err);

@@ -51,6 +51,8 @@ router.get('/tilit/:tilinumero/tilitapahtumat', tilitapahtumatController.getTili
 
 router.get('/kortti/:idKortti/tilitapahtumat', tilitapahtumatController.getTilitapahtumatByKortti);
 
+router.put('/kortti/:idKortti/lock', korttiController.lockKortti);
+
 // auth reitit jotta voidaan testata token autentikointia
 
 router.post('/protected/asiakkaat', authMiddleware, asiakasController.createAsiakas);
@@ -78,9 +80,5 @@ router.post('/protected/kortti/check-pin', authMiddleware, korttiController.chec
 router.get('/protected/tilit/kortti/:idKortti', authMiddleware, tilitController.getTiliByKortti);
 
 router.post('/protected/kortti/link', authMiddleware, korttiController.linkKortti);
-
-
-
-
 
 module.exports = router;

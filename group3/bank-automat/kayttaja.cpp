@@ -63,8 +63,8 @@ void Kayttaja::kayttajaSetup(QString token)
     qDebug()<<"kayttaja setup: "<<kayttajaToken;
     QString stringAsiakasID = pRestAPI->kortti("idAsiakas",kayttajaToken);
     asiakasID = stringAsiakasID.toInt();
-    etunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Etunimi",kayttajaToken);
-    sukunimi = pRestAPI->kaikki_asiakkaat(asiakasID,"Sukunimi",kayttajaToken);
+    etunimi = pRestAPI->asiakkaat_by_id(asiakasID,"Etunimi",kayttajaToken);
+    sukunimi = pRestAPI->asiakkaat_by_id(asiakasID,"Sukunimi",kayttajaToken);
     if (etunimi != "" && sukunimi != ""){
         ui->enimi->setText(etunimi);
         ui->snimi->setText(sukunimi);
@@ -77,9 +77,9 @@ void Kayttaja::kayttajaSetup(QString token)
         ui->enimi->setFont(enimifont);
         ui->snimi->setFont(snimifont);
     }
-    pRestAPI->get_saldo("Tilinumero",kayttajaToken);
-    pRestAPI->get_saldo("Luottoraja",kayttajaToken);
-    pRestAPI->get_saldo("Saldo",kayttajaToken);
+    pRestAPI->get_tilitiedot("Tilinumero",kayttajaToken);
+    pRestAPI->get_tilitiedot("Luottoraja",kayttajaToken);
+    pRestAPI->get_tilitiedot("Saldo",kayttajaToken);
 }
 
 void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) //tätä voi varmaan vielä optimoida.
@@ -129,5 +129,5 @@ void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) /
 
 void Kayttaja::recheckSaldo()
 {
-    pRestAPI->get_saldo("Saldo",kayttajaToken);
+    pRestAPI->get_tilitiedot("Saldo",kayttajaToken);
 }

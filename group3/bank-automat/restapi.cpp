@@ -46,7 +46,7 @@ QString RestApi::login(QString kortin_numero, QString pin)
     return returnValue;
 }
 
-QString RestApi::kaikki_asiakkaat(int id, QString method, QString token)
+QString RestApi::asiakkaat_by_id(int id, QString method, QString token)
 {
     site_url = "http://localhost:3000/api/asiakkaat/";
     site_url += QString::number(id);
@@ -166,7 +166,7 @@ bool RestApi::put_saldo(QString tili, int saldo, QString token)
     return returnValue;
 }
 
-void RestApi::get_saldo(QString method, QString token)
+void RestApi::get_tilitiedot(QString method, QString token)
 {
     site_url = "http://localhost:3000/api/tilit/kortti/";
     QNetworkRequest request(site_url);

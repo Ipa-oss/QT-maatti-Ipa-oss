@@ -3,7 +3,7 @@
 
 #include <QWidget>
 #include <QStringList>
-#include <QStringListModel>
+#include "restapi.h"
 
 namespace Ui {
 class Tilitapahtumat;
@@ -16,12 +16,18 @@ class Tilitapahtumat : public QWidget
 public:
     explicit Tilitapahtumat(QWidget *parent = nullptr);
     ~Tilitapahtumat();
+public slots:
+    void tilitapahtumatSetToken(QString);
 private slots:
     void tilitapahtumatButtonHandler();
+    void tilitapahtumatFetch();
 private:
     Ui::Tilitapahtumat *ui;
     QString token="";
     QStringList tilitapahtumatList;
+    RestApi* pRestAPI=nullptr;
+    int tilitapahtumaIndex=10;
+    bool endReached=false;
 };
 
 #endif // TILITAPAHTUMAT_H

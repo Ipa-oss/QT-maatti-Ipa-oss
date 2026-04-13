@@ -40,6 +40,7 @@ private:
     QString luottotilinSaldo = "";
     int luottotiliIndex = 0;
     bool yksiTili = false;
+    bool idSwapped=false;
     QString nostoTiliId="";
     QString luottoTiliId="";
 };

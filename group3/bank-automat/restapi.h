@@ -26,6 +26,7 @@ public slots:
     bool put_saldo(QString, int, QString);
     void get_tilitiedot(QString, QString);
     QString login(QString, QString);
+    bool lukitseKortti(QString,bool);
     QString tili_tapahtumat(int, QString);
 signals:
     void korttiChecker(QString, QString, QString);

@@ -110,17 +110,22 @@ void Pin::pinOperationButtonHandler()
             ui->pinNaytto->clear();
             if(loginKerrat >= 3){
                 Pin::Phide(); //Tähän kans kutsu samaan custom hide funktioon.
+                pRestApi->lukitseKortti(card,true);
                 emit korttiLukittu();
                 qDebug()<<"kortti lukossa";
             }
         }
-        else{
+        else if (token == "lukittu"){
+            Pin::Phide();
+            emit korttiLukittu();
+        }
+        else {
             qDebug()<<"oikea pin";
+            pPinQTimer->stop();
             pKayttaja = new Kayttaja(this);
             connect(pKayttaja,&Kayttaja::destroyed,this,&Pin::Phide); //Tähän oma funktio joka piilottaa pin uin ja nollaa pin uin muuttujat manuaalisesti
-            pPinQTimer->stop();
-            connect(this, &Pin::sendToken,pKayttaja,&Kayttaja::kayttajaSetup);
-            emit sendToken(token);
+            connect(this, &Pin::sendCardNumber,pKayttaja,&Kayttaja::KayttajaHandleCardNumber);
+            emit sendCardNumber(card, token);
             pKayttaja->show();
         }
     }else{

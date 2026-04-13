@@ -63,7 +63,7 @@ function createAccounts(u1, u2) {
 }
 
 function createCards(u1, u2, u1a1, u1a2, u2a1, u2a2) {
-    // Hajauteta PIN koodi ennen kortin luontia
+    // hashataan PIN-koodit ennen korttien luontia
     bcrypt.hash('1234', 0, (err, hashedPin1) => {
         if (err) return console.error('Error:', err.message);
         

@@ -26,9 +26,20 @@ QString RestApi::login(QString kortin_numero, QString pin)
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
             qWarning() << "Network error:" << reply->errorString();
-            reply->deleteLater();
-            loop.quit();
-            return;
+            QByteArray response_data = reply->readAll();
+            QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+            QJsonObject json_object = json_doc.object();
+            if(json_object["locked"].toBool()){
+                returnValue = "lukittu";
+                reply->deleteLater();
+                loop.quit();
+                return returnValue;
+            }
+            else{
+                reply->deleteLater();
+                loop.quit();
+                return returnValue;
+            }
         }
 
         QByteArray response_data = reply->readAll();
@@ -40,6 +51,7 @@ QString RestApi::login(QString kortin_numero, QString pin)
         reply->deleteLater();
 
         loop.quit();
+        return returnValue;
     });
 
     loop.exec();
@@ -199,4 +211,45 @@ void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
         reply->deleteLater();
 
     });
+}
+
+bool RestApi::lukitseKortti(QString kortti, bool lukittu)
+{
+    site_url = "http://localhost:3000/api/kortti/";
+    site_url += kortti;
+    site_url += "/lock";
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    request.setHeaders(headers);
+
+    QJsonObject tiedot;
+    tiedot.insert("lukittu", lukittu); // Request body
+    QJsonDocument doc(tiedot);
+    QByteArray data = doc.toJson();
+
+    QNetworkReply *reply = manager->put(request, data);
+
+    QEventLoop loop;
+    bool returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonObject json_object = json_doc.object();
+        qDebug()<< "Vastaus"<< json_object;
+
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
+    return returnValue;
 }

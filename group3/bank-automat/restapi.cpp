@@ -58,7 +58,7 @@ QString RestApi::login(QString kortin_numero, QString pin)
     return returnValue;
 }
 
-QString RestApi::kaikki_asiakkaat(int id, QString method, QString token)
+QString RestApi::asiakkaat_by_id(int id, QString method, QString token)
 {
     site_url = "http://localhost:3000/api/asiakkaat/";
     site_url += QString::number(id);
@@ -97,10 +97,9 @@ QString RestApi::kaikki_asiakkaat(int id, QString method, QString token)
     return returnValue;
 }
 
-QString RestApi::kortti(QString id, QString method, QString token)
+QString RestApi::kortti(QString method, QString token)
 {
-    site_url = "http://localhost:3000/api/kortti/";
-    site_url += id;
+    site_url = "http://localhost:3000/api/kortti";
     QNetworkRequest request(site_url);
     headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
     headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
@@ -109,7 +108,7 @@ QString RestApi::kortti(QString id, QString method, QString token)
 
     QEventLoop loop;
     QString returnValue;
-    QObject::connect(reply, &QNetworkReply::finished, [reply, this, id, method, &returnValue, &loop]() {
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, method, &returnValue, &loop]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
             qWarning() << "Network error:" << reply->errorString();
@@ -122,7 +121,7 @@ QString RestApi::kortti(QString id, QString method, QString token)
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonObject json_object = json_doc.object();
 
-        if(method == "SecCode" || method == "idAsiakas"){
+        if(method == "SecCode" || method == "idAsiakas" || method == "Lukittu"){
             returnValue = QString::number(json_object[method].toInt()); // Täytyy tehdä näin koska tablessa on INT ja String valueita.
         }else{
             returnValue = json_object[method].toString(); // idKortti, Exp ja Pin on stringejä, joten pitää tehdä näin erikseen.
@@ -179,18 +178,16 @@ bool RestApi::put_saldo(QString tili, int saldo, QString token)
     return returnValue;
 }
 
-void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
+void RestApi::get_tilitiedot(QString method, QString token)
 {
     site_url = "http://localhost:3000/api/tilit/kortti/";
-    site_url += kortin_numero;
     QNetworkRequest request(site_url);
     headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
     headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
     request.setHeaders(headers);
     QNetworkReply *reply = manager->get(request);
 
-    QString returnValue[2];
-    QObject::connect(reply, &QNetworkReply::finished, [reply, this, method, &returnValue]() {
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, method]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
             qWarning() << "Network error:" << reply->errorString();
@@ -202,15 +199,54 @@ void RestApi::get_saldo(QString kortin_numero, QString method, QString token)
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonArray json_array = json_doc.array();
 
-        returnValue[0] = QString::number(json_array.at(0)[method].toInt());
-        emit korttiChecker(returnValue[0]);
+        QString returnValue1;
+        QString returnValue2;
+        returnValue1 = QString::number(json_array.at(0)[method].toInt());
+        returnValue2 = QString::number(json_array.at(1)[method].toInt());
+        emit korttiChecker(method, returnValue1, returnValue2);
 
-        returnValue[1] = QString::number(json_array.at(1)[method].toInt());
-        emit korttiChecker(returnValue[1]);
+        reply->deleteLater();
+    });
+}
+
+QString RestApi::tili_tapahtumat(int order, QString token)
+{
+    site_url = "http://localhost:3000/api/kortti/tilitapahtumat";
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+
+    QNetworkReply *reply = manager->get(request);
+
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &order, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonArray json_array = json_doc.array();
+
+        returnValue = json_array.at(order)["Tapahtuma"].toString();
+        returnValue.append(": ");
+        returnValue.append(QString::number(json_array.at(order)["Summa"].toInt()));
+        returnValue.append("€, Aika: ");
+        returnValue.append(json_array.at(order)["Aika"].toString());
 
         reply->deleteLater();
 
+        loop.quit();
     });
+
+    loop.exec();
+    return returnValue;
 }
 
 bool RestApi::lukitseKortti(QString kortti, bool lukittu)

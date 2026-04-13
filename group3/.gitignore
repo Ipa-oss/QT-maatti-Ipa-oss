@@ -1,5 +1,8 @@
 backend/node_modules/
 bank-automat/build/
 bank-automat/.qtcreator/
-bank-automat/*.user 
+bank-automat/*.user
+bank-administerer/build/
+bank-administerer/.qtcreator/
+bank-administerer/*.user 
 .env

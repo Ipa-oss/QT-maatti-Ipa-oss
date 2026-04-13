@@ -26,7 +26,7 @@ const Asiakas = {
                 if (err) return callback(err);
                 callback(null, { id: result.insertId, ...asiakasData });
             });
-    }
+    },
     /* createAsiakas body esim: 
     {
          "etunimi": "Matti",
@@ -35,6 +35,29 @@ const Asiakas = {
          "puhelinnumero": "0401234567"
     }
     */
+    deleteAsiakas: (id, callback) => {
+        db.query('DELETE FROM asiakas WHERE idAsiakas = ?', [id], (err, result) => {
+            if (err) return callback(err);
+            callback(null, result);
+        });
+    },
+    editAsiakas: (id, asiakasData, callback) => {
+        const { etunimi, sukunimi, osoite, puhelinnumero } = asiakasData;
+        db.query('UPDATE asiakas SET Etunimi = ?, Sukunimi = ?, Osoite = ?, Puhelinnumero = ? WHERE idAsiakas = ?', 
+            [etunimi, sukunimi, osoite, puhelinnumero, id], (err, result) => {
+                if (err) return callback(err);
+                callback(null, { id, ...asiakasData });
+            });
+    }
+    /* editAsiakas body esim: 
+    {
+         "etunimi": "Matti",
+         "sukunimi": "Meikäläinen",
+         "osoite": "Meikäläisenkatu 2",
+         "puhelinnumero": "0407654321"
+    }
+    */
+
 };
 
 module.exports = Asiakas;

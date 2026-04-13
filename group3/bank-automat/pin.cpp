@@ -66,6 +66,9 @@ void Pin::Phide()
     pinNumber.clear();
     pinLength.clear();
     ui->pinNaytto->clear();
+    delete pRestApi;
+    pRestApi=nullptr;
+    pKayttaja=nullptr;
     this->hide();
 }
 

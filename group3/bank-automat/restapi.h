@@ -21,14 +21,15 @@ public:
     RestApi();
     QHttpHeaders headers;
 public slots:
-    QString kaikki_asiakkaat(int, QString, QString);
-    QString kortti(QString, QString, QString);
+    QString asiakkaat_by_id(int, QString, QString);
+    QString kortti(QString, QString);
     bool put_saldo(QString, int, QString);
-    void get_saldo(QString, QString, QString);
+    void get_tilitiedot(QString, QString);
     QString login(QString, QString);
     bool lukitseKortti(QString,bool);
+    QString tili_tapahtumat(int, QString);
 signals:
-    void korttiChecker(QString);
+    void korttiChecker(QString, QString, QString);
 private:
     QNetworkAccessManager *manager;
 };

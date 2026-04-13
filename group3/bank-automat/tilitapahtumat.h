@@ -2,6 +2,8 @@
 #define TILITAPAHTUMAT_H
 
 #include <QWidget>
+#include <QStringList>
+#include <QStringListModel>
 
 namespace Ui {
 class Tilitapahtumat;
@@ -18,6 +20,8 @@ private slots:
     void tilitapahtumatButtonHandler();
 private:
     Ui::Tilitapahtumat *ui;
+    QString token="";
+    QStringList tilitapahtumatList;
 };
 
 #endif // TILITAPAHTUMAT_H

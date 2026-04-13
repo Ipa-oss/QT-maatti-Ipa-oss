@@ -9,6 +9,18 @@ Tilitapahtumat::Tilitapahtumat(QWidget *parent)
     connect(ui->palaa,&QPushButton::clicked,this,&Tilitapahtumat::tilitapahtumatButtonHandler);
     connect(ui->tapahtumatEdel,&QPushButton::clicked,this,&Tilitapahtumat::tilitapahtumatButtonHandler);
     connect(ui->tapahtumatSeur,&QPushButton::clicked,this,&Tilitapahtumat::tilitapahtumatButtonHandler);
+    //Debug
+    tilitapahtumatList.append("1");
+    tilitapahtumatList.append("2");
+    tilitapahtumatList.append("3");
+    tilitapahtumatList.append("4");
+    tilitapahtumatList.append("5");
+    tilitapahtumatList.append("6");
+    tilitapahtumatList.append("7");
+    tilitapahtumatList.append("8");
+    tilitapahtumatList.append("9");
+    tilitapahtumatList.append("10");
+    ui->tilitapahtumat->addItems(tilitapahtumatList);
 }
 
 Tilitapahtumat::~Tilitapahtumat()

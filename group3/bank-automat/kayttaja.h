@@ -20,9 +20,11 @@ public:
     explicit Kayttaja(QWidget *parent = nullptr);
     ~Kayttaja();
 public slots:
-    void KayttajaHandleCardNumber(QString,QString);
+    void kayttajaSetup(QString);
 private slots:
     void kayttajaButtonHandler();
+    void saldoFetchHandler(QString,QString,QString);
+    void recheckSaldo();
 private:
     Ui::Kayttaja *ui;
     Tilitapahtumat* pTilitapahtumat = nullptr;
@@ -32,6 +34,14 @@ private:
     QString etunimi = "Etunimi";
     QString sukunimi = "Sukunimi";
     int asiakasID = 0;
+    QString kayttajaToken = "";
+    QString tilinSaldo = "";
+    QString luottoraja = "";
+    QString luottotilinSaldo = "";
+    int luottotiliIndex = 0;
+    bool yksiTili = false;
+    QString nostoTiliId="";
+    QString luottoTiliId="";
 };
 
 #endif // KAYTTAJA_H

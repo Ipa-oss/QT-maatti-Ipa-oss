@@ -48,6 +48,7 @@ void Kayttaja::kayttajaButtonHandler()
         pSaldoUi->show();
     }else if (button->objectName()=="nappiTilitapahtumat"){
         pTilitapahtumat = new Tilitapahtumat(this);
+        pTilitapahtumat->tilitapahtumatSetToken(kayttajaToken);
         pTilitapahtumat->show();
     }else if (button->objectName()=="nappiUlos"){
         delete this;
@@ -103,7 +104,10 @@ void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) /
             case 1:
                 luottotilinSaldo=value1;
                 tilinSaldo=value2;
-                luottoTiliId.swap(nostoTiliId); //Genious, thx Qt.
+                if (idSwapped==false){
+                    luottoTiliId.swap(nostoTiliId); //Genious, thx Qt.
+                    idSwapped=true;
+                }
                 break;
             case 2:
                 luottotilinSaldo=value2;

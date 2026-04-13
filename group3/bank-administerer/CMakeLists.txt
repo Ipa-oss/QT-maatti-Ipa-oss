@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(bank-administerer LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network SerialPort)
 
 qt_standard_project_setup()
 
@@ -11,12 +11,16 @@ qt_add_executable(bank-administerer
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    restapi.h
+    restapi.cpp
 )
 
 target_link_libraries(bank-administerer
     PRIVATE
         Qt::Core
         Qt::Widgets
+	Qt::Network
+        Qt::SerialPort
 )
 
 install(TARGETS bank-administerer

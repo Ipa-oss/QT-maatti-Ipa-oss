@@ -5,6 +5,12 @@ RestApi::RestApi() {
     QHttpHeaders headers;
 }
 
+RestApi::~RestApi()
+{
+    delete manager;
+    manager = nullptr;
+}
+
 QString RestApi::login(QString kortin_numero, QString pin)
 {
     site_url = "http://localhost:3000/api/login";

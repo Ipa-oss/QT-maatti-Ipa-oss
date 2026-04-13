@@ -6,6 +6,7 @@
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
+const bcrypt = require('bcrypt');
 const Asiakas = require('../models/Asiakas');
 const Tili = require('../models/tilit');
 const Kortti = require('../models/kortti');
@@ -62,60 +63,81 @@ function createAccounts(u1, u2) {
 }
 
 function createCards(u1, u2, u1a1, u1a2, u2a1, u2a2) {
+    // hashataan PIN-koodit ennen korttien luontia
+    bcrypt.hash('1234', 0, (err, hashedPin1) => {
+        if (err) return console.error('Error:', err.message);
+        
+        bcrypt.hash('5678', 0, (err, hashedPin2) => {
+            if (err) return console.error('Error:', err.message);
+            
+            bcrypt.hash('9999', 0, (err, hashedPin3) => {
+                if (err) return console.error('Error:', err.message);
+                
+                bcrypt.hash('0000', 0, (err, hashedPin4) => {
+                    if (err) return console.error('Error:', err.message);
+                    
+                    createCard1a(u1, u2, u1a1, u1a2, u2a1, u2a2, hashedPin1, hashedPin2, hashedPin3, hashedPin4);
+                });
+            });
+        });
+    });
+}
+
+function createCard1a(u1, u2, u1a1, u1a2, u2a1, u2a2, hashedPin1, hashedPin2, hashedPin3, hashedPin4) {
     Kortti.createKortti({
         idKortti: '0101000000F7',
         idAsiakas: u1.id,
         secCode: '111',
         tilinumero: u1a1.Tilinumero,
-        pin: '1234'
+        pin: hashedPin1
     }, (err) => {
         if (err) return console.error('Error:', err.message);
         Kortti.linkKortti('0101000000F7', u1a2.Tilinumero, (err) => {
             if (err) return console.error('Error:', err.message);
-            createCard1b(u1, u2, u1a1, u1a2, u2a1, u2a2);
+            createCard1b(u1, u2, u1a1, u1a2, u2a1, u2a2, hashedPin1, hashedPin2, hashedPin3, hashedPin4);
         });
     });
 }
 
-function createCard1b(u1, u2, u1a1, u1a2, u2a1, u2a2) {
+function createCard1b(u1, u2, u1a1, u1a2, u2a1, u2a2, hashedPin1, hashedPin2, hashedPin3, hashedPin4) {
     Kortti.createKortti({
         idKortti: '0102000000F7',
         idAsiakas: u1.id,
         secCode: '222',
         tilinumero: u2a1.Tilinumero,
-        pin: '5678'
+        pin: hashedPin2
     }, (err) => {
         if (err) return console.error('Error:', err.message);
         Kortti.linkKortti('0102000000F7', u2a2.Tilinumero, (err) => {
             if (err) return console.error('Error:', err.message);
-            createCard2a(u1, u2, u1a1, u1a2, u2a1, u2a2);
+            createCard2a(u1, u2, u1a1, u1a2, u2a1, u2a2, hashedPin1, hashedPin2, hashedPin3, hashedPin4);
         });
     });
 }
 
-function createCard2a(u1, u2, u1a1, u1a2, u2a1, u2a2) {
+function createCard2a(u1, u2, u1a1, u1a2, u2a1, u2a2, hashedPin1, hashedPin2, hashedPin3, hashedPin4) {
     Kortti.createKortti({
         idKortti: '0201000000F7',
         idAsiakas: u2.id,
         secCode: '333',
         tilinumero: u2a1.Tilinumero,
-        pin: '9999'
+        pin: hashedPin3
     }, (err) => {
         if (err) return console.error('Error:', err.message);
         Kortti.linkKortti('0201000000F7', u2a2.Tilinumero, (err) => {
             if (err) return console.error('Error:', err.message);
-            createCard2b(u1, u2, u1a1, u1a2, u2a1, u2a2);
+            createCard2b(u1, u2, u1a1, u1a2, u2a1, u2a2, hashedPin1, hashedPin2, hashedPin3, hashedPin4);
         });
     });
 }
 
-function createCard2b(u1, u2, u1a1, u1a2, u2a1, u2a2) {
+function createCard2b(u1, u2, u1a1, u1a2, u2a1, u2a2, hashedPin1, hashedPin2, hashedPin3, hashedPin4) {
     Kortti.createKortti({
         idKortti: '0202000000F7',
         idAsiakas: u2.id,
         secCode: '444',
         tilinumero: u1a1.Tilinumero,
-        pin: '0000'
+        pin: hashedPin4
     }, (err) => {
         if (err) return console.error('Error:', err.message);
         Kortti.linkKortti('0202000000F7', u1a2.Tilinumero, (err) => {

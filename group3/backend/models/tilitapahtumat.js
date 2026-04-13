@@ -15,7 +15,6 @@ const tilitapahtumat = {
             callback(null, results);
         });
     },
-
 };
 
 module.exports = tilitapahtumat;

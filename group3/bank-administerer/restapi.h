@@ -19,6 +19,7 @@ class RestApi : public QObject
     Q_OBJECT
 public:
     RestApi();
+    ~RestApi();
     QHttpHeaders headers;
 public slots:
     QString login(QString, QString);

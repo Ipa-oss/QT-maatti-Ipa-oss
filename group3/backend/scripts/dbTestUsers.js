@@ -64,16 +64,16 @@ function createAccounts(u1, u2) {
 
 function createCards(u1, u2, u1a1, u1a2, u2a1, u2a2) {
     // hashataan PIN-koodit ennen korttien luontia
-    bcrypt.hash('1234', 0, (err, hashedPin1) => {
+    bcrypt.hash('1234', 10, (err, hashedPin1) => {
         if (err) return console.error('Error:', err.message);
         
-        bcrypt.hash('5678', 0, (err, hashedPin2) => {
+        bcrypt.hash('5678', 10, (err, hashedPin2) => {
             if (err) return console.error('Error:', err.message);
             
-            bcrypt.hash('9999', 0, (err, hashedPin3) => {
+            bcrypt.hash('9999', 10, (err, hashedPin3) => {
                 if (err) return console.error('Error:', err.message);
                 
-                bcrypt.hash('0000', 0, (err, hashedPin4) => {
+                bcrypt.hash('0000', 10, (err, hashedPin4) => {
                     if (err) return console.error('Error:', err.message);
                     
                     createCard1a(u1, u2, u1a1, u1a2, u2a1, u2a2, hashedPin1, hashedPin2, hashedPin3, hashedPin4);

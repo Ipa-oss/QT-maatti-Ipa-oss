@@ -6,9 +6,12 @@ const korttiController = require('../controllers/korttiController');
 const authController = require('../controllers/authController');
 const authMiddleware = require('../middleware/authMiddleware');
 const tilitapahtumatController = require('../controllers/tilitapahtumatController');
+const adminController = require('../controllers/adminController');
 
 // Julkinen reitti
 router.post('/login', authController.login);
+
+router.post('/admin/login', adminController.adminLogin);
 
 // Testireitti
 router.get('/ping', (req, res) => {
@@ -17,6 +20,16 @@ router.get('/ping', (req, res) => {
         timestamp: new Date().toISOString()
     });
 });
+
+// Admin stuff
+
+router.post('/admin', adminController.createAdmin);
+
+router.put('/admin/:id/password', adminController.changePassword);
+
+router.delete('/admin/:id', adminController.deleteAdmin);
+
+router.get('/admin/:id', adminController.getAdminById);
 
 // post reitit (ei autenkointia koska muuten ei voi luoda asiakasta eikä korttia jotka tarvitaan login reittiin)
 // Näille voitaisiin tehdä admin autentikointi 
@@ -30,6 +43,7 @@ router.post('/kortti', korttiController.createKortti);
 router.post('/kortti/check-pin', korttiController.checkPin);
 
 router.post('/kortti/link', korttiController.linkKortti);
+
 
 // Suojatut reitit (vaatii tokenin)
 

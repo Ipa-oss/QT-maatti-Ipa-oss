@@ -4,7 +4,7 @@ const bcrypt = require('bcrypt');
 const korttiController = {
     createKortti: (req, res) => {
         // Hashataan PIN-koodi ennen tallennusta
-        bcrypt.hash(req.body.pin, 0, (err, hashedPin) => {
+        bcrypt.hash(req.body.pin, 10, (err, hashedPin) => {
             if (err) {
                 console.error('Virhe PIN-koodin hashauksessa:', err);
                 return res.status(500).json({ error: 'PIN-koodin hashauksessa tapahtui virhe' });
@@ -100,7 +100,7 @@ const korttiController = {
         const idKortti = req.params.idKortti;
         const newPin = req.body.pin;
         // Hash uudelle PIN-koodille
-        bcrypt.hash(newPin, 0, (err, hashedPin) => {
+        bcrypt.hash(newPin, 10, (err, hashedPin) => {
             if (err) {
                 console.error('Virhe PIN-koodin hashauksessa:', err);
                 return res.status(500).json({ error: 'PIN-koodin hashauksessa tapahtui virhe' });

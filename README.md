@@ -39,14 +39,14 @@ Projektissa käytetään kuvan mukaista RFID-kortinlukijaa ja kortteja
 Laite toimii liittämällä se tietokoneen sarjaporttiin. Ohjelma avaa kortinlukijan portin ja lukee laitteelle syötetyn kortin numeron. Kortin numeroa ohjelma käyttää sisäänkirjautumiseen ja asiakas tietojen hakemiseen.
 
 ## HTTP-liitokset backendiin (Vastuuhenkilö: Jarkko Huhtala)
-HTTP-liitoksilla tarkoitetaan työkaluja/funktioita jotka yhdistävät Qt-frontendin RestApi-backendin kanssa ja mahdollistaa niiden välisen kommunikaation käyttäen HTTP request methodeja esimerkiksi: POST, PUT, GET ja DeleteResouce.
+HTTP-liitoksilla tarkoitetaan työkaluja/funktioita, jotka yhdistävät Qt-frontendin RestApi-backendin kanssa ja mahdollistavat niiden välisen kommunikaation käyttäen HTTP request methodeja esimerkiksi: POST, PUT, GET ja DELETE.
 
-Tämän avulla voimme hakea tietoa mitä tarvitsemme pankkiautomaatin tekemiseen Mysql tietokannasta RestApin kautta.
-Tärkeimmät headerit mitä Qt:n puolella käytetään ovat: QNetworkAccessManager, QEventLoop ja QHttpHeaders. QNetworkAccessManagerin kanssa tarvitsemme headerit network replien lukemiseen esim: QNetworkReply, QJsonDocument - Array ja Object.
+Tämän avulla voimme hakea tietoa, mitä tarvitsemme pankkiautomaatin toimintaan MySQL-tietokannasta REST API:n kautta.
+Tärkeimmät headerit mitä Qt:n puolella käytetään ovat: QNetworkAccessManager, QEventLoop ja QHttpHeaders. QNetworkAccessManagerin kanssa tarvitsemme luokat REST API:n vastauksien lukemiseen esim: QNetworkReply, QJsonDocument, -Array ja -Object.
 
-Simppelisti selitettynä kaikki funktiot toimivat saman lailla. Annat site_urllän jolla requestataan RestApia käyttäen jotain HTTP request methodia tarvittaessa body:n kanssa, jos request menee läpi saamme reply:n jonka voimme lukea QJsonDocumenttina ja päättää mitä palautamme QT:n puolelle.
-Site_url tulee RestApin kautta, niitä käyttäen valitsemme mitä me haluamme requestaa.
+Yksinkertaisesti selitettynä kaikki funktiot toimivat samalla tavalla: Annetaan verkko-osoitte, jolla kutsutaan REST API:a käyttäen jotain HTTP-request methodia, tarvittaessa JSON body:n kanssa. Jos pyyntö menee läpi saamme vastauksen, jonka voimme lukea QJsonDocumenttina ja päättää mitä palautamme QT:n puolelle.
+Tarvittu verkko-osoite tulee REST API:n kautta. Niitä käyttäen valitsemme, mitä me pyydämme.
 
-Tokeni on lisätty jokaiseen funktioon mikä sitä tarvii käyttäen WellKnownHeader:istä "Authorization" headeria, tämä header on täysin sama entä esimerkiksi postmanin bearer auth headeri.
+Token on lisätty jokaiseen funktioon, jotka tarvitsevat sitä käyttämään WellKnownHeaderistä "Authorization" headeria. Tämä header on täysin sama, kuin esimerkiksi Postmanin bearer auth header.
 
 ## Henkilökunnan sovellus

@@ -39,7 +39,14 @@ Projektissa käytetään kuvan mukaista RFID-kortinlukijaa ja kortteja
 Laite toimii liittämällä se tietokoneen sarjaporttiin. Ohjelma avaa kortinlukijan portin ja lukee laitteelle syötetyn kortin numeron. Kortin numeroa ohjelma käyttää sisäänkirjautumiseen ja asiakas tietojen hakemiseen.
 
 ## HTTP-liitokset backendiin (Vastuuhenkilö: Jarkko Huhtala)
+HTTP-liitoksilla tarkoitetaan työkaluja/funktioita, jotka yhdistävät Qt-frontendin RestApi-backendin kanssa ja mahdollistavat niiden välisen kommunikaation käyttäen HTTP request methodeja esimerkiksi: POST, PUT, GET ja DELETE.
 
+Tämän avulla voimme hakea tietoa, mitä tarvitsemme pankkiautomaatin toimintaan MySQL-tietokannasta REST API:n kautta.
+Tärkeimmät luokat mitä Qt:n puolella käytetään ovat: QNetworkAccessManager, QEventLoop ja QHttpHeaders. QNetworkAccessManagerin kanssa tarvitsemme luokat REST API:n vastauksien lukemiseen, esim: QNetworkReply, QJsonDocument, -Array ja -Object.
 
+Yksinkertaisesti selitettynä kaikki funktiot toimivat samalla tavalla: Annetaan verkko-osoite, jolla kutsutaan REST API:a käyttäen jotain HTTP-request methodia, tarvittaessa JSON body:n kanssa. Jos pyyntö menee läpi saamme vastauksen, jonka voimme lukea QJsonDocumenttina ja päättää mitä palautamme QT:n puolelle.
+Tarvittu verkko-osoite tulee REST API:n kautta. Niitä käyttäen valitsemme, mitä me pyydämme.
+
+Token on lisätty jokaiseen funktioon, jotka tarvitsevat sitä käyttämään WellKnownHeaderistä "Authorization" headeria. Tämä header on täysin sama, kuin esimerkiksi Postmanin bearer auth header.
 
 ## Henkilökunnan sovellus

@@ -43,11 +43,17 @@ const Asiakas = {
     },
     editAsiakas: (id, asiakasData, callback) => {
         const { etunimi, sukunimi, osoite, puhelinnumero } = asiakasData;
-        db.query('UPDATE asiakas SET Etunimi = ?, Sukunimi = ?, Osoite = ?, Puhelinnumero = ? WHERE idAsiakas = ?', 
-            [etunimi, sukunimi, osoite, puhelinnumero, id], (err, result) => {
-                if (err) return callback(err);
-                callback(null, { id, ...asiakasData });
-            });
+        db.query('SELECT * FROM asiakas WHERE idAsiakas = ?', [id], (err, results) => {
+            if (err) return callback(err);
+            if (results.length === 0) {
+                return callback(null, null);
+            }
+            db.query('UPDATE asiakas SET Etunimi = ?, Sukunimi = ?, Osoite = ?, Puhelinnumero = ? WHERE idAsiakas = ?', 
+                [etunimi, sukunimi, osoite, puhelinnumero, id], (err, result) => {
+                    if (err) return callback(err);
+                    callback(null, { id, ...asiakasData });
+                });
+        });
     }
     /* editAsiakas body esim: 
     {

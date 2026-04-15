@@ -13,6 +13,9 @@ qt_add_executable(bank-administerer
     mainwindow.ui
     restapi.h
     restapi.cpp
+    kortinlukija.h kortinlukija.cpp
+    kortti.h kortti.cpp kortti.ui
+
 )
 
 target_link_libraries(bank-administerer

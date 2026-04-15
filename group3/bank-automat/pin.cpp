@@ -124,8 +124,8 @@ void Pin::pinOperationButtonHandler()
             pPinQTimer->stop();
             pKayttaja = new Kayttaja(this);
             connect(pKayttaja,&Kayttaja::destroyed,this,&Pin::Phide); //Tähän oma funktio joka piilottaa pin uin ja nollaa pin uin muuttujat manuaalisesti
-            connect(this, &Pin::sendCardNumber,pKayttaja,&Kayttaja::KayttajaHandleCardNumber);
-            emit sendCardNumber(card, token);
+            connect(this, &Pin::sendToken,pKayttaja,&Kayttaja::kayttajaSetup);
+            emit sendToken(token);
             pKayttaja->show();
         }
     }else{

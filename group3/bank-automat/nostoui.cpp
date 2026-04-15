@@ -1,6 +1,5 @@
 #include "nostoui.h"
 #include "ui_nostoui.h"
-#include <QDebug>
 
 NostoUi::NostoUi(QWidget *parent)
     : QWidget(parent)
@@ -22,7 +21,7 @@ NostoUi::~NostoUi()
     delete ui;
 }
 
-void NostoUi::setupNosto(QString tilinumero, QString saldo, QString nostoLuottoraja, QString recievedToken) //bool=Type of account we withdraw from. False=Debit. True=Credit. Provided by kayttaja.cpp. This might be a non OOP way.
+void NostoUi::setupNosto(QString tilinumero, QString saldo, QString nostoLuottoraja, QString recievedToken)
 {
     nostoUIToken=recievedToken;
     accountId=tilinumero;
@@ -38,7 +37,7 @@ void NostoUi::setupNosto(QString tilinumero, QString saldo, QString nostoLuottor
 void NostoUi::nostoButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
-    bool deleteflag = false;
+    emit nostoResetTimer();
     if (button->objectName()=="nappi20"){
         nostoSumma+=20;
         stringNostoSumma = QString::number(nostoSumma);
@@ -54,7 +53,7 @@ void NostoUi::nostoButtonHandler()
         stringNostoSumma = QString::number(nostoSumma);
         stringNostoSumma.append("€");
         ui->lineEdit->setText(stringNostoSumma);
-    }else if (button->objectName()=="nappiOK"){ //Tää ei oo valmis, mutta kutsutaan restapia täällä
+    }else if (button->objectName()=="nappiOK"){
         if (nostoTyyppi==true){
             if(tilinSaldo+nostoSumma > raja.toInt()){
                 ui->lineEdit->setText("Nosto ylittää luottorajan.");
@@ -77,11 +76,8 @@ void NostoUi::nostoButtonHandler()
             qCritical()<<"ERROR: Account type detection failed.";
         }
     }else if (button->objectName()=="nappiPeru"){
-        deleteflag=true;
+        delete this;
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler.";
-    }
-    if (deleteflag==true){ //Delete tehdään flagillä, että clang ei valita että "possible use-after-free" ja ei tuu hirveesti toistoa.
-        delete this;
     }
 }

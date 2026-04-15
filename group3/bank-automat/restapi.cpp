@@ -285,7 +285,6 @@ bool RestApi::lukitseKortti(QString kortti, bool lukittu)
         QByteArray response_data = reply->readAll();
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonObject json_object = json_doc.object();
-        qDebug()<< "Vastaus"<< json_object;
 
         reply->deleteLater();
 

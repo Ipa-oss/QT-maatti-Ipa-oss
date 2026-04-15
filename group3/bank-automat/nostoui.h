@@ -15,6 +15,8 @@ class NostoUi : public QWidget
 public:
     explicit NostoUi(QWidget *parent = nullptr);
     ~NostoUi();
+signals:
+    void nostoResetTimer();
 public slots:
     void setupNosto(QString,QString,QString,QString); //What a function/method.
 private slots:

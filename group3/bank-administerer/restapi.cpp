@@ -17,7 +17,6 @@ QString RestApi::adminLogin(QString username, QString password)
     QNetworkRequest request(site_url);
     headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
     request.setHeaders(headers);
-
     QJsonObject tiedot;
     tiedot.insert("username", username); // Request body
     tiedot.insert("password", password);

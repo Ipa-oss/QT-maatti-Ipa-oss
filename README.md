@@ -32,6 +32,7 @@ DB_PASSWORD=your_mysql_password
 DB_NAME=pankki
 DB_PORT=3306
 JWT_SECRET=supersecretsecret
+JWR_ADMIN_SECRET=supersecretadminsecret
 ```
 ## RFID-Kortinlukija (Vastuuhenkilö: Juha Katajamaa)
 Projektissa käytetään kuvan mukaista RFID-kortinlukijaa ja kortteja

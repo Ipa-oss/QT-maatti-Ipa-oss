@@ -66,7 +66,7 @@ const adminController = {
                     idAdmin: adminData.idAdmin,
                     username: adminData.username
                 };
-                const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '1h' });
+                const token = jwt.sign(payload, process.env.JWT_ADMIN_SECRET, { expiresIn: '1h' });
                 res.json({
                     message: 'Kirjautuminen onnistui',
                     token: token,

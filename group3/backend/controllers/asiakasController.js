@@ -77,6 +77,21 @@ const asiakasController = {
             }
             res.json(updatedAsiakas);
         });
+    },
+
+    getAsiakasByName: (req, res) => {
+        const etunimi = req.body.etunimi;
+        const sukunimi = req.body.sukunimi;
+        Asiakas.getAsiakasByName(etunimi, sukunimi, (err, asiakas) => {
+            if (err) {
+                console.error('Virhe asiakkaan hakemisessa:', err);
+                return res.status(500).json({ error: 'Asiakkaan hakeminen epäonnistui' });
+            }
+            if (!asiakas || asiakas.length === 0) {
+                return res.status(404).json({ error: 'Asiakasta ei löydy' });
+            }
+            res.json(asiakas);
+        });
     }
 };
 

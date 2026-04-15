@@ -1,0 +1,16 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "Kortinlukija" as Class1 {
+	-- Fields --
+	- port: *QSerialPort
+	- usedPort: QString
+	-- Methods and slots --
+	+ Kortinlukija(parent: *QObject = nullptr)
+	~ Kortinlukija()
+	+ readInfo(): void
+	+ open(): bool
+	- handleInterrupt(): void
+	-- Signals --
+	+ sendSerialData(QByteArray): void
+}
+@enduml

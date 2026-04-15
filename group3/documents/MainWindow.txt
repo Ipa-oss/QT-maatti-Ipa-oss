@@ -1,0 +1,14 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "MainWindow" as Class1 {
+	-- Fields --
+	- ui: *Ui::MainWindow
+	- pKortinlukija: *Kortinlukija
+	- pPin: *Pin = nullptr
+	-- Methods and slots --
+	+ MainWindow(parent: *QWidget = nullptr)
+	~ MainWindow()
+	+ handleCardNumber(): void
+	+ KorttiLukossa(): void
+}
+@enduml

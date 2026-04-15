@@ -1,0 +1,28 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "Pin" as Class1 {
+	-- Fields --
+	- ui: *Ui::Pin
+	- pinNumber: QString = ""
+	- pinLength: QString = ""
+	- pKayttaja: *Kayttaja = nullptr
+	- pRestApi: *RestApi
+	- card: QString
+	- token: QString = ""
+	- loginKerrat: int
+	- pinTime: short
+	- pPinQTimer: *QTimer
+	-- Methods and slots --
+	+ explicit Pin(parent: *QWidget = nullptr)
+	~ Pin()
+	+ handleCardNumber(QByteArray): void
+	+ pinTimeout(): void
+	+ Phide(): void
+	- pinNumberButtonHandler(): void
+	- pinOperationButtonHandler(): void
+	- pinTimer(): void
+	-- Signals --
+	+ sendToken(QString): void
+	+ korttiLukittu(): void
+}
+@enduml

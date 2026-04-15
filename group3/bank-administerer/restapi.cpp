@@ -11,16 +11,15 @@ RestApi::~RestApi()
     manager = nullptr;
 }
 
-QString RestApi::login(QString kortin_numero, QString pin)
+QString RestApi::adminLogin(QString username, QString password)
 {
-    site_url = "http://localhost:3000/api/login";
+    site_url = "http://localhost:3000/api/admin/login";
     QNetworkRequest request(site_url);
     headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
     request.setHeaders(headers);
-
     QJsonObject tiedot;
-    tiedot.insert("idKortti", kortin_numero); // Request body
-    tiedot.insert("pin", pin);
+    tiedot.insert("username", username); // Request body
+    tiedot.insert("password", password);
     QJsonDocument doc(tiedot);
     QByteArray data = doc.toJson();
 
@@ -41,6 +40,141 @@ QString RestApi::login(QString kortin_numero, QString pin)
         QJsonObject json_object = json_doc.object();
 
         returnValue = json_object["token"].toString(); // Katsotaan oliko saldon muuttaminen true/false.
+
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
+    return returnValue;
+}
+
+QString RestApi::createAdmin(QString username, QString password)
+{
+    site_url = "http://localhost:3000/api/admin";
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    request.setHeaders(headers);
+
+    QJsonObject tiedot;
+    tiedot.insert("username", username); // Request body
+    tiedot.insert("password", password);
+    QJsonDocument doc(tiedot);
+    QByteArray data = doc.toJson();
+
+    QNetworkReply *reply = manager->post(request, data);
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+
+        loop.quit();
+    });
+
+    loop.exec();
+    returnValue = QString::number(reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt());
+    return returnValue;
+}
+
+QString RestApi::deleteAdmin(int id, QString token)
+{
+    site_url = "http://localhost:3000/api/admin/";
+    site_url += QString::number(id);
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+
+    QNetworkReply *reply = manager->deleteResource(request);
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
+    returnValue = QString::number(reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt());
+    return returnValue;
+}
+
+QString RestApi::changeAdminPass(int id, QString password, QString token)
+{
+    site_url = "http://localhost:3000/api/admin/";
+    site_url += QString::number(id);
+    site_url += "/password";
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+
+    QJsonObject tiedot;
+    tiedot.insert("password", password); // Request body
+    QJsonDocument doc(tiedot);
+    QByteArray data = doc.toJson();
+    QNetworkReply *reply = manager->put(request, data);
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
+    returnValue = QString::number(reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt());
+    return returnValue;
+}
+
+QString RestApi::getAdminById(int id, QString token)
+{
+    site_url = "http://localhost:3000/api/admin/";
+    site_url += QString::number(id);
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+
+    QNetworkReply *reply = manager->get(request);
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonObject json_object = json_doc.object();
+
+        returnValue = json_object["username"].toString();
+        returnValue.append(" ");
+        returnValue.append(json_object["password"].toString());
 
         reply->deleteLater();
 
@@ -153,6 +287,52 @@ QString RestApi::editAsiakas(int id, QString etunimi, QString sukunimi, QString 
 
     loop.exec();
     returnValue = QString::number(reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt());
+    return returnValue;
+}
+
+QString RestApi::asiakasByName(QString firstname, QString lastname, QString token) // You can leave firstname or lastname as "", only one must be filled.
+{
+    site_url = "http://localhost:3000/api/asiakkaat/search";
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+
+    QJsonObject tiedot;
+    tiedot.insert("etunimi", firstname); // Request body
+    tiedot.insert("sukunimi", lastname);
+    QJsonDocument doc(tiedot);
+    QByteArray data = doc.toJson();
+    QNetworkReply *reply = manager->post(request, data);
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonObject json_object = json_doc.object();
+
+        returnValue = json_object["Etunimi"].toString();
+        returnValue.append(" ");
+        returnValue.append(json_object["Sukunimi"].toString());
+        returnValue.append(" ");
+        returnValue.append(json_object["Osoite"].toString());
+        returnValue.append(" ");
+        returnValue.append(json_object["Puhelinnumero"].toString());
+        returnValue.append(" ");
+        returnValue.append(QString::number(json_object["idAsiakas"].toInt()));
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
     return returnValue;
 }
 

@@ -13,6 +13,8 @@ router.post('/login', authController.login);
 
 router.post('/admin/login', adminController.adminLogin);
 
+router.put('/kortti/:idKortti/lock', korttiController.lockKortti);
+
 // Testireitti
 router.get('/ping', (req, res) => {
     res.json({
@@ -72,8 +74,6 @@ router.get('/tilit/:tilinumero/tilitapahtumat', authMiddleware.userAuthMiddlewar
 router.get('/kortti/tilitapahtumat', authMiddleware.userAuthMiddleware, tilitapahtumatController.getTilitapahtumatByKortti);
 
 router.get('/kortti', authMiddleware.userAuthMiddleware, korttiController.getKorttiById);
-
-router.put('/kortti/:idKortti/lock', authMiddleware.userAuthMiddleware, korttiController.lockKortti);
 
 router.put('/kortti/:idKortti/pin', authMiddleware.userAuthMiddleware, korttiController.changePin);
 

@@ -21,7 +21,7 @@ public:
     ~MainWindow();
 
 public slots:
-    void handleCardNumber(QByteArray);
+    void handleCardNumber();
     void KorttiLukossa();
 private:
     Ui::MainWindow *ui;

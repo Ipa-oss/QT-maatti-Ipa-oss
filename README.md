@@ -37,7 +37,7 @@ JWR_ADMIN_SECRET=supersecretadminsecret
 ## RFID-Kortinlukija (Vastuuhenkilö: Juha Katajamaa)
 Projektissa käytetään kuvan mukaista RFID-kortinlukijaa ja kortteja
 
-![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/kortinlukijaKuva.png "Kortinlukija")
+![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/kortinlukijaKuva.jpg "Kortinlukija")
 
 Laite toimii liittämällä se tietokoneen sarjaporttiin. Ohjelma avaa kortinlukijan portin ja lukee laitteelle syötetyn kortin numeron. Kortin numeroa ohjelma käyttää sisäänkirjautumiseen ja asiakas tietojen hakemiseen.
 

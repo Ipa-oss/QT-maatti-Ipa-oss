@@ -22,10 +22,15 @@ public:
     ~RestApi();
     QHttpHeaders headers;
 public slots:
-    QString login(QString, QString);
+    QString adminLogin(QString, QString);
+    QString createAdmin(QString, QString);
+    QString deleteAdmin(int, QString);
+    QString changeAdminPass(int, QString, QString);
+    QString getAdminById(int, QString);
     QString createAsiakas(QString, QString, QString, QString, QString);
     QString deleteAsiakas(int, QString);
     QString editAsiakas(int, QString, QString, QString, QString, QString);
+    QString asiakasByName(QString, QString, QString);
     QString createTili(int, int, int, QString);
     QString deleteTili(int, QString);
     QString editLuotto(int, int, QString);

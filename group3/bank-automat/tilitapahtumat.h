@@ -16,6 +16,8 @@ class Tilitapahtumat : public QWidget
 public:
     explicit Tilitapahtumat(QWidget *parent = nullptr);
     ~Tilitapahtumat();
+signals:
+    void tilitapahtumatResetTimer();
 public slots:
     void tilitapahtumatSetToken(QString);
 private slots:

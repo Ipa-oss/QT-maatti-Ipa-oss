@@ -2,7 +2,7 @@
 #define KAYTTAJA_H
 
 #include <QWidget>
-#include <QEventLoop>
+#include <QTimer>
 #include "tilitapahtumat.h"
 #include "saldoui.h"
 #include "nostoui.h"
@@ -21,6 +21,8 @@ public:
     ~Kayttaja();
 public slots:
     void kayttajaSetup(QString);
+    void kayttajaTimeout();
+    void resetKayttajaTimer();
 private slots:
     void kayttajaButtonHandler();
     void saldoFetchHandler(QString,QString,QString);
@@ -40,9 +42,11 @@ private:
     QString luottotilinSaldo = "";
     int luottotiliIndex = 0;
     bool yksiTili = false;
-    bool idSwapped=false;
-    QString nostoTiliId="";
-    QString luottoTiliId="";
+    bool idSwapped = false;
+    QString nostoTiliId = "";
+    QString luottoTiliId = "";
+    short kayttajaTime = 30;
+    QTimer *pKayttajaQTimer = nullptr;
 };
 
 #endif // KAYTTAJA_H

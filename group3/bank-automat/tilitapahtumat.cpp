@@ -22,6 +22,7 @@ Tilitapahtumat::~Tilitapahtumat()
 void Tilitapahtumat::tilitapahtumatButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
+    emit tilitapahtumatResetTimer();
     if (button->objectName()=="palaa"){
         delete this;
     }else if (button->objectName()=="tapahtumatUudet"){

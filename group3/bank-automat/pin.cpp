@@ -22,9 +22,6 @@ Pin::Pin(QWidget *parent)
     connect(ui->nappi9,&QPushButton::clicked,this,&Pin::pinNumberButtonHandler);
     connect(ui->nappiOK,&QPushButton::clicked,this,&Pin::pinOperationButtonHandler);
     connect(ui->backSpace,&QPushButton::clicked,this,&Pin::pinOperationButtonHandler);
-    //Debuggaamista varten
-    //pKayttaja = new Kayttaja(this);
-    //pKayttaja->show();
 }
 
 Pin::~Pin()
@@ -82,8 +79,6 @@ void Pin::pinNumberButtonHandler()
     pinLength.append("*");
     ui->pinNaytto->setText(pinLength);
     pinTime = 10;
-    qDebug()<<pinNumber;
-    //Tähän pin-rajaus neljään numeroon if-lausella, jos sellainen tarvitaan.
 }
 
 void Pin::pinOperationButtonHandler()
@@ -109,10 +104,10 @@ void Pin::pinOperationButtonHandler()
             pinLength.clear();
             ui->pinNaytto->clear();
             if(loginKerrat >= 3){
-                Pin::Phide(); //Tähän kans kutsu samaan custom hide funktioon.
                 pRestApi->lukitseKortti(card,true);
                 emit korttiLukittu();
                 qDebug()<<"kortti lukossa";
+                Pin::Phide();
             }
         }
         else if (token == "lukittu"){
@@ -123,10 +118,9 @@ void Pin::pinOperationButtonHandler()
             qDebug()<<"oikea pin";
             pPinQTimer->stop();
             pKayttaja = new Kayttaja(this);
-            connect(pKayttaja,&Kayttaja::destroyed,this,&Pin::Phide); //Tähän oma funktio joka piilottaa pin uin ja nollaa pin uin muuttujat manuaalisesti
+            connect(pKayttaja,&Kayttaja::destroyed,this,&Pin::Phide);
             connect(this, &Pin::sendToken,pKayttaja,&Kayttaja::kayttajaSetup);
             emit sendToken(token);
-            pKayttaja->show();
         }
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler."; //QErrorMessage luokalla voidaan tehdä error popup.

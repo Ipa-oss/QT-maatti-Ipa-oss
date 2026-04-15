@@ -8,6 +8,7 @@ Kayttaja::Kayttaja(QWidget *parent)
 {
     ui->setupUi(this);
     pRestAPI = new RestApi();
+    pKayttajaQTimer = new QTimer(this);
     ui->enimi->setText(etunimi);
     ui->snimi->setText(sukunimi);
     connect(ui->nappiLuotto,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
@@ -16,6 +17,7 @@ Kayttaja::Kayttaja(QWidget *parent)
     connect(ui->nappiTilitapahtumat,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(ui->nappiUlos,&QPushButton::clicked,this,&Kayttaja::kayttajaButtonHandler);
     connect(pRestAPI,&RestApi::korttiChecker,this,&Kayttaja::saldoFetchHandler);
+    connect(pKayttajaQTimer,&QTimer::timeout,this,&Kayttaja::kayttajaTimeout);
 }
 
 Kayttaja::~Kayttaja()
@@ -28,18 +30,22 @@ Kayttaja::~Kayttaja()
 void Kayttaja::kayttajaButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
+    resetKayttajaTimer();
     if (button->objectName()=="nappiLuotto"){ //Very cool if else hell here since switches can't handle non-integers. We could do fuckery to make the names into numbers without this, but I'm unsure if it would even increase performance.
         pNostoUi = new NostoUi(this);
         connect(pNostoUi,&NostoUi::destroyed,this,&Kayttaja::recheckSaldo);
+        connect(pNostoUi,&NostoUi::nostoResetTimer,this,&Kayttaja::resetKayttajaTimer);
         pNostoUi->setupNosto(luottoTiliId,luottotilinSaldo,luottoraja,kayttajaToken);
         pNostoUi->show();
     }else if (button->objectName()=="nappiNosto"){
         pNostoUi = new NostoUi(this);
         connect(pNostoUi,&NostoUi::destroyed,this,&Kayttaja::recheckSaldo);
+        connect(pNostoUi,&NostoUi::nostoResetTimer,this,&Kayttaja::resetKayttajaTimer);
         pNostoUi->setupNosto(nostoTiliId,tilinSaldo,"",kayttajaToken);
         pNostoUi->show();
     }else if (button->objectName()=="nappiSaldo"){
         pSaldoUi = new SaldoUi(this);
+        connect(pSaldoUi,&SaldoUi::destroyed,this,&Kayttaja::resetKayttajaTimer);
         if (yksiTili==true && luottoraja!=""){
             pSaldoUi->saldoUiSetTexts("",luottotilinSaldo,luottoraja);
         }else{
@@ -48,20 +54,19 @@ void Kayttaja::kayttajaButtonHandler()
         pSaldoUi->show();
     }else if (button->objectName()=="nappiTilitapahtumat"){
         pTilitapahtumat = new Tilitapahtumat(this);
+        connect(pTilitapahtumat,&Tilitapahtumat::tilitapahtumatResetTimer,this,&Kayttaja::resetKayttajaTimer);
         pTilitapahtumat->tilitapahtumatSetToken(kayttajaToken);
         pTilitapahtumat->show();
     }else if (button->objectName()=="nappiUlos"){
-        delete this;
+        delete this; //ABSOLUTE CINEMA
     }else{
         qCritical()<<"ERROR: Button not found by buttonHandler.";
     }
-    //Process events might be good to implement a really simple timer.
 }
 
 void Kayttaja::kayttajaSetup(QString token)
 {
     kayttajaToken=token;
-    qDebug()<<"kayttaja setup: "<<kayttajaToken;
     QString stringAsiakasID = pRestAPI->kortti("idAsiakas",kayttajaToken);
     asiakasID = stringAsiakasID.toInt();
     etunimi = pRestAPI->asiakkaat_by_id(asiakasID,"Etunimi",kayttajaToken);
@@ -81,9 +86,25 @@ void Kayttaja::kayttajaSetup(QString token)
     pRestAPI->get_tilitiedot("Tilinumero",kayttajaToken);
     pRestAPI->get_tilitiedot("Luottoraja",kayttajaToken);
     pRestAPI->get_tilitiedot("Saldo",kayttajaToken);
+    this->show();
+    pKayttajaQTimer->start(1000);
 }
 
-void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) //tätä voi varmaan vielä optimoida.
+void Kayttaja::kayttajaTimeout()
+{
+    kayttajaTime--;
+    if (kayttajaTime==0){
+        pKayttajaQTimer->stop();
+        delete this;
+    }
+}
+
+void Kayttaja::resetKayttajaTimer()
+{
+    kayttajaTime=30;
+}
+
+void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2)
 {
     qDebug()<<value1<<value2;
     if (column == "Luottoraja"){
@@ -122,7 +143,7 @@ void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2) /
         qDebug()<<nostoTiliId<<luottoTiliId;
     }else if (column == "Tilinumero"){
         nostoTiliId=value1;
-        if (value1 == "0" || value2 == "0"){//Tässä oikeastaan pitäis kattoa vaan value2 arvoa. Jos on yksi tili, niin se on aina value1 arvossa.
+        if (value2 == "0"){
             yksiTili=true;
         }else{
             luottoTiliId=value2;

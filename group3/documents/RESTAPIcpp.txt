@@ -1,6 +1,6 @@
 @startuml
 skinparam classAttributeIconSize 0
-class "RESTAPI.cpp" as Class1 {
+class "RestApi" as Class1 {
 	-- Fields --
 	+ headers: QHttpHeaders
 	- manager: *QNetworkAccessManager

@@ -14,6 +14,8 @@ Tämä github repositorio sisältää keväällä 2026 tehtyyn pankkiautomaattip
 
 ## express.js backend (Vastuuhenkilö: Daniel Nylander)
 
+Backend yhdistää Qt-sovelluksen MySQL-tietokantaan Express.js:llä rakennetun REST API:n välityksellä. REST API käsittelee Qt-sovelluksista tulevat pyynnöt, reitittää ne oikeille tietokantatapahtumille ja palauttaa vastaukset sovellukseen. API hallitsee käyttäjätodennusta ja valtuutusta, turvaa arkaluonteiset tiedot, kuten PIN-koodit ja salasanat, salaamalla ne ennen tietokantaan tallentamista, sekä ylläpitää JWT-pohjaisia web-tokeneita istuntojen hallintaa varten.
+
 ### Teknologia
 - **Express.js** - Web-palvelin rakenne
 - **MySQL** - Tietokanta

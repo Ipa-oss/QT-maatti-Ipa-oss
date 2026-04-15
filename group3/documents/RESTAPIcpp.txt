@@ -1,0 +1,20 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "RESTAPI.cpp" as Class1 {
+	-- Fields --
+	+ headers: QHttpHeaders
+	- manager: *QNetworkAccessManager
+	-- Methods and slots --
+	+ RestApi()
+	~ RestApi()
+	+ asiakkaat_by_id(int,QString,QString): QString
+	+ kortti(QString,QString): QString
+	+ put_saldo(QString,int,QString): bool
+	+ get_tilitiedot(QString,QString): void
+	+ login(QString,QString): QString
+	+ lukitseKortti(QString,bool); bool
+	+ tili_tapahtumat(int,QString): QString
+	-- Signals --
+	+ korttiChecker(QString,QString,QString): void
+}
+@enduml

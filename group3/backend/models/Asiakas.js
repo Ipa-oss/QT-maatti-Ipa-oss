@@ -54,7 +54,7 @@ const Asiakas = {
                     callback(null, { id, ...asiakasData });
                 });
         });
-    }
+    },
     /* editAsiakas body esim: 
     {
          "etunimi": "Matti",
@@ -63,7 +63,18 @@ const Asiakas = {
          "puhelinnumero": "0407654321"
     }
     */
-
+    getAsiakasByName: (etunimi, sukunimi, callback) => {
+        db.query('SELECT * FROM asiakas WHERE Etunimi LIKE ? AND Sukunimi LIKE ?', [`%${etunimi}%`, `%${sukunimi}%`], (err, results) => {
+            if (err) return callback(err);
+            callback(null, results);
+        });
+    }
+    /* getAsiakasByName body esim:
+    {
+    "etunimi": "Matti",
+    "sukunimi": "Meikäläinen"
+    }
+    */
 };
 
 module.exports = Asiakas;

@@ -1,0 +1,77 @@
+@startuml
+node "Bank-Automat" {
+	[MainWindow.cpp] as maincomp
+	[Kortinlukija.cpp] as kortticomp
+	[Pin.cpp] as pincomp
+	[Kayttaja.cpp] as kayttajacomp
+	[SaldoUi.cpp] as saldocomp
+	[NostoUi.cpp] as nostocomp
+	[Tilitapahtumat.cpp] as tilitapahcomp
+	[RestApi.cpp] as restapicomp
+	interface " " as restapidot
+	interface " " as saldodot
+	interface " " as tilitapahdot
+	interface " " as nostodot
+	interface " " as kayttajadot
+	interface " " as pindot
+	interface " " as korttidot
+}
+node "REST API" {
+	[api.js] as routescomp
+	[authController.js] as logincomp 
+	[asiakasController.js] as asiakascontrolcomp
+	[korttiController.js] as kortticontrolcomp
+	[tilitapahtumatController.js] as tilitapahcontrolcomp
+	[tilitController.js] as tilitcontrolcomp
+	[Asiakas.js] as asiakasmodelcomp
+	[kortti.js] as korttimodelcomp
+	[tilit.js] as tilitmodelcomp
+	[tilitapahtumat.js] as tilitapahmodelcomp
+	[authMiddleware.js] as middlewarecomp
+	[db.js] as dbconnectcomp
+}
+database "MySQL" as db {
+	[tilit]
+	[kortti]
+	[asiakas]
+	[tilitapahtumat]
+	[kortti_tilit]
+}
+dbconnectcomp .> db
+asiakasmodelcomp ..> dbconnectcomp
+korttimodelcomp ..> dbconnectcomp
+tilitmodelcomp ..> dbconnectcomp
+tilitapahmodelcomp ..> dbconnectcomp
+asiakascontrolcomp ..> asiakasmodelcomp
+kortticontrolcomp ..> korttimodelcomp
+tilitcontrolcomp ..> tilitmodelcomp
+tilitapahcontrolcomp ..> tilitapahmodelcomp
+logincomp ..> korttimodelcomp
+middlewarecomp ..> asiakascontrolcomp
+middlewarecomp ..> kortticontrolcomp
+middlewarecomp ..> tilitcontrolcomp
+middlewarecomp ..> tilitapahcontrolcomp
+routescomp ..> logincomp
+routescomp ..> middlewarecomp
+
+restapicomp .> routescomp
+restapidot -- restapicomp
+saldodot -- saldocomp
+tilitapahdot -- tilitapahcomp
+nostodot -- nostocomp
+kayttajadot -- kayttajacomp
+pindot -- pincomp
+korttidot -- kortticomp
+tilitapahcomp --( restapidot
+nostocomp --( restapidot
+kayttajacomp --( restapidot
+pincomp --( restapidot
+kayttajacomp --( saldodot
+kayttajacomp --( tilitapahdot
+kayttajacomp --( nostodot
+pincomp --( kayttajadot
+pincomp --( korttidot
+maincomp --( pindot
+maincomp --( korttidot
+@enduml
+

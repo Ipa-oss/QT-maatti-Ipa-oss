@@ -1,0 +1,20 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "Tilitapahtumat" as Class1 {
+	-- Fields --
+	- ui: *Ui::Tilitapahtumat
+	- token: QString = ""
+	- tilitapahtumatList: QStringList
+	- pRestAPI: *RestApi = nullptr
+	- tilitapahtumatIndex: int = 10
+	- endReached: bool = false
+	-- Methods and slots --
+	+ explicit Tilitapahtumat(parent: *QWidget = nullptr)
+	~ Tilitapahtumat()
+	+ tilitapahtumatSetToken(QString): void
+	- tilitapahtumatButtonHandler(): void
+	- tilitapahtumatFetch(): void
+	-- Signals --
+	+ tilitapahtumatResetTimer(): void
+}
+@enduml

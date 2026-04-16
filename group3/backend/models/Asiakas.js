@@ -52,7 +52,8 @@ const Asiakas = {
                 [etunimi, sukunimi, osoite, puhelinnumero, id], (err, result) => {
                     if (err) return callback(err);
                     callback(null, { id, ...asiakasData });
-                });
+                }
+            );
         });
     },
     /* editAsiakas body esim: 

@@ -1,0 +1,18 @@
+@startuml
+hide empty description
+state "Idle" as idlestate
+state "Syötä pin." as pinstate
+state "Kortti lukossa." as lockstate
+state "Pin väärin." as pinwrongstate
+state "Lukitse kortti." as threewrongstate
+state "Päänäkymä." as pincorrectstate
+[*] --> idlestate
+idlestate --> pinstate : Kortti laitettu lukulaitteeseen.
+pinstate --> lockstate : Pin syötetty, mutta kortti lukossa.
+lockstate --> idlestate
+pinstate --> pinwrongstate : Pin syötetty ja kortti ei lukossa, mutta pin väärin.
+pinwrongstate --> pinstate : Alle kolme syöttöyritystä kulunut.
+pinwrongstate --> threewrongstate : Kolme väärin mennyttä syöttöyritystä.
+threewrongstate --> idlestate
+pinstate --> idlestate : Käyttäjä on 10 sekunttia tekemättä mitään.
+@enduml

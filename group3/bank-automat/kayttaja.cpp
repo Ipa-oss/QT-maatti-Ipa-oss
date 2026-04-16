@@ -143,7 +143,7 @@ void Kayttaja::saldoFetchHandler(QString column,QString value1,QString value2)
         qDebug()<<nostoTiliId<<luottoTiliId;
     }else if (column == "Tilinumero"){
         nostoTiliId=value1;
-        if (value2 == "0"){
+        if (value1 == "0" || value2 == "0"){
             yksiTili=true;
         }else{
             luottoTiliId=value2;

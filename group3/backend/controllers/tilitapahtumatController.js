@@ -52,6 +52,19 @@ const tilitapahtumatController = {
             }
             res.json(tilitapahtumat);
         });
+    },
+    deleteTilitapahtuma: (req, res) => {
+        const idTapahtuma = req.params.idTapahtuma;
+        Tilitapahtumat.deleteTilitapahtuma(idTapahtuma, (err, tilitapahtumat) => {
+            if (err) {
+                console.error('Virhe tilitapahtuman poistamisessa', err);
+                return res.status(500).json({ error: 'Tilitapahtuman poistaminen epäonnistui' });
+            }
+            if (!tilitapahtumat || tilitapahtumat.length === 0) {
+                return res.status(404).json({ error: 'Tilitapahtumaa ei löydy' });
+            }
+            res.json(tilitapahtumat);
+        });
     }
 
 };

@@ -85,5 +85,6 @@ router.post('/tilitapahtumat', tilitapahtumatController.createTilitapahtuma);
 
 router.put('/tilitapahtumat', tilitapahtumatController.editTilitapahtuma);
 
+router.delete('/tilitapahtumat/:idTapahtuma', tilitapahtumatController.deleteTilitapahtuma);
 
 module.exports = router;

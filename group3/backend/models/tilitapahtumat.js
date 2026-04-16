@@ -48,7 +48,7 @@ const tilitapahtumat = {
                 }
             );
         });
-    }
+    },
         /* editTilitapahtuma body esim:
     {
         "id": 1
@@ -58,7 +58,12 @@ const tilitapahtumat = {
         "summa": 1337
     }
     */
-
+    deleteTilitapahtuma: (idTapahtuma, callback) => {
+        db.query('DELETE FROM tilitapahtumat WHERE idTilitapahtumat = ?', [idTapahtuma], (err, results) => {
+            if (err) return callback(err);
+            callback(null, { id: idTapahtuma });
+        });
+    }
 };
 
 module.exports = tilitapahtumat;

@@ -79,6 +79,12 @@ router.put('/kortti/:idKortti/pin', authMiddleware.userAuthMiddleware, korttiCon
 
 router.post('/kortti/check-pin', authMiddleware.userAuthMiddleware, korttiController.checkPin);
 
+// Turhat reitit
 
+router.post('/tilitapahtumat', tilitapahtumatController.createTilitapahtuma);
+
+router.put('/tilitapahtumat', tilitapahtumatController.editTilitapahtuma);
+
+router.delete('/tilitapahtumat/:idTapahtuma', tilitapahtumatController.deleteTilitapahtuma);
 
 module.exports = router;

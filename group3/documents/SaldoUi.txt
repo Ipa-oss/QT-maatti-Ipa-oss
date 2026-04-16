@@ -1,0 +1,12 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "SaldoUi" as Class1 {
+	-- Fields --
+	- ui: *Ui::SaldoUi
+	-- Methods and slots --
+	+ explicit SaldoUi(parent: *QWidget = nullptr)
+	~ SaldoUi()
+	+ saldoUiSetTexts(QString,QString,QString): void
+	- saldoButtonHandler(): void
+}
+@enduml

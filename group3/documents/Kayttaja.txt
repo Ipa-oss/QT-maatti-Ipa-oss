@@ -1,0 +1,34 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "Kayttaja" as Class1 {
+	-- Fields --
+	- ui: *Ui::Kayttaja
+	- pTilitapahtumat: *Tilitapahtumat = nullptr
+	- pSaldoUi: *SaldoUi = nullptr
+	- pNostoUi: *NostoUi = nullptr
+	- pRestAPI: *RestApi = nullptr
+	- etunimi: QString = "Etunimi"
+	- sukunimi: QString = "Sukunimi"
+	- asiakasID: int = 0
+	- kayttajaToken: QString = ""
+	- tilinSaldo: QString = ""
+	- luottoraja: QString = ""
+	- luottotilinSaldo: QString = ""
+	- luottotiliIndex: int = 0
+	- yksiTili: bool = false
+	- idSwapped: bool = false
+	- nostoTiliId: QString = ""
+	- luottoTiliId: QString = ""
+	- kayttajaTime: short = 30
+	- pKayttajaQTimer: *QTimer = nullptr
+	-- Methods and slots --
+	+ explicit Kayttaja(parent: *QWidget = nullptr)
+	~ Kayttaja()
+	+ kayttajaSetup(QString): void
+	+ kayttajaTimeout(): void
+	+ resetKayttajaTimer(): void
+	- kayttajaButtonHandler(): void
+	- saldoFetchHandler(QString,QString,QString): void
+	- recheckSaldo(): void
+}
+@enduml

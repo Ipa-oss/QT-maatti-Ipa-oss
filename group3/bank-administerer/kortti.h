@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QByteArray>
 #include "kortinlukija.h"
+#include "restapi.h"
 
 namespace Ui {
 class Kortti;
@@ -20,10 +21,12 @@ public slots:
     void handleCardNumber(QByteArray);
 private slots:
     void kortiButtonHandler();
+    void takasinButtonHandler();
 private:
     Ui::Kortti *ui;
     Kortinlukija * pKortinlukija;
     QString card;
+    RestApi * pRestApi;
 };
 
 #endif // KORTTI_H

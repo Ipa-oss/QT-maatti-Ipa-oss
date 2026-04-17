@@ -12,6 +12,9 @@ MainWindow::MainWindow(QWidget *parent)
     RestApi http;
     //QString token = "";
     //QString temp = http.adminLogin("admin", "pass");
+    pTili = new tili();
+    pTili->show();
+    //QString temp = http.login("06006041F2", "1234");
     //QString temp = http.createAsiakas("juiseppi", "hutila", "katintie 12", "389210311", token);
     //QString temp = http.deleteAsiakas(5, token);
     //QString temp = http.editAsiakas(5, "muutettu/sama nimi", "muutettu/sama nimi", "muutettu/sama osoite", "muutettu/sama puh num", token);

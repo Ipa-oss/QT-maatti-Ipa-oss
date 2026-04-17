@@ -24,7 +24,7 @@ private slots:
 private:
     Ui::MainWindow *ui;
     Kortti *pKortti;
-    RestApi *pRestAPI;
+    RestApi *pRestAPI = nullptr;
     tili *pTili;
 };
 #endif // MAINWINDOW_H

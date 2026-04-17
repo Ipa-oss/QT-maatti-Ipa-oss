@@ -11,11 +11,11 @@ MainWindow::MainWindow(QWidget *parent)
     pKortti = new Kortti();
     pKortti->show();
     connect(ui->pushButton,&QPushButton::clicked,this,&MainWindow::mainWindowLogin);
-    RestApi http;
-    //QString token = "";
-    //QString temp = http.adminLogin("admin", "pass");
     pTili = new tili();
     pTili->show();
+    //RestApi http;
+    //QString token = "";
+    //QString temp = http.adminLogin("admin", "pass");
     //QString temp = http.login("06006041F2", "1234");
     //QString temp = http.createAsiakas("juiseppi", "hutila", "katintie 12", "389210311", token);
     //QString temp = http.deleteAsiakas(5, token);
@@ -29,7 +29,7 @@ MainWindow::MainWindow(QWidget *parent)
     //QString temp = http.changePin("7832823Y1", "1324", token);
     //QString temp = http.lockKortti("7832823Y1", true, token);
     //QString temp = http.linkKortti("7832823Y5", 4, token);
-    qDebug() << temp;
+    //qDebug() << temp;
 }
 
 MainWindow::~MainWindow()
@@ -41,7 +41,6 @@ void MainWindow::mainWindowLogin()
 {
     QString username = ui->kayttaja->text(); //No input sanitization, yippee
     QString password = ui->salasana->text();
-    //QString token = pRestAPI.adminLogin(username,password); //Test pointer version for memory leak with use after free
     QString token = pRestAPI->adminLogin(username,password);
     if (token != ""){
         qDebug()<<"Spawn main selection menu";

@@ -12,6 +12,8 @@ Kortti::Kortti(QWidget *parent)
     connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&Kortti::handleCardNumber);
     pKortinlukija->open();
     connect(ui->lisaaKortti,&QPushButton::clicked,this,&Kortti::kortiButtonHandler);
+    connect(ui->takasin,&QPushButton::clicked,this,&::Kortti::takasinButtonHandler);
+    pRestApi = new RestApi();
     ui->comboBox->addItem("Credit 1");
     ui->comboBox->addItem("Debit 1");
 }
@@ -30,4 +32,18 @@ void Kortti::handleCardNumber(QByteArray cardNumber)
 void Kortti::kortiButtonHandler()
 {
     qDebug()<< "Valittu tili: " << ui->comboBox->currentText();
+    QString tili = ui->comboBox->currentText();
+    int tiliNumero = tili.toInt();
+    QString secCode = ui->secCodeLineEdit->text();
+    int intSecCode = secCode.toInt();
+    QString pin = ui->pinLineEdit->text();
+    int intPin = pin.toInt();
+    qDebug()<< "secCode: "<< intSecCode;
+    qDebug()<< "Pin: " << intPin;
+    //pRestApi->createKorttin(card, idAsiakas, intSecCode, tiliNumero, intPin, token);
+}
+
+void Kortti::takasinButtonHandler()
+{
+    this->hide();
 }

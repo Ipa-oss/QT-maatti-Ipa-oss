@@ -33,11 +33,12 @@ public slots:
     QString asiakasByName(QString, QString, QString);
     QString createTili(int, int, int, QString);
     QString deleteTili(int, QString);
+    QString getTiliByAsiakasId(int, QString);
     QString editLuotto(int, int, QString);
     QString createKortti(QString, int, QString, int, QString, QString);
     QString deleteKortti(QString, QString);
     QString changePin(QString, QString, QString);
-    QString lockKortti(QString, bool, QString);
+    QString lockKortti(QString, bool);
     QString linkKortti(QString, int, QString);
 private:
     QNetworkAccessManager *manager;

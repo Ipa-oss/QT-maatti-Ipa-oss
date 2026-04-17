@@ -79,12 +79,14 @@ router.put('/kortti/:idKortti/pin', authMiddleware.userAuthMiddleware, korttiCon
 
 router.post('/kortti/check-pin', authMiddleware.userAuthMiddleware, korttiController.checkPin);
 
+router.get('/tilit/asiakas/:idAsiakas', authMiddleware.userAuthMiddleware, tilitController.getTiliByAsiakas);
+
 // Turhat reitit
 
-router.post('/tilitapahtumat', tilitapahtumatController.createTilitapahtuma);
+router.post('/tilitapahtumat', authMiddleware.adminAuthMiddleware, tilitapahtumatController.createTilitapahtuma);
 
-router.put('/tilitapahtumat', tilitapahtumatController.editTilitapahtuma);
+router.put('/tilitapahtumat', authMiddleware.adminAuthMiddleware, tilitapahtumatController.editTilitapahtuma);
 
-router.delete('/tilitapahtumat/:idTapahtuma', tilitapahtumatController.deleteTilitapahtuma);
+router.delete('/tilitapahtumat/:idTapahtuma', authMiddleware.adminAuthMiddleware, tilitapahtumatController.deleteTilitapahtuma);
 
 module.exports = router;

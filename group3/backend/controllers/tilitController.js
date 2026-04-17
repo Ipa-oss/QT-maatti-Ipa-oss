@@ -102,6 +102,19 @@ const tilitController = {
             }
             res.json({ message: 'Luottoraja päivitetty onnistuneesti' });
         });
+    },
+    getTiliByAsiakas: (req, res) => {
+        const idAsiakas = req.params.idAsiakas;
+        Tili.getTiliByAsiakas(idAsiakas, (err, tilit) => {
+            if (err) {
+                console.error('Virhe tilien hakemisessa:', err);
+                return res.status(500).json({ error: 'Tilien hakeminen epäonnistui' });
+            }
+            if (!tilit || tilit.length === 0) {
+                return res.status(404).json({ error: 'Tilitietoja ei löydy asiakkaalle' });
+            }
+            res.json(tilit);
+        });
     }
 };
 

@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include "kortti.h"
 #include "restapi.h"
+#include "tili.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -24,5 +25,6 @@ private:
     Ui::MainWindow *ui;
     Kortti *pKortti;
     RestApi *pRestAPI;
+    tili *pTili;
 };
 #endif // MAINWINDOW_H

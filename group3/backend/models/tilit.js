@@ -73,12 +73,18 @@ const tili = {
             if (err) return callback(err);
             callback(null, result);
         });
-    }
+    },
     /* editLuotto body esim:
     {
         "luottoraja": 1000
     }
     */
+    getTiliByAsiakas: (idAsiakas, callback) => {
+        db.query('SELECT * FROM tilit WHERE idAsiakas = ?', [idAsiakas], (err, results) => {
+            if (err) return callback(err);
+            callback(null, results);
+        });
+    }
 };
 
 module.exports = tili;

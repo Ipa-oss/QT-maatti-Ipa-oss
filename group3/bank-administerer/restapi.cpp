@@ -39,8 +39,7 @@ QString RestApi::adminLogin(QString username, QString password)
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonObject json_object = json_doc.object();
 
-        returnValue = json_object["token"].toString(); // Katsotaan oliko saldon muuttaminen true/false.
-
+        returnValue = json_object["token"].toString();
         reply->deleteLater();
 
         loop.quit();
@@ -404,6 +403,39 @@ QString RestApi::deleteTili(int tiliNumero, QString token)
     return returnValue;
 }
 
+QString RestApi::getTiliByAsiakasId(int asiakasId, QString token) // Waiting on kontti to add this function on the REST API side.
+{
+    site_url = "http://localhost:3000/api/tilit/"; // There might be changes to this url.
+    site_url += QString::number(asiakasId);
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+
+    QNetworkReply *reply = manager->get(request);
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonObject json_object = json_doc.object();
+        returnValue = QString::number(json_object["Tilinumero"].toInt()); // Not sure if Tilinumero is with a capital T.
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
+    return returnValue;
+}
+
 QString RestApi::editLuotto(int tiliNumero, int luottoRaja, QString token)
 {
     site_url = "http://localhost:3000/api/tilit/";
@@ -541,14 +573,13 @@ QString RestApi::changePin(QString idKortti, QString pin, QString token)
     return returnValue;
 }
 
-QString RestApi::lockKortti(QString idKortti, bool locked, QString token)
+QString RestApi::lockKortti(QString idKortti, bool locked)
 {
     site_url = "http://localhost:3000/api/kortti/";
     site_url += idKortti;
     site_url += "/lock";
     QNetworkRequest request(site_url);
     headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
-    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
     request.setHeaders(headers);
 
     QJsonObject tiedot;

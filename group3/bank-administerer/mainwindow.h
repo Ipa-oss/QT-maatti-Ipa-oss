@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "kortti.h"
+#include "restapi.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -17,9 +18,11 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
-
+private slots:
+    void mainWindowLogin();
 private:
     Ui::MainWindow *ui;
     Kortti *pKortti;
+    RestApi *pRestAPI;
 };
 #endif // MAINWINDOW_H

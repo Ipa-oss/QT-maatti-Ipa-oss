@@ -1,6 +1,8 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
+#include <QDebug>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
@@ -8,6 +10,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     pKortti = new Kortti();
     pKortti->show();
+
+    connect(ui->pushButton,&QPushButton::clicked,this,&MainWindow::mainWindowLogin);
     //QString temp = http.login("06006041F2", "1234");
     //QString temp = http.createAsiakas("juiseppi", "hutila", "katintie 12", "389210311", token);
     //QString temp = http.deleteAsiakas(5, token);
@@ -25,4 +29,17 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::mainWindowLogin()
+{
+    QString username = ui->kayttaja->text(); //No input sanitization, yippee
+    QString password = ui->salasana->text();
+    //QString token = pRestAPI.adminLogin(username,password); //Test pointer version for memory leak with use after free
+    QString token = pRestAPI->adminLogin(username,password);
+    if (token != ""){
+        qDebug()<<"Spawn main selection menu";
+    }else{
+        ui->title->setText("Väärä käyttäjätunnus tai salasana. Yritä uudelleen.");
+    }
 }

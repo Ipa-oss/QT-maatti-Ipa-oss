@@ -9,11 +9,11 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     pKortti = new Kortti();
     pKortti->show();
+    pTili = new tili();
+    pTili->show();
     RestApi http;
     //QString token = "";
     //QString temp = http.adminLogin("admin", "pass");
-    pTili = new tili();
-    pTili->show();
     //QString temp = http.login("06006041F2", "1234");
     //QString temp = http.createAsiakas("juiseppi", "hutila", "katintie 12", "389210311", token);
     //QString temp = http.deleteAsiakas(5, token);
@@ -27,7 +27,7 @@ MainWindow::MainWindow(QWidget *parent)
     //QString temp = http.changePin("7832823Y1", "1324", token);
     //QString temp = http.lockKortti("7832823Y1", true, token);
     //QString temp = http.linkKortti("7832823Y5", 4, token);
-    qDebug() << temp;
+    //qDebug() << temp;
 }
 
 MainWindow::~MainWindow()

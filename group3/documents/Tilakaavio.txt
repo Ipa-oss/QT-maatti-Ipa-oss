@@ -5,14 +5,39 @@ state "Syötä pin." as pinstate
 state "Kortti lukossa." as lockstate
 state "Pin väärin." as pinwrongstate
 state "Lukitse kortti." as threewrongstate
-state "Päänäkymä." as pincorrectstate
-[*] --> idlestate
-idlestate --> pinstate : Kortti laitettu lukulaitteeseen.
-pinstate --> lockstate : Pin syötetty, mutta kortti lukossa.
-lockstate --> idlestate
-pinstate --> pinwrongstate : Pin syötetty ja kortti ei lukossa, mutta pin väärin.
-pinwrongstate --> pinstate : Alle kolme syöttöyritystä kulunut.
-pinwrongstate --> threewrongstate : Kolme väärin mennyttä syöttöyritystä.
-threewrongstate --> idlestate
-pinstate --> idlestate : Käyttäjä on 10 sekunttia tekemättä mitään.
+state "Valitse toiminto." as pincorrectstate
+state "Nosta rahaa." as debitstate
+state "Nosta luottoa." as creditstate
+state "Näytä saldo." as saldostate
+state "Näytä tilitapahtumat." as tilitapahstate
+state 30timeoutjoin <<join>>
+state backjoin <<join>>
+[*] ---> idlestate
+idlestate ---> pinstate : Kortti lukulaitteessa.
+pinstate ---> lockstate : Pin syötetty,  kortti lukossa.
+lockstate ---> idlestate
+pinstate ---> pinwrongstate : Pin syötetty, kortti ei lukossa,  pin väärin.
+pinwrongstate ---> pinstate : Alle kolme syöttöyritystä.
+pinwrongstate ---> threewrongstate : Kolme syöttöyritystä väärin.
+threewrongstate ---> lockstate
+pinstate ---> idlestate : 10 sekunttia tekemättä mitään.
+pinstate ---> pincorrectstate : Pin oikein, kortti ei lukossa.
+pincorrectstate ---> 30timeoutjoin
+pincorrectstate ---> debitstate : Nosta rahaa -nappi.
+debitstate ---> 30timeoutjoin
+debitstate ---> debitstate : Tilin saldo ei riitä.
+debitstate ---> backjoin
+pincorrectstate ---> creditstate : Nosta luottoa -nappi.
+creditstate ---> 30timeoutjoin
+creditstate ---> creditstate : Tilin saldo ei riitä.
+creditstate ---> backjoin
+pincorrectstate ---> saldostate : Näytä saldo -nappi.
+saldostate ---> 30timeoutjoin
+saldostate ---> backjoin
+pincorrectstate ---> idlestate : Kirjaudu ulos -nappi.
+pincorrectstate ---> tilitapahstate : Näytä tilitapahtumat -nappi.
+tilitapahstate ---> 30timeoutjoin
+tilitapahstate ---> backjoin
+30timeoutjoin ---> idlestate : 30 sekunttia tekemättä mitään.
+backjoin ---> pincorrectstate : Takaisin -nappi.
 @enduml

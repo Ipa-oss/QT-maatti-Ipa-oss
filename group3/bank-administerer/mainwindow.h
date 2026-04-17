@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "kortti.h"
+#include "restapi.h"
 #include "tili.h"
 
 QT_BEGIN_NAMESPACE
@@ -18,10 +19,12 @@ class MainWindow : public QMainWindow
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
-
+private slots:
+    void mainWindowLogin();
 private:
     Ui::MainWindow *ui;
     Kortti *pKortti;
+    RestApi *pRestAPI = nullptr;
     tili *pTili;
 };
 #endif // MAINWINDOW_H

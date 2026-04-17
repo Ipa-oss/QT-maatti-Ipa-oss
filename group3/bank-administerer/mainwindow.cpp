@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
-#include "restapi.h"
+
+#include <QDebug>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -9,9 +10,10 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     pKortti = new Kortti();
     pKortti->show();
+    connect(ui->pushButton,&QPushButton::clicked,this,&MainWindow::mainWindowLogin);
     pTili = new tili();
     pTili->show();
-    RestApi http;
+    //RestApi http;
     //QString token = "";
     //QString temp = http.adminLogin("admin", "pass");
     //QString temp = http.login("06006041F2", "1234");
@@ -33,4 +35,16 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::mainWindowLogin()
+{
+    QString username = ui->kayttaja->text(); //No input sanitization, yippee
+    QString password = ui->salasana->text();
+    QString token = pRestAPI->adminLogin(username,password);
+    if (token != ""){
+        qDebug()<<"Spawn main selection menu";
+    }else{
+        ui->title->setText("Väärä käyttäjätunnus tai salasana. Yritä uudelleen.");
+    }
 }

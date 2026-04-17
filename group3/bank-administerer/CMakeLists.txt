@@ -15,6 +15,7 @@ qt_add_executable(bank-administerer
     restapi.cpp
     kortinlukija.h kortinlukija.cpp
     kortti.h kortti.cpp kortti.ui
+    tili.h tili.cpp tili.ui
 
 )
 

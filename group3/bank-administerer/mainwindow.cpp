@@ -8,6 +8,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     pKortti = new Kortti();
     pKortti->show();
+    pTili = new tili();
+    pTili->show();
     //QString temp = http.login("06006041F2", "1234");
     //QString temp = http.createAsiakas("juiseppi", "hutila", "katintie 12", "389210311", token);
     //QString temp = http.deleteAsiakas(5, token);

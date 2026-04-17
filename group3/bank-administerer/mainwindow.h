@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include "kortti.h"
+#include "tili.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,5 +22,6 @@ public:
 private:
     Ui::MainWindow *ui;
     Kortti *pKortti;
+    tili *pTili;
 };
 #endif // MAINWINDOW_H

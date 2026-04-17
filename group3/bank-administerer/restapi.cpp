@@ -78,7 +78,7 @@ QString RestApi::createAdmin(QString username, QString password)
     });
 
     loop.exec();
-    returnValue = QString::number(reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt());
+    returnValue = QString::number(reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt()); // Used to return HTTP status codes instead of REST API messages.
     return returnValue;
 }
 
@@ -88,11 +88,11 @@ QString RestApi::deleteAdmin(int id, QString token)
     site_url += QString::number(id);
     QNetworkRequest request(site_url);
     headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
-    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8()); // Auth header that we need to be able to use the token.
     request.setHeaders(headers);
 
     QNetworkReply *reply = manager->deleteResource(request);
-    QEventLoop loop;
+    QEventLoop loop; // This is used to ensure that the lamda function finishes executing before this function returns anything.
     QString returnValue;
     QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
         // Tarkistetaan verkkovirheet
@@ -403,9 +403,9 @@ QString RestApi::deleteTili(int tiliNumero, QString token)
     return returnValue;
 }
 
-QString RestApi::getTiliByAsiakasId(int asiakasId, QString token) // Waiting on kontti to add this function on the REST API side.
+QString RestApi::getTiliByAsiakasId(int asiakasId, QString token)
 {
-    site_url = "http://localhost:3000/api/tilit/"; // There might be changes to this url.
+    site_url = "http://localhost:3000/api/tilit/asiakas/";
     site_url += QString::number(asiakasId);
     QNetworkRequest request(site_url);
     headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
@@ -426,7 +426,7 @@ QString RestApi::getTiliByAsiakasId(int asiakasId, QString token) // Waiting on 
         QByteArray response_data = reply->readAll();
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
         QJsonObject json_object = json_doc.object();
-        returnValue = QString::number(json_object["Tilinumero"].toInt()); // Not sure if Tilinumero is with a capital T.
+        returnValue = QString::number(json_object["Tilinumero"].toInt()); // Not sure if Tilinumero is with a capital T
         reply->deleteLater();
 
         loop.quit();

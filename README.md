@@ -11,7 +11,7 @@ Tämä github repositorio sisältää keväällä 2026 tehtyyn pankkiautomaattip
 ### Taulukot
 - **asiakas**: Asiakastiedot kuten nimi, osoite ja puhelinnumero.
 - **kortti**: Maksukorttitiedot. Kortti voi toimia käteiskorttina ja luottokorttina samanaikaisesti.
-- **tilit**: Asiakkaiden pankkitilit. Normaali pankkitili erotellaan luottotilistä asettamalla luottorajan NULL arvoksi.
+- **tilit**: Asiakkaiden pankkitilit. Normaali pankkitili erotellaan luottotilistä asettamalla luottoraja NULL-arvoksi.
 - **tilitapahtumat**: Tilien käyttöhistoria. Tallentaa tapahtuman, summan ja ajan, kun tiliä käytetään.
 - **kortti_tilit**: Yhdistävä taulu kortin ja tilin välillä monesta moneen yhteyttä varten.
 - **admin**: Pankkityöntekijöiden käyttäjätiedot.

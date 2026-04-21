@@ -8,6 +8,25 @@ Tämä github repositorio sisältää keväällä 2026 tehtyyn pankkiautomaattip
 
 ![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/PankkiProjekti_ER_diagram.png "MYSQL Tietokanta")
 
+### Taulukot
+- **asiakas**: Asiakastiedot kuten nimi, osoite ja puhelinnumero.
+- **kortti**: Maksukorttitiedot. Kortti voi toimia käteiskorttina ja luottokorttina samanaikaisesti.
+- **tilit**: Asiakkaiden pankkitilit. Normaali pankkitili erotellaan luottotilistä asettamalla luottoraja NULL-arvoksi.
+- **tilitapahtumat**: Tilien käyttöhistoria. Tallentaa tapahtuman, summan ja ajan, kun tiliä käytetään.
+- **kortti_tilit**: Yhdistävä taulu kortin ja tilin välillä monesta moneen yhteyttä varten.
+- **admin**: Pankkityöntekijöiden käyttäjätiedot.
+
+### Triggerit ja Turvallisuus
+- Tietokantaan on rakennettu triggeri tarkistamaan tulevat nostot, jotta ne eivät ylitä luottorajaa (credit) tai vie saldoa negatiiviseksi (debit).
+- Tietokannasta löytyy myös triggeri tallentamaan kaikki nostot tilitapahtumat tauluun.
+- Korttien PIN-koodit ja Admin käyttäjien salasanat on salattu hashillä.
+
+### Suhteet
+- Asiakkaalla voi olla useita kortteja ja tilejä
+- Jokaisella kortilla voi olla useampi tili.
+- Jokainen tili voidaan yhdistää useisiin kortteihin.
+- Asiakas voi omistaa kortin, joka yhdistyy toisen asiakkaan tiliin.
+
 ## Qt-käyttöliittymä (Vastuuhenkilö: Ilari Bäckman)
 
 ![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/Paakayttoliittyma.png "Pankkiautomaatin pääkäyttöliittymä")

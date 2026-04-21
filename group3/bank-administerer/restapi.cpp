@@ -403,7 +403,7 @@ QString RestApi::deleteTili(int tiliNumero, QString token)
     return returnValue;
 }
 
-QString RestApi::getTiliByAsiakasId(int asiakasId, QString token)
+QStringList RestApi::getTiliByAsiakasId(int asiakasId, QString token)
 {
     site_url = "http://localhost:3000/api/tilit/asiakas/";
     site_url += QString::number(asiakasId);
@@ -414,7 +414,7 @@ QString RestApi::getTiliByAsiakasId(int asiakasId, QString token)
 
     QNetworkReply *reply = manager->get(request);
     QEventLoop loop;
-    QString returnValue;
+    QStringList returnValue;
     QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
@@ -424,9 +424,16 @@ QString RestApi::getTiliByAsiakasId(int asiakasId, QString token)
             return;
         }
         QByteArray response_data = reply->readAll();
+        qDebug() << "vastaus:" << response_data;
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
-        QJsonObject json_object = json_doc.object();
-        returnValue = QString::number(json_object["Tilinumero"].toInt()); // Not sure if Tilinumero is with a capital T
+        qDebug()<< "doc: " << json_doc;
+        QJsonArray json_array = json_doc.array();
+        qDebug()<< "array: " << json_array;
+        for (int i = 0; i < json_array.size(); i++ ){
+            QJsonObject json_object = json_array.at(i).toObject();
+            returnValue.append(QString::number(json_object["Tilinumero"].toInt()));
+        }
+        //returnValue = QString::number(json_object["Tilinumero"].toInt()); // Not sure if Tilinumero is with a capital T
         reply->deleteLater();
 
         loop.quit();

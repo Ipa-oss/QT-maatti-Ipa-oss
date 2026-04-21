@@ -22,11 +22,15 @@ public slots:
 private slots:
     void kortiButtonHandler();
     void takasinButtonHandler();
+    void poistaKorttiButtonHandler();
+    void poistaLukitusButtonHandler();
 private:
     Ui::Kortti *ui;
     Kortinlukija * pKortinlukija;
     QString card;
     RestApi * pRestApi;
+    int idAsiakas = 1;
+    QString token = "";
 };
 
 #endif // KORTTI_H

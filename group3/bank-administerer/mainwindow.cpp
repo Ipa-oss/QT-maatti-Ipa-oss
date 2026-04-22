@@ -8,11 +8,8 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    pKortti = new Kortti();
-    pKortti->show();
     connect(ui->pushButton,&QPushButton::clicked,this,&MainWindow::mainWindowLogin);
-    pTili = new tili();
-    pTili->show();
+    pRestAPI = new RestApi();
     //RestApi http;
     //QString token = "";
     //QString temp = http.adminLogin("admin", "pass");
@@ -43,7 +40,11 @@ void MainWindow::mainWindowLogin()
     QString password = ui->salasana->text();
     QString token = pRestAPI->adminLogin(username,password);
     if (token != ""){
-        qDebug()<<"Spawn main selection menu";
+        ui->kayttaja->clear();
+        ui->salasana->clear();
+        pMenu = new Menu(this);
+        pMenu->setToken(token);
+        pMenu->show();
     }else{
         ui->title->setText("Väärä käyttäjätunnus tai salasana. Yritä uudelleen.");
     }

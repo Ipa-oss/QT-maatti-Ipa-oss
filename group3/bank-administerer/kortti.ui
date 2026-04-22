@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>799</width>
-    <height>486</height>
+    <width>425</width>
+    <height>315</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -72,6 +72,9 @@
           <font>
            <pointsize>20</pointsize>
           </font>
+         </property>
+         <property name="focusPolicy">
+          <enum>Qt::FocusPolicy::ClickFocus</enum>
          </property>
         </widget>
        </item>

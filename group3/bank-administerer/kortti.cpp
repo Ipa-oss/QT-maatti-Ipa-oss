@@ -23,6 +23,11 @@ Kortti::~Kortti()
     delete ui;
 }
 
+void Kortti::setToken(QString recievedToken)
+{
+    token=recievedToken;
+}
+
 void Kortti::handleCardNumber(QByteArray cardNumber)
 {
     card = QString::fromUtf8(cardNumber);

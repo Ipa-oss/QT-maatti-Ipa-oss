@@ -2,9 +2,8 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include "kortti.h"
 #include "restapi.h"
-#include "tili.h"
+#include "menu.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -23,8 +22,7 @@ private slots:
     void mainWindowLogin();
 private:
     Ui::MainWindow *ui;
-    Kortti *pKortti;
     RestApi *pRestAPI = nullptr;
-    tili *pTili;
+    Menu *pMenu = nullptr;
 };
 #endif // MAINWINDOW_H

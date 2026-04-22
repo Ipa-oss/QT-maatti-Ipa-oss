@@ -6,9 +6,12 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>863</width>
-    <height>550</height>
+    <width>525</width>
+    <height>185</height>
    </rect>
+  </property>
+  <property name="focusPolicy">
+   <enum>Qt::FocusPolicy::ClickFocus</enum>
   </property>
   <property name="windowTitle">
    <string>Form</string>
@@ -18,7 +21,7 @@
     <widget class="QLabel" name="ylaLabel">
      <property name="font">
       <font>
-       <pointsize>30</pointsize>
+       <pointsize>20</pointsize>
       </font>
      </property>
      <property name="text">

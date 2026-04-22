@@ -18,6 +18,7 @@ public:
     explicit Kortti(QWidget *parent = nullptr);
     ~Kortti();
 public slots:
+    void setToken(QString);
     void handleCardNumber(QByteArray);
 private slots:
     void kortiButtonHandler();

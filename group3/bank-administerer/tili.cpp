@@ -30,6 +30,11 @@ tili::~tili()
     delete ui;
 }
 
+void tili::setToken(QString recievedToken)
+{
+    token=recievedToken;
+}
+
 void tili::lisaaTiliButtonHandler()
 {
     QString luotto = ui->luotto->text();

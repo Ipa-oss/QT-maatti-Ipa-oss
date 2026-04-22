@@ -12,17 +12,7 @@ tili::tili(QWidget *parent)
     connect(ui->takaisin,&QPushButton::clicked,this,&tili::takaisinButtonHandler);
     connect(ui->poistaTili,&QPushButton::clicked,this,&tili::poistaTiliButtonHandler);
     connect(ui->paivitaLuotto,&QPushButton::clicked,this,&tili::paivitaLuottoButtonHandler);
-    QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
-    QStringList luottoTilit = pRestApi->getLuottoTili(idAsiakas,token);
-    qDebug() << tilit;
-    ui->comboBox->addItem("Valitse tili.");
-    for (int i = 0; i < tilit.size(); i++){
-        ui->comboBox->addItem(tilit.at(i));
-    }
-    ui->comboBoxLuotto->addItem("Valitse tili.");
-    for (int i = 0; i < luottoTilit.size(); i++){
-        ui->comboBoxLuotto->addItem(tilit.at(i));
-    }
+    connect(ui->asiakas,&QPushButton::clicked,this,&tili::asiakasIdButtonHandler);
 }
 
 tili::~tili()
@@ -111,5 +101,22 @@ void tili::paivitaLuottoButtonHandler()
         int intTili = tili.toInt();
         pRestApi->editLuotto(intTili, intUusiLuotto, token);
         ui->ylaLabel->setText("Luottoraja päivitetty.");
+    }
+}
+
+void tili::asiakasIdButtonHandler()
+{
+    QString id = ui->idAsiakas->text();
+    idAsiakas = id.toInt();
+    QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
+    QStringList luottoTilit = pRestApi->getLuottoTili(idAsiakas,token);
+    qDebug() << tilit;
+    ui->comboBox->addItem("Valitse tili.");
+    for (int i = 0; i < tilit.size(); i++){
+        ui->comboBox->addItem(tilit.at(i));
+    }
+    ui->comboBoxLuotto->addItem("Valitse tili.");
+    for (int i = 0; i < luottoTilit.size(); i++){
+        ui->comboBoxLuotto->addItem(luottoTilit.at(i));
     }
 }

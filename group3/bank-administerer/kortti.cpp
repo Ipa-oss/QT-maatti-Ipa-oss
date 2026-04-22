@@ -16,11 +16,8 @@ Kortti::Kortti(QWidget *parent)
     connect(ui->poistaKortti,&QPushButton::clicked,this,&Kortti::poistaKorttiButtonHandler);
     connect(ui->kortinLukitus,&QPushButton::clicked,this,&Kortti::poistaLukitusButtonHandler);
     connect(ui->pinPaivitys,&QPushButton::clicked,this,&Kortti::paivitaPinButtonHandler);
+    connect(ui->asiakas,&QPushButton::clicked,this,&Kortti::asiakasIdButtonHandler);
     pRestApi = new RestApi();
-    QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
-    for (int i = 0; i < tilit.size(); i++){
-        ui->comboBox->addItem(tilit.at(i));
-    }
 }
 
 Kortti::~Kortti()
@@ -87,5 +84,15 @@ void Kortti::paivitaPinButtonHandler()
     else{
         pRestApi->changePin(card, pin, token);
         ui->ylaLabel->setText("Pin päivitetty.");
+    }
+}
+
+void Kortti::asiakasIdButtonHandler()
+{
+    QString id = ui->asiakasId->text();
+    idAsiakas = id.toInt();
+    QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
+    for (int i = 0; i < tilit.size(); i++){
+        ui->comboBox->addItem(tilit.at(i));
     }
 }

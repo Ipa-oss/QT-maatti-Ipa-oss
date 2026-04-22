@@ -12,10 +12,15 @@ Kortti::Kortti(QWidget *parent)
     connect(pKortinlukija,&Kortinlukija::sendSerialData,this,&Kortti::handleCardNumber);
     pKortinlukija->open();
     connect(ui->lisaaKortti,&QPushButton::clicked,this,&Kortti::kortiButtonHandler);
-    connect(ui->takasin,&QPushButton::clicked,this,&::Kortti::takasinButtonHandler);
+    connect(ui->takasin,&QPushButton::clicked,this,&Kortti::takasinButtonHandler);
+    connect(ui->poistaKortti,&QPushButton::clicked,this,&Kortti::poistaKorttiButtonHandler);
+    connect(ui->kortinLukitus,&QPushButton::clicked,this,&Kortti::poistaLukitusButtonHandler);
+    connect(ui->pinPaivitys,&QPushButton::clicked,this,&Kortti::paivitaPinButtonHandler);
     pRestApi = new RestApi();
-    ui->comboBox->addItem("Credit 1");
-    ui->comboBox->addItem("Debit 1");
+    QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
+    for (int i = 0; i < tilit.size(); i++){
+        ui->comboBox->addItem(tilit.at(i));
+    }
 }
 
 Kortti::~Kortti()
@@ -40,15 +45,47 @@ void Kortti::kortiButtonHandler()
     QString tili = ui->comboBox->currentText();
     int tiliNumero = tili.toInt();
     QString secCode = ui->secCodeLineEdit->text();
-    int intSecCode = secCode.toInt();
     QString pin = ui->pinLineEdit->text();
-    int intPin = pin.toInt();
-    qDebug()<< "secCode: "<< intSecCode;
-    qDebug()<< "Pin: " << intPin;
-    //pRestApi->createKorttin(card, idAsiakas, intSecCode, tiliNumero, intPin, token);
+    if(card == ""){
+        ui->ylaLabel->setText("Korttia ei luettu.");
+    }
+    else if (pin == ""){
+        ui->ylaLabel->setText("Anna pin.");
+    }
+    else if (secCode == ""){
+        ui->ylaLabel->setText("Anna secCode.");
+    }
+    else{
+        pRestApi->createKortti(card, idAsiakas, secCode, tiliNumero, pin, token);
+        ui->ylaLabel->setText("Kortti luotu.");
+    }
 }
 
 void Kortti::takasinButtonHandler()
 {
     this->hide();
+}
+
+void Kortti::poistaKorttiButtonHandler()
+{
+    pRestApi->deleteKortti(card, token);
+    ui->ylaLabel->setText("Kortti poistettu.");
+}
+
+void Kortti::poistaLukitusButtonHandler()
+{
+    pRestApi->lockKortti(card, false);
+    ui->ylaLabel->setText("Kortti avattu");
+}
+
+void Kortti::paivitaPinButtonHandler()
+{
+    QString pin = ui->pinLineEdit->text();
+    if(pin == ""){
+        ui->ylaLabel->setText("Anna pin.");
+    }
+    else{
+        pRestApi->changePin(card, pin, token);
+        ui->ylaLabel->setText("Pin päivitetty.");
+    }
 }

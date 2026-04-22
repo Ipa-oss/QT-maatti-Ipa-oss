@@ -20,9 +20,12 @@ public slots:
 private slots:
     void lisaaTiliButtonHandler();
     void takaisinButtonHandler();
+    void poistaTiliButtonHandler();
+    void paivitaLuottoButtonHandler();
 private:
     Ui::tili *ui;
     RestApi * pRestApi;
+    int idAsiakas;
     QString token = "";
 };
 

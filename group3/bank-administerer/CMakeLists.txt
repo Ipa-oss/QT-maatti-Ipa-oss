@@ -18,6 +18,8 @@ qt_add_executable(bank-administerer
     tili.h tili.cpp tili.ui
     menu.h menu.cpp menu.ui
     asiakassearch.h asiakassearch.cpp asiakassearch.ui
+    adminwindow.h adminwindow.cpp adminwindow.ui
+
 
 )
 

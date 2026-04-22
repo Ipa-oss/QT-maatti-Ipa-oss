@@ -84,9 +84,12 @@ const kortti = {
         toimii myös 1 ja 0 truen ja falsen tilalta
     */
     deleteKortti: (idKortti, callback) => {
-        db.query('DELETE FROM kortti WHERE idKortti = ?', [idKortti], (err, result) => {
+        db.query('DELETE FROM kortti_tilit WHERE idKortti = ?', [idKortti], (err, resultKT) => {
             if (err) return callback(err);
-            callback(null, result);
+            db.query('DELETE FROM kortti WHERE idKortti = ?', [idKortti], (err, resultK) => {
+                if (err) return callback(err);
+                callback(null, resultK);
+            });
         });
     },
     changePin: (idKortti, newPin, callback) => {

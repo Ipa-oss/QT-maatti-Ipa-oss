@@ -63,9 +63,12 @@ const tili = {
         muista että luottokortilla saldo nousee kun rahaa nostetaan automattista
     */
     deleteTili: (tilinumero, callback) => {
-        db.query('DELETE FROM tilit WHERE Tilinumero = ?', [tilinumero], (err, result) => {
+        db.query('DELETE FROM kortti_tilit WHERE Tilinumero = ?', [tilinumero], (err, resultKT) => {
             if (err) return callback(err);
-            callback(null, result);
+            db.query('DELETE FROM tilit WHERE Tilinumero = ?', [tilinumero], (err, resultT) => {
+                if (err) return callback(err);
+                callback(null, resultT);
+            });
         });
     },
     editLuotto: (tilinumero, luottoraja, callback) => {

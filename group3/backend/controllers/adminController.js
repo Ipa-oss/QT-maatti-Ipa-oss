@@ -1,5 +1,6 @@
 const admin = require('../models/admin');
 const jwt = require('jsonwebtoken');
+const { get } = require('../routes/api');
 
 const adminController = {
     getAdminById: (req, res) => {
@@ -13,6 +14,19 @@ const adminController = {
                 return res.status(404).json({ error: 'Adminia ei löydy' });
             }
             res.json(adminData);
+        });
+    },
+    getIdByName: (req, res) => {
+        const username = req.params.username;
+        admin.getIdByName(username, (err, idAdmin) => {
+            if (err) {
+                console.error('Virhe adminin ID:n hakemisessa:', err);
+                return res.status(500).json({ error: 'Adminin ID:n hakeminen epäonnistui' });
+            }
+            if (idAdmin === null) {
+                return res.status(404).json({ error: 'Adminia ei löydy' });
+            }
+            res.json({ idAdmin });
         });
     },
     createAdmin: (req, res) => {

@@ -34,6 +34,7 @@ public slots:
     QString createTili(int, int, int, QString);
     QString deleteTili(int, QString);
     QStringList getTiliByAsiakasId(int, QString);
+    QStringList getLuottoTili(int, QString);
     QString editLuotto(int, int, QString);
     QString createKortti(QString, int, QString, int, QString, QString);
     QString deleteKortti(QString, QString);

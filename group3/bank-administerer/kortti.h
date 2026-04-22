@@ -24,12 +24,13 @@ private slots:
     void takasinButtonHandler();
     void poistaKorttiButtonHandler();
     void poistaLukitusButtonHandler();
+    void paivitaPinButtonHandler();
 private:
     Ui::Kortti *ui;
     Kortinlukija * pKortinlukija;
     QString card;
     RestApi * pRestApi;
-    int idAsiakas = 1;
+    int idAsiakas;
     QString token = "";
 };
 

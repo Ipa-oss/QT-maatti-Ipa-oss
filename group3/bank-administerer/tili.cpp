@@ -10,6 +10,19 @@ tili::tili(QWidget *parent)
     ui->setupUi(this);
     connect(ui->lisaaTili,&QPushButton::clicked,this,&tili::lisaaTiliButtonHandler);
     connect(ui->takaisin,&QPushButton::clicked,this,&tili::takaisinButtonHandler);
+    connect(ui->poistaTili,&QPushButton::clicked,this,&tili::poistaTiliButtonHandler);
+    connect(ui->paivitaLuotto,&QPushButton::clicked,this,&tili::paivitaLuottoButtonHandler);
+    QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
+    QStringList luottoTilit = pRestApi->getLuottoTili(idAsiakas,token);
+    qDebug() << tilit;
+    ui->comboBox->addItem("Valitse tili.");
+    for (int i = 0; i < tilit.size(); i++){
+        ui->comboBox->addItem(tilit.at(i));
+    }
+    ui->comboBoxLuotto->addItem("Valitse tili.");
+    for (int i = 0; i < luottoTilit.size(); i++){
+        ui->comboBoxLuotto->addItem(tilit.at(i));
+    }
 }
 
 tili::~tili()
@@ -32,7 +45,7 @@ void tili::lisaaTiliButtonHandler()
         else{
             ui->ylaLabel->setText("Tili luotu.");
             intLuotto = 0;
-            //pRestApi->createTili(idAsiakas, intSaldo, intLuotto, token);
+            pRestApi->createTili(idAsiakas, intSaldo, intLuotto, token);
         }
     }
     else{
@@ -44,7 +57,7 @@ void tili::lisaaTiliButtonHandler()
         }
         else{
             ui->ylaLabel->setText("Tili luotu.");
-            //pRestApi->createTili(idAsiakas, intSaldo, intLuotto, token);
+            pRestApi->createTili(idAsiakas, intSaldo, intLuotto, token);
         }
     }
 }
@@ -52,4 +65,35 @@ void tili::lisaaTiliButtonHandler()
 void tili::takaisinButtonHandler()
 {
     this->hide();
+}
+
+void tili::poistaTiliButtonHandler()
+{
+    QString tili = ui->comboBox->currentText();
+    if (tili == "Valitse tili."){
+
+    }
+    else{
+        int intTili = tili.toInt();
+        pRestApi->deleteTili(intTili, token);
+        ui->ylaLabel->setText("Tili poistettu.");
+    }
+}
+
+void tili::paivitaLuottoButtonHandler()
+{
+    QString tili = ui->comboBoxLuotto->currentText();
+    QString uusiLuotto = ui->uusiLuotto->text();
+    int intUusiLuotto = uusiLuotto.toInt();
+    if (tili == "Valitse tili."){
+
+    }
+    else if (uusiLuotto == ""  || intUusiLuotto < 0){
+        ui->ylaLabel->setText("Luottoraja ei voi olla 0.");
+    }
+    else{
+        int intTili = tili.toInt();
+        pRestApi->editLuotto(intTili, intUusiLuotto, token);
+        ui->ylaLabel->setText("Luottoraja päivitetty.");
+    }
 }

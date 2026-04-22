@@ -35,11 +35,71 @@ const Asiakas = {
          "puhelinnumero": "0401234567"
     }
     */
+    // Evil MySQL cascading delete 
     deleteAsiakas: (id, callback) => {
-        db.query('DELETE FROM asiakas WHERE idAsiakas = ?', [id], (err, result) => {
+        // Step 1: Haetaan asiakkaan kortit
+        db.query('SELECT idKortti FROM kortti WHERE idAsiakas = ?', [id], (err, kortit) => {
             if (err) return callback(err);
-            callback(null, result);
+            
+            if (kortit.length === 0) {
+                deleteAsiakasTilit();
+                return;
+            }
+            // Poistetaan kortin kortti_tilit linkitys ja itse kortti
+            let cardsProcessed = 0;
+            kortit.forEach(kortti => {
+                db.query('DELETE FROM kortti_tilit WHERE idKortti = ?', [kortti.idKortti], (err) => {
+                    if (err) return callback(err);
+                    
+                    db.query('DELETE FROM kortti WHERE idKortti = ?', [kortti.idKortti], (err) => {
+                        if (err) return callback(err);
+                            
+                        cardsProcessed++;
+                        // Näin varmistetaan, että tilien poisto ei ala ennen kuin kaikki kortit on käsitelty.
+                        if (cardsProcessed === kortit.length) {
+                            deleteAsiakasTilit();
+                        };
+                    });
+                });
+            });
         });
+        
+        function deleteAsiakasTilit() {
+            // Step 2: Haetaan asiakkaan tilit
+            db.query('SELECT Tilinumero FROM tilit WHERE idAsiakas = ?', [id], (err, tilit) => {
+                if (err) return callback(err);
+                
+                if (tilit.length === 0) {
+                    deleteThisAsiakas();
+                    return;
+                }
+                // Poistetaan tilin kortti_tilit linkitys ja itse tili
+                // kortti_tilit ja tilitapahtumat pitäisi olla poistunut korttien poiston yhteydessä
+                // mutta käydään uudelleen läpi tilien kanssa koska MySQL on ilkeä.
+                let accountsProcessed = 0;
+                tilit.forEach(tili => {
+                    db.query('DELETE FROM kortti_tilit WHERE Tilinumero = ?', [tili.Tilinumero], (err) => {
+                        if (err) return callback(err);
+                        db.query('DELETE FROM tilit WHERE Tilinumero = ?', [tili.Tilinumero], (err) => {
+                            if (err) return callback(err);
+                                
+                            accountsProcessed++;
+                            if (accountsProcessed === tilit.length) {
+                                    deleteThisAsiakas();
+                            };
+                        });
+                    });
+                });
+            });
+        };
+        
+        function deleteThisAsiakas() {
+            // Step 3: Poistetaan asiakas - VIHDOINKIN
+            db.query('DELETE FROM asiakas WHERE idAsiakas = ?', [id], (err, result) => {
+                if (err) return callback(err);
+                callback(null, result);
+            });
+        };
     },
     editAsiakas: (id, asiakasData, callback) => {
         const { etunimi, sukunimi, osoite, puhelinnumero } = asiakasData;

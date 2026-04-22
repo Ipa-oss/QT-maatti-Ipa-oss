@@ -18,7 +18,7 @@ qt_add_executable(bank-administerer
     tili.h tili.cpp tili.ui
     menu.h menu.cpp menu.ui
     asiakas.h asiakas.cpp asiakas.ui
-
+    adminwindow.h adminwindow.cpp adminwindow.ui
 )
 
 target_link_libraries(bank-administerer

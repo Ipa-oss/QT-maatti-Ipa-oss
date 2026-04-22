@@ -22,6 +22,7 @@ private slots:
     void takaisinButtonHandler();
     void poistaTiliButtonHandler();
     void paivitaLuottoButtonHandler();
+    void asiakasIdButtonHandler();
 private:
     Ui::tili *ui;
     RestApi * pRestApi;

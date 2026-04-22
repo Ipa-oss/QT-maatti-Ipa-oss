@@ -403,7 +403,7 @@ QString RestApi::deleteTili(int tiliNumero, QString token)
     return returnValue;
 }
 
-QString RestApi::getTiliByAsiakasId(int asiakasId, QString token)
+QStringList RestApi::getTiliByAsiakasId(int asiakasId, QString token)
 {
     site_url = "http://localhost:3000/api/tilit/asiakas/";
     site_url += QString::number(asiakasId);
@@ -414,7 +414,7 @@ QString RestApi::getTiliByAsiakasId(int asiakasId, QString token)
 
     QNetworkReply *reply = manager->get(request);
     QEventLoop loop;
-    QString returnValue;
+    QStringList returnValue;
     QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
@@ -425,8 +425,50 @@ QString RestApi::getTiliByAsiakasId(int asiakasId, QString token)
         }
         QByteArray response_data = reply->readAll();
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
-        QJsonObject json_object = json_doc.object();
-        returnValue = QString::number(json_object["Tilinumero"].toInt()); // Not sure if Tilinumero is with a capital T
+        QJsonArray json_array = json_doc.array();
+        for (int i = 0; i < json_array.size(); i++ ){
+            returnValue.append(QString::number(json_array.at(i)["Tilinumero"].toInt()));
+        }
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
+    return returnValue;
+}
+
+QStringList RestApi::getLuottoTili(int asiakasId, QString token)
+{
+    site_url = "http://localhost:3000/api/tilit/asiakas/";
+    site_url += QString::number(asiakasId);
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+
+    QNetworkReply *reply = manager->get(request);
+    QEventLoop loop;
+    QStringList returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonArray json_array = json_doc.array();
+        for (int i = 0; i < json_array.size(); i++ ){
+            if (json_array.at(i)["Luottoraja"].isNull()){
+
+            }
+            else{
+                returnValue.append(QString::number(json_array.at(i)["Tilinumero"].toInt()));
+            }
+        }
         reply->deleteLater();
 
         loop.quit();

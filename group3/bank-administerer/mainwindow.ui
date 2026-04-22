@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="sizePolicy">
-   <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
+   <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
     <horstretch>0</horstretch>
     <verstretch>0</verstretch>
    </sizepolicy>
@@ -123,7 +123,7 @@
            </font>
           </property>
           <property name="focusPolicy">
-           <enum>Qt::FocusPolicy::ClickFocus</enum>
+           <enum>Qt::FocusPolicy::StrongFocus</enum>
           </property>
           <property name="echoMode">
            <enum>QLineEdit::EchoMode::Password</enum>

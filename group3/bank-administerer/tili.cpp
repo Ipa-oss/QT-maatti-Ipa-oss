@@ -30,9 +30,20 @@ tili::~tili()
     delete ui;
 }
 
-void tili::setToken(QString recievedToken)
+void tili::setupTili(QString recievedToken,QString operation)
 {
     token=recievedToken;
+    if(operation == "cAccount"){
+        this->setWindowTitle("Luo uusi tili");
+        ui->poistaTili->hide();
+        ui->poistoLabel->hide();
+        ui->comboBox->hide();
+        ui->paivitaLuotto->hide();
+        ui->comboBoxLuotto->hide();
+        ui->nLuottorajaLabel->hide();
+        ui->luottotiliLabel->hide();
+        ui->uusiLuotto->hide();
+    }
 }
 
 void tili::lisaaTiliButtonHandler()
@@ -69,7 +80,7 @@ void tili::lisaaTiliButtonHandler()
 
 void tili::takaisinButtonHandler()
 {
-    this->hide();
+    delete this;
 }
 
 void tili::poistaTiliButtonHandler()

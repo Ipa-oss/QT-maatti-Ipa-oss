@@ -184,6 +184,40 @@ QString RestApi::getAdminById(int id, QString token)
     return returnValue;
 }
 
+QString RestApi::getAdminIdByName(QString username, QString token)
+{
+    site_url = "http://localhost:3000/api/admin/id/";
+    site_url += username;
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+
+    QNetworkReply *reply = manager->get(request);
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonObject json_object = json_doc.object();
+
+        returnValue = QString::number(json_object["idAdmin"].toInt());
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
+    return returnValue;
+}
+
 QString RestApi::createAsiakas(QString etunimi, QString sukunimi, QString osoite, QString puhelinnumero, QString token)
 {
     site_url = "http://localhost:3000/api/asiakkaat";

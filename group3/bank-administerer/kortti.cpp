@@ -89,3 +89,8 @@ void Kortti::paivitaPinButtonHandler()
         ui->ylaLabel->setText("Pin päivitetty.");
     }
 }
+
+void Kortti::asiakasIdButtonHandler()
+{
+
+}

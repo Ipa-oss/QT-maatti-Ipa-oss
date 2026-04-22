@@ -9,6 +9,7 @@ Menu::Menu(QWidget *parent)
     connect(ui->logOut,&QPushButton::clicked,this,&Menu::menuButtonHandler);
     connect(ui->cCard,&QPushButton::clicked,this,&Menu::menuButtonHandler);
     connect(ui->cAccount,&QPushButton::clicked,this,&Menu::menuButtonHandler);
+    connect(ui->dAccount,&QPushButton::clicked,this,&Menu::menuButtonHandler);
 }
 
 Menu::~Menu()
@@ -24,24 +25,26 @@ void Menu::setToken(QString recievedToken)
 void Menu::menuButtonHandler()
 {
     QPushButton* button=qobject_cast<QPushButton*>(sender());
-    if(button->objectName() == "logOut"){ //Y'all ain't ready for this hell
+    QString buttonName=button->objectName();
+    if(buttonName == "logOut"){ //Y'all ain't ready for this hell
         delete this;
-    }else if(button->objectName() == "cCard"){
+    }else if(buttonName == "cCard" || buttonName == "dCard" || buttonName == "eCard" || buttonName == "sCard"){
         pKortti = new Kortti(this); //Perintä tekee elämästä helpompaa esim, jos käyttäjä forcequittaa. Vaihtoehtoisesti luodaan pointterit mainwindowissa ja välitetään tänne.
         pKortti->setWindowFlag(Qt::Window); //Varmistetaan, että ikkuna oikeasti on erillinen ikkuna.
         pKortti->show();
-    }else if(button->objectName() == "cAccount"){
+    }else if(buttonName == "cAccount" || buttonName == "dAccount" || buttonName == "eAccount" || buttonName == "sAccount"){
         pTili = new tili(this);
         pTili->setWindowFlag(Qt::Window);
-        pTili->setupTili(menuToken,"cAccount");
+        pTili->setupTili(menuToken,buttonName);
         pTili->show();
-    }else if(button->objectName() == "dAccount"){
-        pTili = new tili(this);
-        pTili->setWindowFlag(Qt::Window);
-        pTili->show();
-    }else if(button->objectName() == "sAsiakas"){
+    }else if(buttonName == "cAsiakas" || buttonName == "dAsiakas" || buttonName == "eAsiakas" || buttonName == "sAsiakas"){
         pAsiakasSearch = new AsiakasSearch(this);
         pAsiakasSearch->setWindowFlag(Qt::Window);
         pAsiakasSearch->show();
+    }else if(buttonName == "cAdmin" || buttonName == "dAdmin" || buttonName == "changePass"){
+        /*pAdmin = new AdminWindow(this);
+        pAdmin->setWindowFlag(Qt::Window);
+        pAdmin->setupAdmin(menuToken,buttonName);
+        pAdmin->show();*/
     }
 }

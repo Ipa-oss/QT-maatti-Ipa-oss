@@ -17,7 +17,7 @@ qt_add_executable(bank-administerer
     kortti.h kortti.cpp kortti.ui
     tili.h tili.cpp tili.ui
     menu.h menu.cpp menu.ui
-    asiakassearch.h asiakassearch.cpp asiakassearch.ui
+    asiakas.h asiakas.cpp asiakas.ui
 
 )
 

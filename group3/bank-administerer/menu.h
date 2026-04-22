@@ -4,7 +4,7 @@
 #include <QWidget>
 #include "kortti.h"
 #include "tili.h"
-#include "asiakassearch.h"
+#include "asiakas.h"
 
 namespace Ui {
 class Menu;

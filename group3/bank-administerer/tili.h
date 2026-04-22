@@ -16,7 +16,7 @@ public:
     explicit tili(QWidget *parent = nullptr);
     ~tili();
 public slots:
-    void setToken(QString);
+    void setupTili(QString,QString);
 private slots:
     void lisaaTiliButtonHandler();
     void takaisinButtonHandler();

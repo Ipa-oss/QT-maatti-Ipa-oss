@@ -33,6 +33,11 @@ void Menu::menuButtonHandler()
     }else if(button->objectName() == "cAccount"){
         pTili = new tili(this);
         pTili->setWindowFlag(Qt::Window);
+        pTili->setupTili(menuToken,"cAccount");
+        pTili->show();
+    }else if(button->objectName() == "dAccount"){
+        pTili = new tili(this);
+        pTili->setWindowFlag(Qt::Window);
         pTili->show();
     }else if(button->objectName() == "sAsiakas"){
         pAsiakasSearch = new AsiakasSearch(this);

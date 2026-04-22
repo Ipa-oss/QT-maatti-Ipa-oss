@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>425</width>
-    <height>315</height>
+    <width>898</width>
+    <height>580</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -42,56 +42,7 @@
          </property>
         </widget>
        </item>
-<<<<<<< HEAD
-       <item row="0" column="0">
-        <widget class="QLabel" name="kortti_2">
-         <property name="font">
-          <font>
-           <pointsize>20</pointsize>
-          </font>
-         </property>
-         <property name="text">
-          <string>Asiakas:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="1">
-        <widget class="QComboBox" name="comboBox">
-         <property name="font">
-          <font>
-           <pointsize>20</pointsize>
-          </font>
-         </property>
-         <property name="focusPolicy">
-          <enum>Qt::FocusPolicy::ClickFocus</enum>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QLabel" name="nimi">
-         <property name="font">
-          <font>
-           <pointsize>20</pointsize>
-          </font>
-         </property>
-         <property name="text">
-          <string>Etunimi Sukunimi</string>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="1">
-        <widget class="QLineEdit" name="pinLineEdit">
-         <property name="font">
-          <font>
-           <pointsize>20</pointsize>
-          </font>
-         </property>
-        </widget>
-       </item>
-       <item row="3" column="0">
-=======
        <item row="6" column="0">
->>>>>>> ec33bffd26c2ecce5da82adbfd0e0ad8ed03b06c
         <widget class="QLabel" name="label_2">
          <property name="font">
           <font>

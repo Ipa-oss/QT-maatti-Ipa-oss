@@ -35,6 +35,8 @@ router.get('/admin/:id', authMiddleware.adminAuthMiddleware, adminController.get
 
 // Admin reitit (vaatii admin tokenin)
 
+router.get('/admin/id/:username', authMiddleware.adminAuthMiddleware, adminController.getIdByName);
+
 router.post('/asiakkaat', authMiddleware.adminAuthMiddleware, asiakasController.createAsiakas);
 
 router.post('/tilit', authMiddleware.adminAuthMiddleware, tilitController.createTili);

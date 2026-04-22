@@ -8,6 +8,13 @@ const admin = {
             callback(null, results[0]);
         });
     },
+    getIdByName: (username, callback) => {
+        db.query('SELECT idAdmin FROM admin WHERE username = ?', [username], (err, results) => {
+            if (err) return callback(err);
+            if (results.length === 0) return callback(null, null);
+            callback(null, results[0].idAdmin);
+        });
+    },
     createAdmin: (adminData, callback) => {
         const { username, password } = adminData;
         bcrypt.hash(password, 10, (err, hashedPassword) => {

@@ -31,7 +31,8 @@ public slots:
     QString createAsiakas(QString, QString, QString, QString, QString);
     QString deleteAsiakas(int, QString);
     QString editAsiakas(int, QString, QString, QString, QString, QString);
-    QString asiakasByName(QString, QString, QString);
+    QString asiakasIdByName(QString, QString, QString, int);
+    QString asiakasById(int, QString, QString);
     QString createTili(int, int, int, QString);
     QString deleteTili(int, QString);
     QStringList getTiliByAsiakasId(int, QString);

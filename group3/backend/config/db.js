@@ -17,6 +17,7 @@ const db = mysql.createConnection({
 // DB_NAME= tietokannan nimi
 // DB_PORT= mysql portti
 // JWT_SECRET=supersecretsecret
+// JWT_ADMIN_SECRET=supersecretadminsecret
 
 // tehdään käyttäjä ja annetaan sille oikeudet pankki-tietokantaan, jotta backend saa yhteyden tietokantaan.
 // korvaa USER ja PASSWORD haluamillasi arvoilla.

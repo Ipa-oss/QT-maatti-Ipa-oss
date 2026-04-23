@@ -8,7 +8,7 @@ const authMiddleware = require('../middleware/authMiddleware');
 const tilitapahtumatController = require('../controllers/tilitapahtumatController');
 const adminController = require('../controllers/adminController');
 
-// Julkinen reitti
+// Julkiset reitit
 router.post('/login', authController.login);
 
 router.post('/admin/login', adminController.adminLogin);

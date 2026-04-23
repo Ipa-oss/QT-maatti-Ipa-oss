@@ -22,6 +22,8 @@ Kortti::Kortti(QWidget *parent)
 
 Kortti::~Kortti()
 {
+    delete pRestApi;
+    pRestApi = nullptr;
     delete ui;
 }
 

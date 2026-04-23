@@ -26,7 +26,7 @@ public slots:
     QString createAdmin(QString, QString);
     QString deleteAdmin(int, QString);
     QString changeAdminPass(int, QString, QString);
-    QString getAdminById(int, QString);
+    //QString getAdminById(int, QString);
     QString getAdminIdByName(QString, QString);
     QString createAsiakas(QString, QString, QString, QString, QString);
     QString deleteAsiakas(int, QString);

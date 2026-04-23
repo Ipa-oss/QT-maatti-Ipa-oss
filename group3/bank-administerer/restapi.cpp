@@ -147,7 +147,7 @@ QString RestApi::changeAdminPass(int id, QString password, QString token)
     return returnValue;
 }
 
-QString RestApi::getAdminById(int id, QString token)
+/*QString RestApi::getAdminById(int id, QString token)
 {
     site_url = "http://localhost:3000/api/admin/";
     site_url += QString::number(id);
@@ -182,7 +182,7 @@ QString RestApi::getAdminById(int id, QString token)
 
     loop.exec();
     return returnValue;
-}
+}*/
 
 QString RestApi::getAdminIdByName(QString username, QString token)
 {

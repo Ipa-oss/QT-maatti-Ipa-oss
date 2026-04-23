@@ -22,7 +22,6 @@ const authController = {
             if (!korttiData) {
                 return res.status(404).json({ error: 'Korttia ei löydy' });
             }
-
             if (korttiData.Lukittu) {
                 return res.status(403).json({ error: 'Kortti on lukittu', locked: true });
             }

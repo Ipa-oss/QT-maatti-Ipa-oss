@@ -1,0 +1,75 @@
+@startuml
+hide empty description
+state "Idle" as idlestate
+state "Valitse toiminto." as menustate
+state "Vaihda salasana." as cpassstate
+state "Luo admin." as cadminstate
+state "Poista admin." as dadminstate
+state "Luo asiakas." as casiakasstate
+state "Poista asiakas." as dasiakasstate
+state "Muokkaa asiakasta." as easiakasstate
+state "Hae asiakkaat." as sasiakasstate
+state "Luo tili." as ctilistate
+state "Poista tili." as dtilistate
+state "Muokkaa luottorajaa." as etilistate
+state "Hae tilit." as stilistate
+state "Luo kortti." as ckorttistate
+state "Poista kortti." as dkorttistate
+state "Muokkaa korttia." as ekorttistate
+state "Hae kortti." as skorttistate
+state backjoin <<join>>
+[*] ---> idlestate
+idlestate ---> menustate : Käyttäjänimi ja salasana oikein.
+idlestate ---> idlestate : Käyttäjänimi tai salasana väärin.
+menustate ---> idlestate : Kirjaudu ulos -nappi.
+
+menustate ---> cpassstate : Vaihda salasana -nappi.
+cpassstate ---> cpassstate : Väärä käyttäjänimi.
+cpassstate ---> backjoin
+menustate ---> cadminstate : Luo uusi admin-käyttäjä -nappi.
+cadminstate ---> cadminstate : Käyttäjä tai salasana tyhjä tai käyttäjä olemassa.
+cadminstate ---> backjoin
+menustate ---> dadminstate : Poista admin-käyttäjä -nappi.
+dadminstate ---> dadminstate : Käyttäjä ei ole olemassa.
+dadminstate ---> backjoin
+
+menustate ---> casiakasstate : Luo uusi asiakas -nappi.
+casiakasstate ---> casiakasstate : Joku kenttä tyhjä.
+casiakasstate ---> backjoin
+menustate ---> dasiakasstate : Poista asiakas -nappi.
+dasiakasstate ---> dasiakasstate : Asiakas ei ole olemassa.
+dasiakasstate ---> backjoin
+menustate ---> easiakasstate : Muokkaa asiakkaan tietoja -nappi.
+easiakasstate ---> easiakasstate : Joku kenttä tyhjä.
+easiakasstate ---> backjoin
+menustate ---> sasiakasstate : Hae asiakkaan tiedot -nappi.
+sasiakasstate ---> backjoin
+
+menustate ---> ctilistate : Luo uusi tili -nappi.
+ctilistate ---> ctilistate
+ctilistate ---> backjoin
+menustate ---> dtilistate : Poista tili -nappi.
+dtilistate ---> dtilistate
+dtilistate ---> backjoin
+menustate ---> etilistate : Muokkaa tilin tietoja -nappi.
+etilistate ---> etilistate
+etilistate ---> backjoin
+menustate ---> stilistate : Hae tilin tiedot -nappi.
+stilistate ---> stilistate
+stilistate ---> backjoin
+
+menustate ---> ckorttistate : Luo uusi kortti -nappi.
+ckorttistate ---> ckorttistate
+ckorttistate ---> backjoin
+menustate ---> dkorttistate : Poista kortti -nappi.
+dkorttistate ---> dkorttistate
+dkorttistate ---> backjoin
+menustate ---> ekorttistate : Muokkaa kortin tietoja -nappi.
+ekorttistate ---> ekorttistate
+ekorttistate ---> backjoin
+menustate ---> skorttistate : Hae kortin tiedot -nappi.
+skorttistate ---> skorttistate
+skorttistate ---> backjoin
+
+backjoin ---> menustate : Takaisin -nappi.
+@enduml

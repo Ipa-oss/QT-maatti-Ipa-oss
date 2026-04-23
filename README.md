@@ -33,11 +33,15 @@ Tämä github repositorio sisältää keväällä 2026 tehtyyn pankkiautomaattip
 
 ### Rakenne
 
-- Qt-käyttöliittymä on Qt:n Designer työkalulla tehty. Käyttöliittymä periytyy aina edellisestä näkymästä, jotta UI pysyisi yhden ikkunan sisällä, kuten pankkiautomaateissa yleisesti on tapana.
-- Käyttöliittymässä tieto syötetään nappien avulla. Tämä mahdollistaa helppokäyttöisen käyttöliittymän kosketusnäytöllisille pankkiautomaateille ja nappipohjainen käyttöliittymä myös vähentää SQL-injektioriskejä.
-- Sovelluksen logiikka toimii pääosin käyttöliittymän sisällä. Käyttöliittymä tulkitsee Qt-puolen REST API:n välittämät virheilmoitukset ja kutsuu sen yleisiä funktioita tietyssä järjestyksessä. Toisin sanoen erilaiset logiikkapolut, kuten rahan nosto, on tehty käyttöliittymään eikä Qt-puolen REST API:in.
-- Käyttöliittymässä on käytössä ajastimia. Pin-näkymässä on käytössä kymmenen sekunnin ajastin ja muissa näkymissä on käytössä kolmenkymmenen sekunnin ajastin. Kun ajastimesta loppuu aika, käyttäjän pitää syöttää kortti uudestaan laitteeseen.
-- Käyttöliittymä kutsuu sovelluksen muita osia pointterien avulla.
+Qt-käyttöliittymä on Qt:n Designer työkalulla tehty. Käyttöliittymä periytyy aina edellisestä näkymästä, jotta UI pysyisi yhden ikkunan sisällä, kuten pankkiautomaateissa yleisesti on tapana.
+
+Käyttöliittymässä tieto syötetään nappien avulla. Tämä mahdollistaa helppokäyttöisen käyttöliittymän kosketusnäytöllisille pankkiautomaateille ja nappipohjainen käyttöliittymä myös vähentää SQL-injektioriskejä.
+
+Sovelluksen logiikka toimii pääosin käyttöliittymän sisällä. Käyttöliittymä tulkitsee Qt-puolen REST API:n välittämät virheilmoitukset ja kutsuu sen yleisiä funktioita tietyssä järjestyksessä. Toisin sanoen erilaiset logiikkapolut, kuten rahan nosto, on tehty käyttöliittymään eikä Qt-puolen REST API:in.
+
+Käyttöliittymässä on käytössä ajastimia. Pin-näkymässä on käytössä kymmenen sekunnin ajastin ja muissa näkymissä on käytössä kolmenkymmenen sekunnin ajastin. Kun ajastimesta loppuu aika, käyttäjän pitää syöttää kortti uudestaan laitteeseen.
+
+Käyttöliittymä kutsuu sovelluksen muita osia pointterien avulla.
 
 ## express.js backend (Vastuuhenkilö: Daniel Nylander)
 

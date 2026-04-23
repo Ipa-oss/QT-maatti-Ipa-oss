@@ -28,29 +28,4 @@ frame Pankkiautomaatti {
 	sisään -- RFIDK
 	sisään -- RFIDL
 }
-frame "Henkilökunnan sovellus" {
-	actor Admin as "Käyttäjä"
-	actor AdminPankki as "<<Järjestelmä>>\nPankki"
-	actor ARFIDK as "RFID-Kortti"
-	actor ARFIDL as "RFID-Lukulaite"
-	usecase kortti as "Korttien hallinta"
-	usecase tili as "Tilien hallinta"
-	usecase käyttäjä as "Käyttäjien hallinta"
-	usecase adminsisään as "Kirjaudu sisään"
-	usecase adminulos as "Kirjaudu ulos"
-	Admin -- kortti
-	Admin -- tili
-	Admin -- käyttäjä
-	Admin -- adminulos
-	adminulos ..> adminsisään : "<<include>>"
-	tili ..> adminsisään : "<<include>>"
-	käyttäjä ..> adminsisään : "<<include>>"
-	kortti ..> adminsisään : "<<include>>"
-	AdminPankki -- kortti
-	AdminPankki -- tili
-	AdminPankki -- käyttäjä
-	AdminPankki -- adminulos
-	ARFIDK -- kortti
-	ARFIDL -- kortti
-}
 @enduml

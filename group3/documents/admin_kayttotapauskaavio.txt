@@ -1,0 +1,81 @@
+@startuml
+frame "Henkilökunnan sovellus" {
+	actor Admin as "Käyttäjä"
+	actor AdminPankki as "<<Järjestelmä>>\nPankki"
+	actor ARFIDK as "RFID-Kortti"
+	actor ARFIDL as "RFID-Lukulaite"
+	usecase ckortti as "Kortin luominen"
+	usecase dkortti as "Kortin poistaminen"
+	usecase ekortti as "Kortin muokkaaminen"
+	usecase skortti as "Kortin liittäminen tiliin"
+	usecase ctili as "Tilin luominen"
+	usecase dtili as "Tilin poistaminen"
+	usecase etili as "Tilin muokkaaminen"
+	usecase stili as "Tilitietojen hakeminen"
+	usecase casiakas as "Asiakkaan luominen"
+	usecase dasiakas as "Asiakkaan poistaminen"
+	usecase easiakas as "Asiakkaan muokkaaminen"
+	usecase sasiakas as "Asiakkaan tietojen hakeminen"
+	usecase cadmin as "Admin-käyttäjän luominen"
+	usecase dadmin as "Admin-käyttäjän poistaminen"
+	usecase cpass as "Admin-käyttäjän salasanan vaihtaminen"
+	usecase adminsisään as "Kirjaudu sisään"
+	usecase adminulos as "Kirjaudu ulos"
+	Admin --- ckortti
+	Admin --- dkortti
+	Admin --- ekortti
+	Admin --- skortti
+	Admin --- ctili
+	Admin --- dtili
+	Admin --- etili
+	Admin --- stili
+	Admin --- casiakas
+	Admin --- dasiakas
+	Admin --- easiakas
+	Admin --- sasiakas
+	Admin --- cadmin
+	Admin --- dadmin
+	Admin --- cpass
+	Admin --- adminulos
+	adminulos ...> adminsisään : "<<include>>"
+	ckortti ...> adminsisään : "<<include>>"
+	dkortti ...> adminsisään : "<<include>>"
+	ekortti ...> adminsisään : "<<include>>"
+	skortti ...> adminsisään : "<<include>>"
+	ctili ...> adminsisään : "<<include>>"
+	dtili ...> adminsisään : "<<include>>"
+	etili ...> adminsisään : "<<include>>"
+	stili ...> adminsisään : "<<include>>"
+	casiakas ...> adminsisään : "<<include>>"
+	dasiakas ...> adminsisään : "<<include>>"
+	easiakas ...> adminsisään : "<<include>>"
+	sasiakas ...> adminsisään : "<<include>>"
+	cadmin ...> adminsisään : "<<include>>"
+	dadmin ...> adminsisään : "<<include>>"
+	cpass ...> adminsisään : "<<include>>"
+	AdminPankki --- ckortti
+	AdminPankki --- dkortti
+	AdminPankki --- ekortti
+	AdminPankki --- skortti
+	AdminPankki --- ctili
+	AdminPankki --- dtili
+	AdminPankki --- etili
+	AdminPankki --- stili
+	AdminPankki --- casiakas
+	AdminPankki --- dasiakas
+	AdminPankki --- easiakas
+	AdminPankki --- sasiakas
+	AdminPankki --- cadmin
+	AdminPankki --- dadmin
+	AdminPankki --- cpass
+	AdminPankki --- adminulos
+	ARFIDK --- ckortti
+	ARFIDK --- dkortti
+	ARFIDK --- ekortti
+	ARFIDK --- skortti
+	ARFIDL --- ckortti
+	ARFIDL --- dkortti
+	ARFIDL --- ekortti
+	ARFIDL --- skortti
+}
+@enduml

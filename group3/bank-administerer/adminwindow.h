@@ -2,6 +2,7 @@
 #define ADMINWINDOW_H
 
 #include <QWidget>
+#include "restapi.h"
 
 namespace Ui {
 class adminwindow;
@@ -16,9 +17,14 @@ public:
     ~adminwindow();
 public slots:
     void setupAdmin(QString, QString);
+    void lisaaAdminButtonHandler();
+    void poistaAdminButtonHandler();
+    void vaihdaSalasanaButtonHandler();
+    void takasinButtonHandler();
 private:
     Ui::adminwindow *ui;
     QString token = "";
+    RestApi *pRestApi;
 };
 
 #endif // ADMINWINDOW_H

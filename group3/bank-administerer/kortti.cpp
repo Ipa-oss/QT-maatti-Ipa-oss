@@ -100,6 +100,9 @@ void Kortti::kortiButtonHandler()
     else if (secCode == ""){
         ui->ylaLabel->setText("Anna secCode.");
     }
+    else if (idAsiakas <= 0){
+        ui->ylaLabel->setText("Valitse asiakas.");
+    }
     else{
         pRestApi->createKortti(card, idAsiakas, secCode, tiliNumero, pin, token);
         ui->ylaLabel->setText("Kortti luotu.");
@@ -138,7 +141,15 @@ void Kortti::paivitaPinButtonHandler()
 void Kortti::asiakasIdButtonHandler()
 {
     QString id = ui->asiakasId->text();
+    if(id == ""){
+        ui->ylaLabel->setText("Anna asiakasId.");
+        return;
+    }
     idAsiakas = id.toInt();
+    if(idAsiakas <= 0){
+        ui->ylaLabel->setText("Kelvoton asiakasId.");
+        return;
+    }
     QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
     for (int i = 0; i < tilit.size(); i++){
         ui->comboBox->addItem(tilit.at(i));

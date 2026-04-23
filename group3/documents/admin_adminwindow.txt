@@ -1,0 +1,17 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "adminwindow" as Class1 {
+	-- Fields --
+	- ui: *Ui::adminwindow
+	- pRestApi: *RestApi
+	- token: QString = ""
+	-- Methods and slots --
+	+ explicit adminwindow(parent: *QWidget = nullptr)
+	~ adminwindow()
+	+ setupAdmin(QString,QString): void
+	+ lisaaAdminButtonHandler(): void
+	+ poistaAdminButtonHandler(): void
+	+ vaihdaSalasanaButtonHandler(): void
+	+ takasinButtonHandler(): void
+}
+@enduml

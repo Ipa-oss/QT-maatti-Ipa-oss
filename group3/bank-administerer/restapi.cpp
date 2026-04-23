@@ -147,43 +147,6 @@ QString RestApi::changeAdminPass(int id, QString password, QString token)
     return returnValue;
 }
 
-/*QString RestApi::getAdminById(int id, QString token)
-{
-    site_url = "http://localhost:3000/api/admin/";
-    site_url += QString::number(id);
-    QNetworkRequest request(site_url);
-    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
-    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
-    request.setHeaders(headers);
-
-    QNetworkReply *reply = manager->get(request);
-    QEventLoop loop;
-    QString returnValue;
-    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
-        // Tarkistetaan verkkovirheet
-        if (reply->error() != QNetworkReply::NoError) {
-            qWarning() << "Network error:" << reply->errorString();
-            reply->deleteLater();
-            loop.quit();
-            return;
-        }
-        QByteArray response_data = reply->readAll();
-        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
-        QJsonObject json_object = json_doc.object();
-
-        returnValue = json_object["username"].toString();
-        returnValue.append(" ");
-        returnValue.append(json_object["password"].toString());
-
-        reply->deleteLater();
-
-        loop.quit();
-    });
-
-    loop.exec();
-    return returnValue;
-}*/
-
 QString RestApi::getAdminIdByName(QString username, QString token)
 {
     site_url = "http://localhost:3000/api/admin/id/";
@@ -493,6 +456,60 @@ QStringList RestApi::getTiliByAsiakasId(int asiakasId, QString token)
         QJsonArray json_array = json_doc.array();
         for (int i = 0; i < json_array.size(); i++ ){
             returnValue.append(QString::number(json_array.at(i)["Tilinumero"].toInt()));
+        }
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
+    return returnValue;
+}
+
+QStringList RestApi::getTiliTiedotByAsiakasId(int asiakasId, QString token)
+{
+    site_url = "http://localhost:3000/api/tilit/asiakas/";
+    site_url += QString::number(asiakasId);
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+
+    QNetworkReply *reply = manager->get(request);
+    QEventLoop loop;
+    QStringList returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonArray json_array = json_doc.array();
+
+        for (int i = 0; i < json_array.size(); i++ ){
+            QString tili;
+            if (json_array.at(i)["Luottoraja"].isNull()){
+                tili ="Dedit tili: ";
+            }
+            else{
+                tili = "Credit tili: ";
+            }
+            tili.append(QString::number(json_array.at(i)["Tilinumero"].toInt()));
+            tili.append(" ");
+            if (json_array.at(i)["Luottoraja"].isNull()){
+                tili.append("Saldo ");
+                tili.append(QString::number(json_array.at(i)["Saldo"].toInt()));
+            }
+            else{
+                tili.append("Luottoraja ");
+                tili.append(QString::number(json_array.at(i)["Luottoraja"].toInt()));
+
+            }
+            returnValue.append(tili);
         }
         reply->deleteLater();
 

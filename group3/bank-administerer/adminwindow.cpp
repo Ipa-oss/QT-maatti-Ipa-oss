@@ -50,7 +50,15 @@ void adminwindow::lisaaAdminButtonHandler()
 {
     QString nimi = ui->kayttajanimi->text();
     QString password = ui->password->text();
-    pRestApi->createAdmin(nimi,password);
+    if(nimi == ""){
+
+    }
+    else if(password == ""){
+
+    }
+    else{
+        pRestApi->createAdmin(nimi,password);
+    }
 }
 
 void adminwindow::poistaAdminButtonHandler()
@@ -67,7 +75,12 @@ void adminwindow::vaihdaSalasanaButtonHandler()
     QString id = pRestApi->getAdminIdByName(nimi,token);
     int intId = id.toInt();
     QString password = ui->vaihsalasana->text();
-    pRestApi->changeAdminPass(intId,password,token);
+    if(password == ""){
+
+    }
+    else{
+        pRestApi->changeAdminPass(intId,password,token);
+    }
 }
 
 void adminwindow::takasinButtonHandler()

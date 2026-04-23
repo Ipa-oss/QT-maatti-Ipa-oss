@@ -21,7 +21,7 @@ const kortti = {
                         }
                         callback(null, { idKortti: result.insertId, ...korttiData });
                     }
-                )
+                );
             }
         );
     },
@@ -49,7 +49,6 @@ const kortti = {
                 if (err) return callback(err);
                 callback(null, isMatch);
             });
-
         });
     },
     /* checkPin body esim:

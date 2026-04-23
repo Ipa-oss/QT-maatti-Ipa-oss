@@ -21,6 +21,12 @@ const Asiakas = {
     },
     createAsiakas: (asiakasData, callback) => {
         const { etunimi, sukunimi, osoite, puhelinnumero } = asiakasData;
+        if (etunimi === ""  ||
+            sukunimi === "" ||
+            osoite === ""   ||
+            puhelinnumero === "") {
+                return callback(err);
+            }
         db.query('INSERT INTO asiakas (Etunimi, Sukunimi, Osoite, Puhelinnumero) VALUES (?, ?, ?, ?)', 
             [etunimi, sukunimi, osoite, puhelinnumero], (err, result) => {
                 if (err) return callback(err);

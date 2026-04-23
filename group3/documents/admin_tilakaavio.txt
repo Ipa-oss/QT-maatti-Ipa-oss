@@ -23,52 +23,51 @@ idlestate ---> menustate : Käyttäjänimi ja salasana oikein.
 idlestate ---> idlestate : Käyttäjänimi tai salasana väärin.
 menustate ---> idlestate : Kirjaudu ulos -nappi.
 
-menustate ---> cpassstate : Vaihda salasana -nappi.
-cpassstate ---> cpassstate : Väärä käyttäjänimi.
-cpassstate ---> backjoin
-menustate ---> cadminstate : Luo uusi admin-käyttäjä -nappi.
-cadminstate ---> cadminstate : Käyttäjä tai salasana tyhjä tai käyttäjä olemassa.
-cadminstate ---> backjoin
-menustate ---> dadminstate : Poista admin-käyttäjä -nappi.
-dadminstate ---> dadminstate : Käyttäjä ei ole olemassa.
-dadminstate ---> backjoin
+menustate --> cpassstate : Vaihda salasana -nappi.
+cpassstate --> cpassstate : Väärä käyttäjänimi.
+cpassstate --> backjoin
+menustate --> cadminstate : Luo uusi admin-käyttäjä -nappi.
+cadminstate --> cadminstate : Käyttäjä tai salasana tyhjä tai käyttäjä olemassa.
+cadminstate --> backjoin
+menustate --> dadminstate : Poista admin-käyttäjä -nappi.
+dadminstate --> dadminstate : Käyttäjä ei ole olemassa.
+dadminstate --> backjoin
 
 menustate ---> casiakasstate : Luo uusi asiakas -nappi.
-casiakasstate ---> casiakasstate : Joku kenttä tyhjä.
+casiakasstate ---> casiakasstate : Kenttä tyhjä.
 casiakasstate ---> backjoin
 menustate ---> dasiakasstate : Poista asiakas -nappi.
 dasiakasstate ---> dasiakasstate : Asiakas ei ole olemassa.
 dasiakasstate ---> backjoin
 menustate ---> easiakasstate : Muokkaa asiakkaan tietoja -nappi.
-easiakasstate ---> easiakasstate : Joku kenttä tyhjä.
+easiakasstate ---> easiakasstate : Kenttä tyhjä.
 easiakasstate ---> backjoin
 menustate ---> sasiakasstate : Hae asiakkaan tiedot -nappi.
 sasiakasstate ---> backjoin
 
-menustate ---> ctilistate : Luo uusi tili -nappi.
-ctilistate ---> ctilistate
-ctilistate ---> backjoin
-menustate ---> dtilistate : Poista tili -nappi.
-dtilistate ---> dtilistate
-dtilistate ---> backjoin
-menustate ---> etilistate : Muokkaa tilin tietoja -nappi.
-etilistate ---> etilistate
-etilistate ---> backjoin
-menustate ---> stilistate : Hae tilin tiedot -nappi.
-stilistate ---> stilistate
-stilistate ---> backjoin
+menustate --> ctilistate : Luo uusi tili -nappi.
+ctilistate --> ctilistate : AsiakasId tai saldo -kenttä tyhjä.
+ctilistate --> backjoin
+menustate --> dtilistate : Poista tili -nappi.
+dtilistate --> dtilistate : Kenttä tyhjä.
+dtilistate --> backjoin
+menustate --> etilistate : Muokkaa luottorajaa -nappi.
+etilistate --> etilistate : Kenttä tyhjä.
+etilistate --> backjoin
+menustate --> stilistate : Hae asiakkaan tilit -nappi.
+stilistate --> backjoin
 
 menustate ---> ckorttistate : Luo uusi kortti -nappi.
-ckorttistate ---> ckorttistate
+ckorttistate ---> ckorttistate : Kenttä tyhjä tai korttia ei luettu.
 ckorttistate ---> backjoin
 menustate ---> dkorttistate : Poista kortti -nappi.
-dkorttistate ---> dkorttistate
+dkorttistate ---> dkorttistate : Korttia ei luettu.
 dkorttistate ---> backjoin
 menustate ---> ekorttistate : Muokkaa kortin tietoja -nappi.
-ekorttistate ---> ekorttistate
+ekorttistate ---> ekorttistate : Kenttä tyhjä tai korttia ei luettu.
 ekorttistate ---> backjoin
-menustate ---> skorttistate : Hae kortin tiedot -nappi.
-skorttistate ---> skorttistate
+menustate ---> skorttistate : Liitä kortti tiliin -nappi.
+skorttistate ---> skorttistate : Kenttä tyhjä tai korttia ei luettu.
 skorttistate ---> backjoin
 
 backjoin ---> menustate : Takaisin -nappi.

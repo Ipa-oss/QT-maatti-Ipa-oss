@@ -10,7 +10,7 @@ frame "Henkilökunnan sovellus" {
 	usecase skortti as "Kortin liittäminen tiliin"
 	usecase ctili as "Tilin luominen"
 	usecase dtili as "Tilin poistaminen"
-	usecase etili as "Tilin muokkaaminen"
+	usecase etili as "Luottorajan muokkaaminen"
 	usecase stili as "Tilitietojen hakeminen"
 	usecase casiakas as "Asiakkaan luominen"
 	usecase dasiakas as "Asiakkaan poistaminen"

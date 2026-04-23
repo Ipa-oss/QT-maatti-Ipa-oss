@@ -84,6 +84,8 @@ Tarvittu verkko-osoite tulee REST API:n kautta. Niitä käyttäen valitsemme, mi
 Token on lisätty jokaiseen funktioon, jotka tarvitsevat sitä käyttämään WellKnownHeaderistä "Authorization" headeria. Tämä header on täysin sama, kuin esimerkiksi Postmanin bearer auth header.
 
 ## Henkilökunnan sovellus
+![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/Admin_Menunakyma.png "Adminsovelluksen menu")
+
 Bank-Administerer on pankin henkilökunnan käyttöön suunniteltu hallintosovellus. Sovelluksen avulla pankin työntekijät voivat hallita asiakkaiden henkilö-, tili- ja korttitietoja.
 
 Sovellus on rakennettu C++:lla käyttäen Qt-kehystä ja se kommunikoi REST API:n kautta MySQL tietokannan kanssa.

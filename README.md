@@ -31,6 +31,18 @@ Tämä github repositorio sisältää keväällä 2026 tehtyyn pankkiautomaattip
 
 ![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/Paakayttoliittyma.png "Pankkiautomaatin pääkäyttöliittymä")
 
+### Rakenne
+
+Qt-käyttöliittymä on Qt:n Designer työkalulla tehty. Käyttöliittymä periytyy aina edellisestä näkymästä, jotta UI pysyisi yhden ikkunan sisällä, kuten pankkiautomaateissa yleisesti on tapana.
+
+Käyttöliittymässä tieto syötetään nappien avulla. Tämä mahdollistaa helppokäyttöisen käyttöliittymän kosketusnäytöllisille pankkiautomaateille ja nappipohjainen käyttöliittymä myös vähentää SQL-injektioriskejä.
+
+Sovelluksen logiikka toimii pääosin käyttöliittymän sisällä. Käyttöliittymä tulkitsee Qt-puolen REST API:n välittämät virheilmoitukset ja kutsuu sen yleisiä funktioita tietyssä järjestyksessä. Toisin sanoen erilaiset logiikkapolut, kuten rahan nosto, on tehty käyttöliittymään eikä Qt-puolen REST API:in.
+
+Käyttöliittymässä on käytössä ajastimia. Pin-näkymässä on käytössä kymmenen sekunnin ajastin ja muissa näkymissä on käytössä kolmenkymmenen sekunnin ajastin. Kun ajastimesta loppuu aika, käyttäjän pitää syöttää kortti uudestaan laitteeseen.
+
+Käyttöliittymä kutsuu sovelluksen muita osia pointterien avulla.
+
 ## express.js backend (Vastuuhenkilö: Daniel Nylander)
 
 Backend yhdistää Qt-sovelluksen MySQL-tietokantaan Express.js:llä rakennetun REST API:n välityksellä. REST API käsittelee Qt-sovelluksista tulevat pyynnöt, reitittää ne oikeille tietokantatapahtumille ja palauttaa vastaukset sovellukseen. API hallitsee käyttäjätodennusta ja valtuutusta, turvaa arkaluonteiset tiedot, kuten PIN-koodit ja salasanat, salaamalla ne ennen tietokantaan tallentamista, sekä ylläpitää JWT-pohjaisia web-tokeneita istuntojen hallintaa varten.

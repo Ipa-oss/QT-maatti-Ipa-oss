@@ -1,0 +1,17 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "Menu" as Class1 {
+	-- Fields --
+	- ui: *Ui::Menu
+	- pKortti: *Kortti = nullptr
+	- pTili: *tili = nullptr
+	- pAsiakas: *Asiakas = nullptr
+	- pAdmin: *adminwindow = nullptr
+	- menuToken: QString = ""
+	-- Methods and slots --
+	+ explicit Menu(parent: *QWidget = nullptr)
+	~ Menu()
+	+ setToken(QString): void
+	- menuButtonHandler(): void	
+}
+@enduml

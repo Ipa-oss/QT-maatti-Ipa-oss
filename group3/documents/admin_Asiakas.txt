@@ -1,0 +1,15 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "Asiakas" as Class1 {
+	-- Fields --
+	- ui: *Ui::Asiakas
+	- pRestAPI: *RestApi = nullptr
+	- token: QString = ""
+	-- Methods and slots --
+	+ explicit Asiakas(parent: *QWidget = nullptr)
+	~ Asiakas()
+	+ setupAsiakas(QString,QString): void
+	- asiakasButtonHandler(): void
+	- asiakasInfoHandler(): void
+}
+@enduml

@@ -31,6 +31,8 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
+    delete pRestAPI;
+    pRestAPI = nullptr;
     delete ui;
 }
 

@@ -17,6 +17,8 @@ tili::tili(QWidget *parent)
 
 tili::~tili()
 {
+    delete pRestApi;
+    pRestApi = nullptr;
     delete ui;
 }
 

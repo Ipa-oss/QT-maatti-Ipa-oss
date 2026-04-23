@@ -30,10 +30,35 @@ void Kortti::setupKortti(QString recievedToken,QString operation)
     token=recievedToken;
     if(operation == "cCard"){
         this->setWindowTitle("Luo uusi kortti");
+        ui->kortinLukitus->hide();
+        ui->pinPaivitys->hide();
+        ui->poistaKortti->hide();
     }else if(operation == "dCard"){
         this->setWindowTitle("Poista kortti");
+        ui->label_4->hide(); //AsiakasId label
+        ui->asiakasId->hide(); //lineEdit
+        ui->asiakas->hide(); //asiakas nappi
+        ui->label->hide(); //valitse tili label
+        ui->comboBox->hide();
+        ui->pinLineEdit->hide();
+        ui->label_2->hide(); //pin label
+        ui->label_3->hide(); //secCode label
+        ui->secCodeLineEdit->hide();
+        ui->lisaaKortti->hide();
+        ui->kortinLukitus->hide();
+        ui->pinPaivitys->hide();
     }else if(operation == "eCard"){
         this->setWindowTitle("Muokkaa kortin tietoja");
+        ui->ylaLabel->setText("Muokkaa kortin tietoja");
+        ui->label_4->hide(); //AsiakasId label
+        ui->asiakasId->hide(); //lineEdit
+        ui->asiakas->hide(); //asiakas nappi
+        ui->label->hide(); //valitse tili label
+        ui->comboBox->hide();
+        ui->label_3->hide(); //secCode label
+        ui->secCodeLineEdit->hide();
+        ui->lisaaKortti->hide();
+        ui->poistaKortti->hide();
     }else if(operation == "sCard"){
         this->setWindowTitle("Etsi kortti");
     }

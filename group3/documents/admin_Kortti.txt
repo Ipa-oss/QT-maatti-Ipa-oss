@@ -1,0 +1,24 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "Kortti" as Class1 {
+	-- Fields --
+	- ui: *Ui::Kortti
+	- pKortinlukija: *Kortinlukija
+	- card: QString
+	- pRestApi: *RestApi
+	- idAsiakas: int
+	- token: QString = ""
+	-- Methods and slots --
+	+ explicit Kortti(parent: *QWidget = nullptr)
+	~ Kortti()
+	+ setupKortti(QString,QString): void
+	+ handleCardNumber(QByteArray): void
+	- kortiButtonHandler(): void
+	- takasinButtonHandler(): void
+	- poistaKorttiButtonHandler(): void
+	- poistaLukitusButtonHandler(): void
+	- paivitaPinButtonHandler(): void
+	- asiakasIdButtonHandler(): void
+	- liitaKorttiButtonHandler(): void
+}
+@enduml

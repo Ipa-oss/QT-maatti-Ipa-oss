@@ -1,0 +1,75 @@
+@startuml
+node "Bank-Administerer" {
+	[MainWindow.cpp] as maincomp
+	[Menu.cpp] as menucomp
+	[Kortti.cpp] as kortticomp
+	[tili.cpp] as tilicomp
+	[Asiakas.cpp] as asiakascomp
+	[adminwindow.cpp] as admincomp
+	[Kortinlukija.cpp] as lukijacomp
+	[RestApi.cpp] as restapicomp
+	interface " " as restapidot
+	interface " " as korttidot
+	interface " " as tilidot
+	interface " " as asiakasdot
+	interface " " as admindot
+	interface " " as lukijadot
+	interface " " as menudot
+}
+node "REST API" {
+	[api.js] as routescomp 
+	[asiakasController.js] as asiakascontrolcomp
+	[korttiController.js] as kortticontrolcomp
+	[tilitController.js] as tilitcontrolcomp
+	[adminController.js] as admincontrolcomp
+	[Asiakas.js] as asiakasmodelcomp
+	[kortti.js] as korttimodelcomp
+	[tilit.js] as tilitmodelcomp
+	[admin.js] as adminmodelcomp
+	[authMiddleware.js] as middlewarecomp
+	[db.js] as dbconnectcomp
+}
+database "MySQL" as db {
+	[tilit]
+	[kortti]
+	[asiakas]
+	[tilitapahtumat]
+	[kortti_tilit]
+	[admin]
+}
+dbconnectcomp .> db
+asiakasmodelcomp ..> dbconnectcomp
+korttimodelcomp ..> dbconnectcomp
+tilitmodelcomp ..> dbconnectcomp
+adminmodelcomp ..> dbconnectcomp
+asiakascontrolcomp ..> asiakasmodelcomp
+kortticontrolcomp ..> korttimodelcomp
+tilitcontrolcomp ..> tilitmodelcomp
+admincontrolcomp ..> adminmodelcomp
+middlewarecomp ..> asiakascontrolcomp
+middlewarecomp ..> kortticontrolcomp
+middlewarecomp ..> tilitcontrolcomp
+middlewarecomp ..> admincontrolcomp
+routescomp ..> middlewarecomp
+
+restapicomp .> routescomp
+restapidot -- restapicomp
+korttidot -- kortticomp
+tilidot -- tilicomp
+asiakasdot -- asiakascomp
+admindot -- admincomp
+lukijadot -- lukijacomp
+menudot -- menucomp
+kortticomp --( restapidot
+kortticomp --( lukijadot
+tilicomp --( restapidot
+asiakascomp --( restapidot
+admincomp --( restapidot
+menucomp --( korttidot
+menucomp --( tilidot
+menucomp --( asiakasdot
+menucomp --( admindot
+maincomp --( menudot
+maincomp --( restapidot
+@enduml
+

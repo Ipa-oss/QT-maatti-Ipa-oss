@@ -1,0 +1,19 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "tili" as Class1 {
+	-- Fields --
+	- ui: *Ui::tili
+	- pRestApi: *RestApi
+	- idAsiakas: int
+	- token: QString = ""
+	-- Methods and slots --
+	+ explicit tili(parent: *QWidget = nullptr)
+	~ tili()
+	+ setupTili(QString,QString): void
+	- lisaaTiliButtonHandler(): void
+	- takasinButtonHandler(): void
+	- poistaTiliButtonHandler(): void
+	- paivitaLuottoButtonHandler(): void
+	- asiakasIdButtonHandler(): void
+}
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+skinparam classAttributeIconSize 0
+class "MainWindow" as Class1 {
+	-- Fields --
+	- ui: *Ui::MainWindow
+	- pRestAPI: *RestApi = nullptr
+	- pMenu: *Menu = nullptr
+	-- Methods and slots --
+	+ MainWindow(parent: *QWidget = nullptr)
+	~ MainWindow()
+	- void mainWindowLogin()
+}
+@enduml

@@ -15,6 +15,8 @@ adminwindow::adminwindow(QWidget *parent)
 
 adminwindow::~adminwindow()
 {
+    delete pRestApi;
+    pRestApi = nullptr;
     delete ui;
 }
 

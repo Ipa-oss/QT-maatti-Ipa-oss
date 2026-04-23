@@ -25,18 +25,60 @@ void tili::setupTili(QString recievedToken,QString operation)
     token=recievedToken;
     if(operation == "cAccount"){
         this->setWindowTitle("Luo uusi tili");
-        ui->poistaTili->hide();
+        ui->idAsiakas->hide();
+        ui->idAsiakasLabel->hide();
+        ui->asiakas->hide(); //asiakas nappi
+        //ui->saldoLabel->hide();
+        //ui->saldo->hide();
+        //ui->luottorajaLabel->hide();
+        //ui->luotto->hide();
         ui->poistoLabel->hide();
         ui->comboBox->hide();
-        ui->paivitaLuotto->hide();
+        ui->luottotiliLabel->hide();
         ui->comboBoxLuotto->hide();
         ui->nLuottorajaLabel->hide();
-        ui->luottotiliLabel->hide();
         ui->uusiLuotto->hide();
+        //ui->lisaaTili->hide();
+        ui->poistaTili->hide();
+        ui->paivitaLuotto->hide();
     }else if(operation == "dAccount"){
         this->setWindowTitle("Poista tili");
+        ui->ylaLabel->setText("Poista tili");
+        //ui->idAsiakas->hide();
+        //ui->idAsiakasLabel->hide();
+        //ui->asiakas->hide(); //asiakas nappi
+        ui->saldoLabel->hide();
+        ui->saldo->hide();
+        ui->luottorajaLabel->hide();
+        ui->luotto->hide();
+        //ui->poistoLabel->hide();
+        //ui->comboBox->hide();
+        ui->luottotiliLabel->hide();
+        ui->comboBoxLuotto->hide();
+        ui->nLuottorajaLabel->hide();
+        ui->uusiLuotto->hide();
+        ui->lisaaTili->hide();
+        //ui->poistaTili->hide();
+        ui->paivitaLuotto->hide();
     }else if(operation == "eAccount"){
         this->setWindowTitle("Muokkaa tilin tietoja");
+        ui->ylaLabel->setText("Muokkaa tilin tietoja");
+        //ui->idAsiakas->hide();
+        //ui->idAsiakasLabel->hide();
+        //ui->asiakas->hide(); //asiakas nappi
+        ui->saldoLabel->hide();
+        ui->saldo->hide();
+        ui->luottorajaLabel->hide();
+        ui->luotto->hide();
+        ui->poistoLabel->hide();
+        ui->comboBox->hide();
+        //ui->luottotiliLabel->hide();
+        //ui->comboBoxLuotto->hide();
+        //ui->nLuottorajaLabel->hide();
+        //ui->uusiLuotto->hide();
+        ui->lisaaTili->hide();
+        ui->poistaTili->hide();
+        //ui->paivitaLuotto->hide();
     }else if(operation == "sAccount"){
         this->setWindowTitle("Etsi tili");
     }
@@ -48,8 +90,8 @@ void tili::lisaaTiliButtonHandler()
     int intLuotto = luotto.toInt();
     QString saldo = ui->saldo->text();
     int intSaldo = saldo.toInt();
-    qDebug()<< "luotto: " << intLuotto;
-    qDebug()<< "saldo: " << intSaldo;
+    QString id = ui->idAsiakasLabel->text();
+    idAsiakas = id.toInt();
     if(luotto == ""){
         if (saldo == "" || intSaldo < 0){
             ui->ylaLabel->setText("Saldo ei voi olla tyhjä.");

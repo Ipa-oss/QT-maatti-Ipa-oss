@@ -14,9 +14,11 @@ class Asiakas : public QWidget
 public:
     explicit Asiakas(QWidget *parent = nullptr);
     ~Asiakas();
-
+public slots:
+    void setupAsiakas(QString,QString);
 private:
     Ui::Asiakas *ui;
+    QString token = "";
 };
 
 #endif // ASIAKAS_H

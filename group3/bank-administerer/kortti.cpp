@@ -25,9 +25,18 @@ Kortti::~Kortti()
     delete ui;
 }
 
-void Kortti::setToken(QString recievedToken)
+void Kortti::setupKortti(QString recievedToken,QString operation)
 {
     token=recievedToken;
+    if(operation == "cCard"){
+        this->setWindowTitle("Luo uusi kortti");
+    }else if(operation == "dCard"){
+        this->setWindowTitle("Poista kortti");
+    }else if(operation == "eCard"){
+        this->setWindowTitle("Muokkaa kortin tietoja");
+    }else if(operation == "sCard"){
+        this->setWindowTitle("Etsi kortti");
+    }
 }
 
 void Kortti::handleCardNumber(QByteArray cardNumber)
@@ -60,7 +69,7 @@ void Kortti::kortiButtonHandler()
 
 void Kortti::takasinButtonHandler()
 {
-    this->hide();
+    delete this;
 }
 
 void Kortti::poistaKorttiButtonHandler()

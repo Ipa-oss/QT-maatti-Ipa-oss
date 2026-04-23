@@ -5,6 +5,7 @@
 #include "kortti.h"
 #include "tili.h"
 #include "asiakas.h"
+#include "adminwindow.h"
 
 namespace Ui {
 class Menu;
@@ -26,7 +27,8 @@ private:
     QString menuToken = "";
     Kortti *pKortti = nullptr;
     tili *pTili = nullptr;
-    AsiakasSearch *pAsiakasSearch = nullptr;
+    Asiakas *pAsiakas = nullptr;
+    adminwindow *pAdmin = nullptr;
 };
 
 #endif // MENU_H

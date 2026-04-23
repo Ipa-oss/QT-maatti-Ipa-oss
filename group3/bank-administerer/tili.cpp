@@ -33,6 +33,12 @@ void tili::setupTili(QString recievedToken,QString operation)
         ui->nLuottorajaLabel->hide();
         ui->luottotiliLabel->hide();
         ui->uusiLuotto->hide();
+    }else if(operation == "dAccount"){
+        this->setWindowTitle("Poista tili");
+    }else if(operation == "eAccount"){
+        this->setWindowTitle("Muokkaa tilin tietoja");
+    }else if(operation == "sAccount"){
+        this->setWindowTitle("Etsi tili");
     }
 }
 

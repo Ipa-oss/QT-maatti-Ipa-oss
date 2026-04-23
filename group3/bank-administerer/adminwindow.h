@@ -15,9 +15,10 @@ public:
     explicit adminwindow(QWidget *parent = nullptr);
     ~adminwindow();
 public slots:
-    QString setupAdmin(QString, QString);
+    void setupAdmin(QString, QString);
 private:
     Ui::adminwindow *ui;
+    QString token = "";
 };
 
 #endif // ADMINWINDOW_H

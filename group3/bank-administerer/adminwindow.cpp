@@ -13,7 +13,14 @@ adminwindow::~adminwindow()
     delete ui;
 }
 
-QString adminwindow::setupAdmin(QString token, QString button)
+void adminwindow::setupAdmin(QString recievedToken, QString button)
 {
-
+    token=recievedToken;
+    if(button == "dAdmin"){
+        this->setWindowTitle("Poista admin-tili");
+    }else if(button == "cAdmin"){
+        this->setWindowTitle("Luo uusi admin-tili");
+    }else if(button == "changePass"){
+        this->setWindowTitle("Vaihda admin-tilin salasanaa");
+    }
 }

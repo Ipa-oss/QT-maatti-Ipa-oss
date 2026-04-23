@@ -27,6 +27,7 @@ private slots:
     void poistaLukitusButtonHandler();
     void paivitaPinButtonHandler();
     void asiakasIdButtonHandler();
+    void liitaKorttiButtonHandler();
 private:
     Ui::Kortti *ui;
     Kortinlukija * pKortinlukija;

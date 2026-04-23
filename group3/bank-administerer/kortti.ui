@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>459</width>
-    <height>529</height>
+    <height>598</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -165,6 +165,18 @@
      </property>
      <property name="text">
       <string>Lisää kortti</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="liitaKortti">
+     <property name="font">
+      <font>
+       <pointsize>20</pointsize>
+      </font>
+     </property>
+     <property name="text">
+      <string>Liitä kortti tiliin</string>
      </property>
     </widget>
    </item>

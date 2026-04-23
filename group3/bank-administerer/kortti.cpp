@@ -17,6 +17,7 @@ Kortti::Kortti(QWidget *parent)
     connect(ui->kortinLukitus,&QPushButton::clicked,this,&Kortti::poistaLukitusButtonHandler);
     connect(ui->pinPaivitys,&QPushButton::clicked,this,&Kortti::paivitaPinButtonHandler);
     connect(ui->asiakas,&QPushButton::clicked,this,&Kortti::asiakasIdButtonHandler);
+    connect(ui->liitaKortti,&QPushButton::clicked,this,&Kortti::liitaKorttiButtonHandler);
     pRestApi = new RestApi();
 }
 
@@ -33,6 +34,7 @@ void Kortti::setupKortti(QString recievedToken,QString operation)
         ui->kortinLukitus->hide();
         ui->pinPaivitys->hide();
         ui->poistaKortti->hide();
+        ui->liitaKortti->hide();
     }else if(operation == "dCard"){
         this->setWindowTitle("Poista kortti");
         ui->label_4->hide(); //AsiakasId label
@@ -47,6 +49,7 @@ void Kortti::setupKortti(QString recievedToken,QString operation)
         ui->lisaaKortti->hide();
         ui->kortinLukitus->hide();
         ui->pinPaivitys->hide();
+        ui->liitaKortti->hide();
     }else if(operation == "eCard"){
         this->setWindowTitle("Muokkaa kortin tietoja");
         ui->ylaLabel->setText("Muokkaa kortin tietoja");
@@ -59,8 +62,18 @@ void Kortti::setupKortti(QString recievedToken,QString operation)
         ui->secCodeLineEdit->hide();
         ui->lisaaKortti->hide();
         ui->poistaKortti->hide();
+        ui->liitaKortti->hide();
     }else if(operation == "sCard"){
-        this->setWindowTitle("Etsi kortti");
+        this->setWindowTitle("Valitse tili johon kortti liitetään");
+        ui->ylaLabel->setText("Valitse tili johon kortti liitetään");
+        ui->pinLineEdit->hide();
+        ui->label_2->hide(); //pin label
+        ui->label_3->hide(); //secCode label
+        ui->secCodeLineEdit->hide();
+        ui->lisaaKortti->hide();
+        ui->poistaKortti->hide();
+        ui->pinPaivitys->hide();
+        ui->kortinLukitus->hide();
     }
 }
 
@@ -72,7 +85,6 @@ void Kortti::handleCardNumber(QByteArray cardNumber)
 
 void Kortti::kortiButtonHandler()
 {
-    qDebug()<< "Valittu tili: " << ui->comboBox->currentText();
     QString tili = ui->comboBox->currentText();
     int tiliNumero = tili.toInt();
     QString secCode = ui->secCodeLineEdit->text();
@@ -128,5 +140,21 @@ void Kortti::asiakasIdButtonHandler()
     QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
     for (int i = 0; i < tilit.size(); i++){
         ui->comboBox->addItem(tilit.at(i));
+    }
+}
+
+void Kortti::liitaKorttiButtonHandler()
+{
+    QString tili = ui->comboBox->currentText();
+    int tiliNumero = tili.toInt();
+    if(tili == ""){
+        ui->ylaLabel->setText("Valitse tili");
+    }
+    else if(card == ""){
+        ui->ylaLabel->setText("Lue kortti");
+    }
+    else{
+        pRestApi->linkKortti(card,tiliNumero,token);
+        ui->ylaLabel->setText("Kortti liitetty tiliin");
     }
 }

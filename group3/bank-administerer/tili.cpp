@@ -60,6 +60,19 @@ void tili::setupTili(QString recievedToken,QString operation)
         ui->poistaTili->hide();
     }else if(operation == "sAccount"){
         this->setWindowTitle("Etsi tili");
+        ui->ylaLabel->setText("Valitse asiakas");
+        ui->poistoLabel->setText("Katso tilit");
+        ui->saldoLabel->hide();
+        ui->saldo->hide();
+        ui->luottorajaLabel->hide();
+        ui->luotto->hide();
+        ui->lisaaTili->hide();
+        ui->poistaTili->hide();
+        ui->luottotiliLabel->hide();
+        ui->comboBoxLuotto->hide();
+        ui->nLuottorajaLabel->hide();
+        ui->uusiLuotto->hide();
+        ui->paivitaLuotto->hide();
     }
 }
 
@@ -135,7 +148,7 @@ void tili::asiakasIdButtonHandler()
 {
     QString id = ui->idAsiakas->text();
     idAsiakas = id.toInt();
-    QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
+    QStringList tilit = pRestApi->getTiliTiedotByAsiakasId(idAsiakas,token);
     QStringList luottoTilit = pRestApi->getLuottoTili(idAsiakas,token);
     qDebug() << tilit;
     ui->comboBox->addItem("Valitse tili.");

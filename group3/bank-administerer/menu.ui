@@ -64,7 +64,7 @@
         </font>
        </property>
        <property name="text">
-        <string>Hae tilin tiedot</string>
+        <string>Hae asiakkaan tilit</string>
        </property>
       </widget>
      </item>
@@ -76,7 +76,7 @@
         </font>
        </property>
        <property name="text">
-        <string>Muokkaa tilin tietoja</string>
+        <string>Muokkaa luottorajaa</string>
        </property>
       </widget>
      </item>

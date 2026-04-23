@@ -78,12 +78,20 @@ void tili::setupTili(QString recievedToken,QString operation)
 
 void tili::lisaaTiliButtonHandler()
 {
+    QString id = ui->idAsiakas->text();
+    if(id == ""){
+        ui->ylaLabel->setText("Anna asiakasId.");
+        return;
+    }
+    idAsiakas = id.toInt();
+    if(idAsiakas <= 0){
+        ui->ylaLabel->setText("Kelvoton asiakasId.");
+        return;
+    }
     QString luotto = ui->luotto->text();
     int intLuotto = luotto.toInt();
     QString saldo = ui->saldo->text();
     int intSaldo = saldo.toInt();
-    QString id = ui->idAsiakas->text();
-    idAsiakas = id.toInt();
     if(luotto == ""){
         if (saldo == "" || intSaldo < 0){
             ui->ylaLabel->setText("Saldo ei voi olla tyhjä.");
@@ -147,7 +155,15 @@ void tili::paivitaLuottoButtonHandler()
 void tili::asiakasIdButtonHandler()
 {
     QString id = ui->idAsiakas->text();
+    if(id == ""){
+        ui->ylaLabel->setText("Anna asiakasId.");
+        return;
+    }
     idAsiakas = id.toInt();
+    if(idAsiakas <= 0){
+        ui->ylaLabel->setText("Kelvoton asiakasId.");
+        return;
+    }
     QStringList tilit = pRestApi->getTiliTiedotByAsiakasId(idAsiakas,token);
     QStringList luottoTilit = pRestApi->getLuottoTili(idAsiakas,token);
     qDebug() << tilit;

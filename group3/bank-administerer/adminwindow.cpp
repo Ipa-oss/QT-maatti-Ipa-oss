@@ -25,6 +25,7 @@ void adminwindow::setupAdmin(QString recievedToken, QString button)
     token=recievedToken;
     if(button == "dAdmin"){
         this->setWindowTitle("Poista admin-tili");
+        ui->title->setText("Anna käyttäjänimi ja paina nappia.");
         ui->lisaaAdmin->hide();
         ui->vaihdaAdminSala->hide();
         ui->label_2->hide();
@@ -33,12 +34,14 @@ void adminwindow::setupAdmin(QString recievedToken, QString button)
         ui->vaihsalasana->hide();
     }else if(button == "cAdmin"){
         this->setWindowTitle("Luo uusi admin-tili");
+        ui->title->setText("Täytä kentät ja paina nappia.");
         ui->vaihdaAdminSala->hide();
         ui->poistaAdmin->hide();
         ui->label_3->hide();
         ui->vaihsalasana->hide();
     }else if(button == "changePass"){
         this->setWindowTitle("Vaihda admin-tilin salasanaa");
+        ui->title->setText("Täytä kentät ja paina nappia.");
         ui->lisaaAdmin->hide();
         ui->poistaAdmin->hide();
         ui->label_2->hide();
@@ -50,11 +53,8 @@ void adminwindow::lisaaAdminButtonHandler()
 {
     QString nimi = ui->kayttajanimi->text();
     QString password = ui->password->text();
-    if(nimi == ""){
-
-    }
-    else if(password == ""){
-
+    if(nimi == "" || password == ""){
+        ui->title->setText("Älä jätä kenttiä tyhjäksi.");
     }
     else{
         pRestApi->createAdmin(nimi,password);
@@ -66,7 +66,11 @@ void adminwindow::poistaAdminButtonHandler()
     QString nimi = ui->kayttajanimi->text();
     QString id = pRestApi->getAdminIdByName(nimi,token);
     int intId = id.toInt();
-    pRestApi->deleteAdmin(intId,token);
+    if(nimi == ""){
+        ui->title->setText("Anna käyttäjänimi.");
+    }else{
+        pRestApi->deleteAdmin(intId,token);
+    }
 }
 
 void adminwindow::vaihdaSalasanaButtonHandler()
@@ -75,8 +79,8 @@ void adminwindow::vaihdaSalasanaButtonHandler()
     QString id = pRestApi->getAdminIdByName(nimi,token);
     int intId = id.toInt();
     QString password = ui->vaihsalasana->text();
-    if(password == ""){
-
+    if(password == "" || nimi == ""){
+        ui->title->setText("Älä jätä kenttiä tyhjäksi.");
     }
     else{
         pRestApi->changeAdminPass(intId,password,token);

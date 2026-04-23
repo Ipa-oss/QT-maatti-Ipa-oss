@@ -116,14 +116,22 @@ void Kortti::takasinButtonHandler()
 
 void Kortti::poistaKorttiButtonHandler()
 {
-    pRestApi->deleteKortti(card, token);
-    ui->ylaLabel->setText("Kortti poistettu.");
+    if(card == ""){
+        ui->ylaLabel->setText("Lue kortti");
+    }else{
+        pRestApi->deleteKortti(card, token);
+        ui->ylaLabel->setText("Kortti poistettu.");
+    }
 }
 
 void Kortti::poistaLukitusButtonHandler()
 {
-    pRestApi->lockKortti(card, false);
-    ui->ylaLabel->setText("Kortti avattu");
+    if(card == ""){
+        ui->ylaLabel->setText("Lue kortti");
+    }else{
+        pRestApi->lockKortti(card, false);
+        ui->ylaLabel->setText("Kortti avattu");
+    }
 }
 
 void Kortti::paivitaPinButtonHandler()
@@ -131,6 +139,8 @@ void Kortti::paivitaPinButtonHandler()
     QString pin = ui->pinLineEdit->text();
     if(pin == ""){
         ui->ylaLabel->setText("Anna pin.");
+    }else if(card == ""){
+        ui->ylaLabel->setText("Lue kortti");
     }
     else{
         pRestApi->changePin(card, pin, token);
@@ -140,6 +150,7 @@ void Kortti::paivitaPinButtonHandler()
 
 void Kortti::asiakasIdButtonHandler()
 {
+    ui->comboBox->clear();
     QString id = ui->asiakasId->text();
     if(id == ""){
         ui->ylaLabel->setText("Anna asiakasId.");

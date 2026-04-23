@@ -156,6 +156,8 @@ void tili::paivitaLuottoButtonHandler()
 
 void tili::asiakasIdButtonHandler()
 {
+    ui->comboBox->clear();
+    ui->comboBoxLuotto->clear();
     QString id = ui->idAsiakas->text();
     if(id == ""){
         ui->ylaLabel->setText("Anna asiakasId.");

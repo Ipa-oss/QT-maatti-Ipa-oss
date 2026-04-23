@@ -218,6 +218,45 @@ QString RestApi::getAdminIdByName(QString username, QString token)
     return returnValue;
 }
 
+QString RestApi::asiakasById(int id, QString method, QString token)
+{
+    site_url = "http://localhost:3000/api/asiakkaat/";
+    site_url += QString::number(id);
+    QNetworkRequest request(site_url);
+    headers.append(QHttpHeaders::WellKnownHeader::ContentType, "application/json");
+    headers.append(QHttpHeaders::WellKnownHeader::Authorization, u"Bearer " + token.toUtf8());
+    request.setHeaders(headers);
+    QNetworkReply *reply = manager->get(request);
+
+    QEventLoop loop;
+    QString returnValue;
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, method, &returnValue, &loop]() {
+        // Tarkistetaan verkkovirheet
+        if (reply->error() != QNetworkReply::NoError) {
+            qWarning() << "Network error:" << reply->errorString();
+            reply->deleteLater();
+            loop.quit();
+            return;
+        }
+
+        QByteArray response_data = reply->readAll();
+        QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
+        QJsonObject json_object = json_doc.object();
+
+        if(method == "idAsiakas"){
+            returnValue = QString::number(json_object[method].toInt());
+        }else{
+            returnValue = json_object[method].toString();
+        }
+        reply->deleteLater();
+
+        loop.quit();
+    });
+
+    loop.exec();
+    return returnValue;
+}
+
 QString RestApi::createAsiakas(QString etunimi, QString sukunimi, QString osoite, QString puhelinnumero, QString token)
 {
     site_url = "http://localhost:3000/api/asiakkaat";
@@ -323,7 +362,7 @@ QString RestApi::editAsiakas(int id, QString etunimi, QString sukunimi, QString 
     return returnValue;
 }
 
-QString RestApi::asiakasByName(QString firstname, QString lastname, QString token) // You can leave firstname or lastname as "", only one must be filled.
+QString RestApi::asiakasIdByName(QString firstname, QString lastname, QString token, int iterator) // You can leave firstname or lastname as "", only one must be filled.
 {
     site_url = "http://localhost:3000/api/asiakkaat/search";
     QNetworkRequest request(site_url);
@@ -339,7 +378,7 @@ QString RestApi::asiakasByName(QString firstname, QString lastname, QString toke
     QNetworkReply *reply = manager->post(request, data);
     QEventLoop loop;
     QString returnValue;
-    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &loop]() {
+    QObject::connect(reply, &QNetworkReply::finished, [reply, this, &returnValue, &iterator, &loop]() {
         // Tarkistetaan verkkovirheet
         if (reply->error() != QNetworkReply::NoError) {
             qWarning() << "Network error:" << reply->errorString();
@@ -349,17 +388,9 @@ QString RestApi::asiakasByName(QString firstname, QString lastname, QString toke
         }
         QByteArray response_data = reply->readAll();
         QJsonDocument json_doc = QJsonDocument::fromJson(response_data);
-        QJsonObject json_object = json_doc.object();
+        QJsonArray json_array = json_doc.array();
 
-        returnValue = json_object["Etunimi"].toString();
-        returnValue.append(" ");
-        returnValue.append(json_object["Sukunimi"].toString());
-        returnValue.append(" ");
-        returnValue.append(json_object["Osoite"].toString());
-        returnValue.append(" ");
-        returnValue.append(json_object["Puhelinnumero"].toString());
-        returnValue.append(" ");
-        returnValue.append(QString::number(json_object["idAsiakas"].toInt()));
+        returnValue = (QString::number(json_array.at(iterator)["idAsiakas"].toInt()));
         reply->deleteLater();
 
         loop.quit();

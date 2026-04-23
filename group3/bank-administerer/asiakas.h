@@ -2,6 +2,7 @@
 #define ASIAKAS_H
 
 #include <QWidget>
+#include "restapi.h"
 
 namespace Ui {
 class Asiakas;
@@ -16,9 +17,13 @@ public:
     ~Asiakas();
 public slots:
     void setupAsiakas(QString,QString);
+private slots:
+    void asiakasButtonHandler();
+    void asiakasInfoHandler();
 private:
     Ui::Asiakas *ui;
     QString token = "";
+    RestApi *pRestAPI = nullptr;
 };
 
 #endif // ASIAKAS_H

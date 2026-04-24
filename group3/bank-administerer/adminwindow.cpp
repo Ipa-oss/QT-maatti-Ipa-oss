@@ -58,6 +58,7 @@ void adminwindow::lisaaAdminButtonHandler()
     }
     else{
         pRestApi->createAdmin(nimi,password);
+        ui->title->setText("Admin-käyttäjä luotu");
     }
 }
 
@@ -70,6 +71,7 @@ void adminwindow::poistaAdminButtonHandler()
         ui->title->setText("Anna käyttäjänimi.");
     }else{
         pRestApi->deleteAdmin(intId,token);
+        ui->title->setText("Admin-käyttäjä poistettu");
     }
 }
 
@@ -84,6 +86,7 @@ void adminwindow::vaihdaSalasanaButtonHandler()
     }
     else{
         pRestApi->changeAdminPass(intId,password,token);
+        ui->title->setText("Salasana vaihdettu");
     }
 }
 

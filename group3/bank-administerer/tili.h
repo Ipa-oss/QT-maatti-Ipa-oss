@@ -28,6 +28,7 @@ private:
     RestApi * pRestApi;
     int idAsiakas;
     QString token = "";
+    bool poistaTili;
 };
 
 #endif // TILI_H

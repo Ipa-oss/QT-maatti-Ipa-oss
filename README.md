@@ -2,7 +2,7 @@
 
 Tämä github repositorio sisältää keväällä 2026 tehtyyn pankkiautomaattiprojektiin käytetyt koodit ja dokumentaation. Projektissa yhdistyy Qt-käyttöliittymä, express.js backend, MySQL tietokanta, fyysinen RFID-kortinlukija ja HTTP-liitokset backendiin. Lisäksi projektia varten tehtiin pankin henkilökunnalle sovellus, jolla he voivat hallita tietokantaa. Tarkempi dokumentaatio löytyy repositorion [documents](https://github.com/tvt25spl-bank/group_3/tree/main/group3/documents) kansiosta.
 
-
+![alt text](https://github.com/tvt25spl-bank/group_3/blob/main/group3/documents/Poster_SPL03.png "Posteri")
 
 ## MySQL-tietokanta
 

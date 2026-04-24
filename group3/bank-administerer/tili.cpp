@@ -36,6 +36,7 @@ void tili::setupTili(QString recievedToken,QString operation)
         ui->uusiLuotto->hide();
         ui->poistaTili->hide();
         ui->paivitaLuotto->hide();
+        poistaTili = false;
     }else if(operation == "dAccount"){
         this->setWindowTitle("Poista tili");
         ui->ylaLabel->setText("Poista tili");
@@ -49,6 +50,7 @@ void tili::setupTili(QString recievedToken,QString operation)
         ui->uusiLuotto->hide();
         ui->lisaaTili->hide();
         ui->paivitaLuotto->hide();
+        poistaTili = true;
     }else if(operation == "eAccount"){
         this->setWindowTitle("Muokkaa tilin tietoja");
         ui->ylaLabel->setText("Muokkaa tilin tietoja");
@@ -60,6 +62,7 @@ void tili::setupTili(QString recievedToken,QString operation)
         ui->comboBox->hide();
         ui->lisaaTili->hide();
         ui->poistaTili->hide();
+        poistaTili = false;
     }else if(operation == "sAccount"){
         this->setWindowTitle("Etsi tili");
         ui->ylaLabel->setText("Valitse asiakas");
@@ -75,6 +78,7 @@ void tili::setupTili(QString recievedToken,QString operation)
         ui->nLuottorajaLabel->hide();
         ui->uusiLuotto->hide();
         ui->paivitaLuotto->hide();
+        poistaTili = false;
     }
 }
 
@@ -126,11 +130,13 @@ void tili::takaisinButtonHandler()
 void tili::poistaTiliButtonHandler()
 {
     QString tili = ui->comboBox->currentText();
+    qDebug()<< tili;
     if (tili == "Valitse tili."){
 
     }
     else{
         int intTili = tili.toInt();
+        qDebug()<< intTili;
         pRestApi->deleteTili(intTili, token);
         ui->ylaLabel->setText("Tili poistettu.");
     }
@@ -168,15 +174,24 @@ void tili::asiakasIdButtonHandler()
         ui->ylaLabel->setText("Kelvoton asiakasId.");
         return;
     }
-    QStringList tilit = pRestApi->getTiliTiedotByAsiakasId(idAsiakas,token);
     QStringList luottoTilit = pRestApi->getLuottoTili(idAsiakas,token);
-    qDebug() << tilit;
-    ui->comboBox->addItem("Valitse tili.");
-    for (int i = 0; i < tilit.size(); i++){
-        ui->comboBox->addItem(tilit.at(i));
-    }
     ui->comboBoxLuotto->addItem("Valitse tili.");
     for (int i = 0; i < luottoTilit.size(); i++){
         ui->comboBoxLuotto->addItem(luottoTilit.at(i));
+    }
+    if (poistaTili == false){
+        QStringList tilit = pRestApi->getTiliTiedotByAsiakasId(idAsiakas,token);
+        ui->comboBox->addItem("Valitse tili.");
+        for (int i = 0; i < tilit.size(); i++){
+            ui->comboBox->addItem(tilit.at(i));
+        }
+    }
+    if (poistaTili == true){
+        QStringList tilit = pRestApi->getTiliByAsiakasId(idAsiakas,token);
+        qDebug() << tilit;
+        ui->comboBox->addItem("Valitse tili.");
+        for (int i = 0; i < tilit.size(); i++){
+            ui->comboBox->addItem(tilit.at(i));
+        }
     }
 }

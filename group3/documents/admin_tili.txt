@@ -6,6 +6,7 @@ class "tili" as Class1 {
 	- pRestApi: *RestApi
 	- idAsiakas: int
 	- token: QString = ""
+	- postaTili: bool
 	-- Methods and slots --
 	+ explicit tili(parent: *QWidget = nullptr)
 	~ tili()

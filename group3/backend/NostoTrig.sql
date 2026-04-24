@@ -11,17 +11,32 @@ BEGIN
     LIMIT 1;
   END IF;
   
-  IF NEW.Luottoraja IS NOT NULL AND NEW.Saldo > OLD.Saldo THEN
-    INSERT INTO `pankki`.`tilitapahtumat` 
-      (Tilinumero, idKortti, Aika, Tapahtuma, Summa)
-    VALUES
-      (NEW.Tilinumero, idKortti, NOW(), 'Nosto (Credit)', (NEW.Saldo - OLD.Saldo));
+  IF NEW.Luottoraja IS NOT NULL THEN
+    IF NEW.Saldo > OLD.Saldo THEN
+      INSERT INTO `pankki`.`tilitapahtumat` 
+        (Tilinumero, idKortti, Aika, Tapahtuma, Summa)
+      VALUES
+        (NEW.Tilinumero, idKortti, NOW(), 'Nosto (Credit)', (NEW.Saldo - OLD.Saldo));
+    ELSEIF NEW.Saldo < OLD.saldo THEN
+      INSERT INTO `pankki`.`tilitapahtumat` 
+        (Tilinumero, idKortti, Aika, Tapahtuma, Summa)
+      VALUES
+        (NEW.Tilinumero, idKortti, NOW(), 'Talletus (Credit)', (OLD.Saldo - NEW.Saldo));
+    END IF;
 
-  ELSEIF NEW.Luottoraja IS NULL AND NEW.Saldo < OLD.Saldo THEN
-    INSERT INTO `pankki`.`tilitapahtumat` 
-      (Tilinumero, idKortti, Aika, Tapahtuma, Summa)
-    VALUES
-      (NEW.Tilinumero, idKortti, NOW(), 'Nosto (Debit)', (OLD.Saldo - NEW.Saldo));
+
+  ELSEIF NEW.Luottoraja IS NULL THEN
+    IF NEW.Saldo < OLD.Saldo THEN
+      INSERT INTO `pankki`.`tilitapahtumat` 
+        (Tilinumero, idKortti, Aika, Tapahtuma, Summa)
+      VALUES
+        (NEW.Tilinumero, idKortti, NOW(), 'Nosto (Debit)', (OLD.Saldo - NEW.Saldo));
+    ELSEIF NEW.Saldo > OLD.saldo THEN
+      INSERT INTO `pankki`.`tilitapahtumat` 
+        (Tilinumero, idKortti, Aika, Tapahtuma, Summa)
+      VALUES
+        (NEW.Tilinumero, idKortti, NOW(), 'Talletus (Debit)', (NEW.Saldo - OLD.Saldo));
+    END IF;
   END IF;
   
   SET @kortti_id = NULL;

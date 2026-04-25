@@ -33,6 +33,7 @@ void Pin::handleCardNumber(QByteArray cardNumber)
 {
     loginKerrat = 0;
     this->card = QString::fromUtf8(cardNumber);
+    ui->label->setText("Syötä Pin-koodi.");
     qDebug()<<"pin handleCardNumber " << card;
     pinTime = 10;
     pPinQTimer->start(1000);

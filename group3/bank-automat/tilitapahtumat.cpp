@@ -52,7 +52,7 @@ void Tilitapahtumat::tilitapahtumatFetch()
     }
     ui->tilitapahtumat->clear();
     ui->tilitapahtumat->addItems(tilitapahtumatList);
-    if (pRestAPI->tili_tapahtumat(tilitapahtumaIndex+1,token).isEmpty()){
+    if (pRestAPI->tili_tapahtumat(tilitapahtumaIndex,token)==": 0€, Aika: "){
         endReached=true;
     }
 }
